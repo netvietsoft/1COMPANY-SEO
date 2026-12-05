@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /restricted/
+Sitemap: https://fixture.invalid/sitemap.xml

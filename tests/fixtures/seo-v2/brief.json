@@ -1,0 +1,16 @@
+{
+  "tenant_id": "demo",
+  "campaign_id": "web-pilot",
+  "source_kind": "fixture",
+  "asset_id": "fixture-site",
+  "platform": "web",
+  "scope": ["read_fixture", "prepare_local_draft"],
+  "external_budget": 0,
+  "goal": "Measure organic conversions in the synthetic web sample",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-02",
+  "queries": [
+    {"query": "demo service booking", "intent_candidates": ["transactional"], "source": "synthetic brief"},
+    {"query": "demo service", "intent_candidates": ["informational", "transactional"], "source": "synthetic brief"}
+  ]
+}

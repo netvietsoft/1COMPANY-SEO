@@ -16,6 +16,7 @@ import {
   isPidAlive,
 } from './journal-store.mjs';
 import { scanStudioEnvironment, CATALOG_FILE } from './scan-llms-and-agents.mjs';
+import { createQueueMonitor } from './seo-queue-tick.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROLES_FILE = path.join(__dirname, 'studio-roles.config.json');
@@ -30,7 +31,7 @@ function saveRolesConfig(cfg) {
   return cfg;
 }
 
-function acquireSingleInstanceLock() {
+function acquireSingleInstanceLock(host, port) {
   fs.mkdirSync(STATE_DIR, { recursive: true });
   const existing = readJsonSafe(LOCK_FILE, null);
   if (existing && existing.pid !== process.pid && isPidAlive(existing.pid)) {
@@ -39,8 +40,8 @@ function acquireSingleInstanceLock() {
   atomicWriteJson(LOCK_FILE, {
     pid: process.pid,
     startedAt: new Date().toISOString(),
-    host: '127.0.0.1',
-    port: loadRolesConfig().watchdog?.port || 4790,
+    host,
+    port,
   });
 }
 
@@ -191,37 +192,48 @@ loadAll();
 </html>`;
 }
 
-export async function startWatchdogDaemon({ runOnce = false } = {}) {
+export async function startWatchdogDaemon({ runOnce = false, queueOnly = false, listenPort, heartbeatMs } = {}) {
   const rolesCfg = loadRolesConfig();
-  const host = rolesCfg.watchdog?.bindHost || '127.0.0.1';
-  const port = rolesCfg.watchdog?.port || 4790;
-  const intervalMs = rolesCfg.watchdog?.heartbeatIntervalMs || 300000;
+  const host = queueOnly ? '127.0.0.1' : rolesCfg.watchdog?.bindHost || '127.0.0.1';
+  let port = listenPort ?? rolesCfg.watchdog?.port ?? 4790;
+  const intervalMs = heartbeatMs ?? rolesCfg.watchdog?.heartbeatIntervalMs ?? 300000;
+  const monitor = createQueueMonitor();
+  if (queueOnly && !process.env.SEO_V2_STORE) throw new Error('--queue-only requires SEO_V2_STORE');
+  let catalog, recovery, ready = false;
 
-  // Boot sequence: 1) Rescan live LLMs/Agents, 2) Recover any tasks interrupted by power loss / crash
-  const catalog = await scanStudioEnvironment();
-  const recovery = recoverInterruptedTasks({ staleMs: rolesCfg.watchdog?.staleTaskTimeoutMs || 600000 });
-  appendHistoryEvent({
-    eventType: 'DAEMON_BOOT',
-    hardwareMode: catalog.hardware.mode,
-    availableModelsCount: catalog.availableModelsCount,
-    recoveredCount: recovery.recovered.length,
-    haltedByBudgetCount: recovery.haltedByBudget.length,
-  });
-
-  if (runOnce) {
-    return { catalog, recovery };
+  async function boot() {
+    if (!queueOnly) {
+      catalog = await scanStudioEnvironment();
+      recovery = recoverInterruptedTasks({ staleMs: rolesCfg.watchdog?.staleTaskTimeoutMs || 600000 });
+    }
+    const seoQueue = await monitor.tick();
+    appendHistoryEvent({
+      eventType: 'DAEMON_BOOT', profile: queueOnly ? 'seo-queue' : 'dashboard',
+      hardwareMode: catalog?.hardware.mode, availableModelsCount: catalog?.availableModelsCount,
+      recoveredCount: recovery?.recovered.length, haltedByBudgetCount: recovery?.haltedByBudget.length,
+      seoQueue,
+    });
+    ready = true;
   }
 
-  acquireSingleInstanceLock();
+  if (runOnce) {
+    await boot();
+    return { catalog, recovery, seoQueue: monitor.health() };
+  }
+
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, `http://${host}:${port}`);
+      if (req.method === 'GET' && (url.pathname === '/api/v1/health' || (queueOnly && url.pathname === '/'))) {
+        return sendJson(res, ready ? 200 : 503, { ok: ready, pid: process.pid, uptimeSec: Math.round(process.uptime()),
+          host, port, profile: queueOnly ? 'seo-queue' : 'dashboard', heartbeatIntervalMs: intervalMs,
+          seoQueue: monitor.health() });
+      }
+      if (queueOnly) return sendJson(res, 404, { error: 'NOT_FOUND' });
+      if (!ready) return sendJson(res, 503, { error: 'STARTING' });
       if (req.method === 'GET' && url.pathname === '/') {
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
         return res.end(renderControlPanelHtml());
-      }
-      if (req.method === 'GET' && url.pathname === '/api/v1/health') {
-        return sendJson(res, 200, { ok: true, pid: process.pid, uptimeSec: Math.round(process.uptime()), host, port });
       }
       if (req.method === 'GET' && url.pathname === '/api/v1/catalog') {
         return sendJson(res, 200, readJsonSafe(CATALOG_FILE, catalog));
@@ -270,16 +282,41 @@ export async function startWatchdogDaemon({ runOnce = false } = {}) {
     }
   });
 
+  // Bind before touching campaign state. A competing startup loses the socket
+  // race without opening the DB, updating the journal or replacing the PID.
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(port, host, () => {
+      server.off('error', reject);
+      resolve();
+    });
+  });
+  port = server.address().port;
+  try {
+    acquireSingleInstanceLock(host, port);
+    await boot();
+  } catch (err) {
+    releaseSingleInstanceLock();
+    server.close();
+    throw err;
+  }
+
+  let heartbeatRunning = false;
   const timer = setInterval(async () => {
+    if (heartbeatRunning) return;
+    heartbeatRunning = true;
     try {
-      const rec = recoverInterruptedTasks({ staleMs: loadRolesConfig().watchdog?.staleTaskTimeoutMs || 600000 });
+      const rec = queueOnly ? null : recoverInterruptedTasks({ staleMs: loadRolesConfig().watchdog?.staleTaskTimeoutMs || 600000 });
       appendHistoryEvent({
         eventType: 'WATCHDOG_HEARTBEAT',
-        recoveredCount: rec.recovered.length,
-        haltedByBudgetCount: rec.haltedByBudget.length,
+        recoveredCount: rec?.recovered.length,
+        haltedByBudgetCount: rec?.haltedByBudget.length,
+        seoQueue: await monitor.tick(),
       });
     } catch (err) {
       appendHistoryEvent({ eventType: 'WATCHDOG_ERROR', message: err.message });
+    } finally {
+      heartbeatRunning = false;
     }
   }, intervalMs);
 
@@ -293,21 +330,21 @@ export async function startWatchdogDaemon({ runOnce = false } = {}) {
   process.on('SIGINT', () => shutdown('SIGINT'));
   process.on('SIGTERM', () => shutdown('SIGTERM'));
 
-  await new Promise((resolve) => server.listen(port, host, resolve));
   console.log(`[1COMPANY-SEO-WATCHDOG] Running on http://${host}:${port} (PID ${process.pid}) | Heartbeat every ${intervalMs / 1000}s`);
   return { server, catalog, recovery };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
   const runOnce = process.argv.includes('--once');
-  const res = await startWatchdogDaemon({ runOnce });
+  const res = await startWatchdogDaemon({ runOnce, queueOnly: process.argv.includes('--queue-only') });
   if (runOnce) {
     console.log(JSON.stringify({
       ok: true,
       mode: 'once',
-      hardwareMode: res.catalog.hardware.mode,
-      availableModelsCount: res.catalog.availableModelsCount,
-      recoveredTasks: res.recovery.recovered.map((t) => ({ taskId: t.taskId, resumePacket: t.resumePacketPath })),
+      hardwareMode: res.catalog?.hardware.mode,
+      availableModelsCount: res.catalog?.availableModelsCount,
+      recoveredTasks: res.recovery?.recovered.map((t) => ({ taskId: t.taskId, resumePacket: t.resumePacketPath })),
+      seoQueue: res.seoQueue,
     }, null, 2));
   }
 }

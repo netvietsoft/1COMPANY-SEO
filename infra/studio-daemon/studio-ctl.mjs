@@ -2,6 +2,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   readJsonSafe,
+  ACTIVE_TASKS_FILE,
   atomicWriteJson,
   loadActiveTasks,
   startOrUpdateTask,
@@ -89,7 +90,7 @@ switch (cmd) {
     // Force dead PID again after recordStepDone updated ownerPid to current process
     const store = loadActiveTasks();
     store.tasks[testId].ownerPid = 999999;
-    atomicWriteJson(path.join(__dirname, 'state', 'active_tasks.json'), store);
+    atomicWriteJson(ACTIVE_TASKS_FILE, store);
 
     const rec = recoverInterruptedTasks();
     const hit = rec.recovered.find((t) => t.taskId === testId);

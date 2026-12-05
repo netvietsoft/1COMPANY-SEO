@@ -14,7 +14,7 @@ import { seoPlan, auditSeoReports } from "./seo-campaign.mjs";
 
 const studioMode = process.argv.slice(3).includes("--studio");
 import path from "node:path";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -840,7 +840,13 @@ function auditFourteenGates(targetDir) {
 }
 
 const [, , cmd, ...args] = process.argv;
-if (cmd === "init-project") {
+if (cmd === "seo-v2") {
+  const worker = spawnSync("python", [path.join(__dirname, "seo-v2.py"), ...args], {
+    stdio: "inherit", shell: false, windowsHide: true,
+  });
+  if (worker.error) console.error(worker.error.message);
+  process.exitCode = worker.status ?? 1;
+} else if (cmd === "init-project") {
   initProject(args[0], args[1]);
 } else if (cmd === "spawn-pipeline") {
   await spawnPipeline(args[0], args[1], args.includes("--execute"), args.includes("--record-journal"));
@@ -856,6 +862,7 @@ if (cmd === "init-project") {
 } else {
   console.log(`1Company V2.7.0 Orchestrator CLI (7-Role Dynamic Model Router + Watchdog Journal)
 Commands:
+  seo-v2 <command> [--help]    SEO V2 local worker and verification
   init-project <targetDir> <projectId>
   spawn-pipeline <projectId> "<brief>" [--execute] [--record-journal]
   roles-status

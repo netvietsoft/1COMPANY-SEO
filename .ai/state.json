@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.2",
-  "revision": 3,
-  "updated_at": "2026-12-05T16:23:05+07:00",
+  "revision": 4,
+  "updated_at": "2026-12-05T17:51:00+07:00",
   "updated_by": "agent-0-orchestrator",
   "project_id": "1company-seo",
   "workspace_profile": "SEO",
@@ -30,9 +30,9 @@
     "project_memory_validate": "pass",
     "orchestrator_daemon": "ready",
     "adb_samsung_a50": "standby_wait_wifi_pair",
-    "seo_watchdog": "offline_when_checked"
+    "seo_watchdog": "foreground_health_and_restart_verified_persistent_start_blocked"
   },
   "active_task_ids": [],
-  "last_completed_task": "SEO-OPS-001",
+  "last_completed_task": "SEO2-P0-013-offline-web-slice",
   "source_backlog": "UPDATETODOS.md"
 }

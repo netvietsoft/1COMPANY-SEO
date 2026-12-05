@@ -1,0 +1,2 @@
+# The V2 evidence pipeline hashes these inputs byte for byte on Linux and Windows.
+tests/fixtures/seo-v2/** text eol=lf
