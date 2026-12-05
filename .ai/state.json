@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.1.2",
+  "revision": 3,
+  "updated_at": "2026-12-05T16:23:05+07:00",
+  "updated_by": "agent-0-orchestrator",
+  "project_id": "1company-seo",
+  "workspace_profile": "SEO",
+  "project_status": "ready_for_intake",
+  "active_tasks": 0,
+  "blocked_tasks": 0,
+  "agents": {
+    "orchestrator": "idle",
+    "architect": "idle",
+    "backend": "idle",
+    "frontend": "idle",
+    "integration-api": "idle",
+    "payment": "idle",
+    "tester": "idle",
+    "fixer": "idle",
+    "reviewer": "idle",
+    "security": "idle",
+    "devops": "idle",
+    "designer": "idle",
+    "documentation": "idle",
+    "adversary-auditor": "idle"
+  },
+  "current_release": "v2.1.2-workspace-standard",
+  "health": {
+    "workspace_verify": "pass",
+    "project_memory_validate": "pass",
+    "orchestrator_daemon": "ready",
+    "adb_samsung_a50": "standby_wait_wifi_pair",
+    "seo_watchdog": "offline_when_checked"
+  },
+  "active_task_ids": [],
+  "last_completed_task": "SEO-OPS-001",
+  "source_backlog": "UPDATETODOS.md"
+}

@@ -1,0 +1,18 @@
+{
+  "publisher": "Apple Developer",
+  "title": "Maximize your monetization efforts with App Store Connect Analytics",
+  "publisher_video_id": "tech-talks-111460",
+  "matched_youtube_candidate": "https://www.youtube.com/watch?v=nr9nHEZJ7gQ",
+  "match_basis": "Apple Developer and same title; downloaded from publisher site. YouTube player access remains separately logged.",
+  "page": "https://developer.apple.com/videos/play/tech-talks/111460/",
+  "source_media": "https://devstreaming-cdn.apple.com/videos/tech-talks/111460/2/31d2bd0e-0a19-49c7-9873-9c8e0846a919/downloads/tech-talks-111460_sd.mp4?dl=1",
+  "access": "publisher download",
+  "language": "en",
+  "caption_origin": "Apple timed transcript data-start; end times inferred from next cue, final end from audio duration",
+  "duration_seconds": 797.918667,
+  "cues": 224,
+  "local_files": {
+    "RESOURES/seo-media/apple-111460/apple-111460.m4a": "6befe9ac80172b0fe43f55571d9a22aa12dadf07a8ee9f68429837d1a104873e",
+    "RESOURES/seo-media/apple-111460/apple-111460.en.srt": "2a0acc2a681bee81d8194cd599c76e39a8778957c79fafdcb795942ec1a30c1b"
+  }
+}

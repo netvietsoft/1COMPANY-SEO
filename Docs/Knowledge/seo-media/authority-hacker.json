@@ -1,0 +1,35 @@
+{
+  "title": "7 Clever AI Deep Research Hacks (Real examples)",
+  "href": null,
+  "date": "Tue, 18 Mar 2025 19:00:00 +0000",
+  "duration": "4211",
+  "captions": [
+    {
+      "url": "https://www.buzzsprout.com/1885879/16817301/transcript",
+      "type": "text/html"
+    },
+    {
+      "url": "https://www.buzzsprout.com/1885879/16817301/transcript.json",
+      "type": "application/json"
+    },
+    {
+      "url": "https://www.buzzsprout.com/1885879/16817301/transcript.srt",
+      "type": "application/x-subrip"
+    },
+    {
+      "url": "https://www.buzzsprout.com/1885879/16817301/transcript.vtt",
+      "type": "text/vtt"
+    }
+  ],
+  "audio": "https://www.buzzsprout.com/1885879/episodes/16817301-7-clever-ai-deep-research-hacks-real-examples.mp3",
+  "yt": [],
+  "feed": "https://rss.buzzsprout.com/1885879.rss",
+  "publisher_transcript": "https://www.buzzsprout.com/1885879/16817301/transcript",
+  "audio_access": "RSS enclosure returned HTTP 403",
+  "language": "en",
+  "timing": "publisher timestamps; ends inferred",
+  "cues": 973,
+  "files": {
+    "RESOURES/seo-media/publisher-shows/authority-hacker/episode.en.srt": "882b807119a1c59fb09dc7525297cdd9aff8a85032dc9fe18b8ce9b27a6ee618"
+  }
+}

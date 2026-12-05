@@ -1,0 +1,17 @@
+{
+  "publisher": "Greg Isenberg",
+  "show": "The Startup Ideas Podcast",
+  "title": "Inside Dan Koe's AI Content Engine",
+  "page": "https://www.gregisenberg.com/",
+  "feed": "https://rss2.flightcast.com/ordbkg8yojpehffas7vr7qpc.xml",
+  "srt_origin": "https://rss.flightcast.com/transcripts/01K6XEDV2MSWP1665C8G23S528.vtt",
+  "audio_url": "https://episode.flightcast.com/01K6XEDV2MSWP1665C8G23S528.mp3",
+  "date": "Mon, 06 Oct 2025 15:40:00 -0000",
+  "relationship": "same publisher podcast; YouTube match unverified",
+  "files": {
+    "RESOURES/seo-media/greg-isenberg/episode.en.srt": "a714240f0b6f102aa59a8f038f529b98abe09886471d2862ff169b9582cfd0f3",
+    "RESOURES/seo-media/greg-isenberg/audio.mp3": "d556599175f301183756b56c4e6b5e70ad56389d109e4d009d7a9cecee3cfa78"
+  },
+  "cues": 776,
+  "duration": 3046.008163
+}

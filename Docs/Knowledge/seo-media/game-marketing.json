@@ -1,0 +1,21 @@
+{
+  "youtube": "https://www.youtube.com/watch?v=-x-jF2TSfV4",
+  "rss": "https://anchor.fm/s/923c0324/podcast/rss",
+  "title": "Steam Game Marketing GOLD with Chris Zukowski",
+  "enclosure": "https://anchor.fm/s/923c0324/podcast/play/70516804/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2023-4-16%2Fcfc575d1-ca7b-8f9f-297b-5d59a1435fb5.mp3",
+  "publisher": "Make the Game / Matt Hackett with Chris Zukowski",
+  "publisher_page": "https://www.valadria.com/steam-game-marketing-with-chris-zukowski/",
+  "source_relation": "Publisher links a 10:43 edited YouTube cut and a 45:27 full podcast. Timestamps in this entry belong to the podcast edition.",
+  "duration_seconds": 2727.333333,
+  "language": "en",
+  "caption_origin": "Full audio transcribed in English with whisper.cpp v1.9.2 ggml-tiny.en-q5_1 in 30-second windows. End of final window clipped to recording duration. More precise timestamps in the separate faster-whisper base excerpt for the cited passages.",
+  "cues_excerpt": 191,
+  "files": {
+    "RESOURES/seo-media/how-to-market-a-game/game-excerpt.en.srt": "aa316100c7b0b4358a3b00b06bd8f749dc7cbc309d102f6810e66fcf3e22b679",
+    "RESOURES/seo-media/how-to-market-a-game/game-marketing.mp3": "ba4c874c11a3c45e4c486e50077c1dd068806fcef1ae0bb19cc72d5837d1617f",
+    "RESOURES/seo-media/how-to-market-a-game/game-marketing.en.srt": "08662891921122dc853ac1e80b0284748dd54028d50161e70e968b9ee7ac0661"
+  },
+  "cues_full": 91,
+  "first_cue": "00:00:00,000",
+  "last_cue_end": "00:45:27,333"
+}

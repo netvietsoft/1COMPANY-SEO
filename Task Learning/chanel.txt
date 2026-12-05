@@ -1,0 +1,46 @@
+=== 1. KÊNH YOUTUBE SEO QUỐC TẾ ===
+- Ahrefs (Sam Oh) - SEO thực chiến, ngắn gọn, phân tích dựa trên dữ liệu lớn
+- Matt Diggity - Thực nghiệm thuật toán (test thực tế), Affiliate SEO, ứng dụng AI
+- Koray Tuğberk GÜBÜR (Holistic SEO) - Chuyên sâu Semantic SEO & Topical Authority
+- Crawling Mondays (Aleyda Solis) - Technical SEO, International SEO, AI Search
+- Nathan Gotch - Chiến lược SEO, quy trình SOP và tối ưu thời đại AI
+- Google Search Central - Kênh chính thức từ Google về Crawl, Index, Core Web Vitals
+- vidIQ & Paddy Galloway - Chuyên sâu Video SEO, thuật toán YouTube (CTR, Retention)
+
+=== 2. WEBSITE & NEWSLETTER SEO QUỐC TẾ ===
+- Google Search Central: https://developers.google.com/search (Tài liệu chính chủ từ Google)
+- Search Engine Roundtable: https://www.seroundtable.com (Tin biến động thuật toán nhanh nhất)
+- Search Engine Land: https://searchengineland.com (Tin tức SEO, AI Overviews, Search Marketing)
+- Search Engine Journal: https://www.searchenginejournal.com (Tin tức & hướng dẫn SEO chuyên sâu)
+- Growth Memo (Kevin Indig): https://www.growth-memo.com (Phân tích chiến lược SEO & AI Search/GEO)
+- Detailed: https://detailed.com (Case study phân tích các hệ thống web thống trị Google)
+- SEOFOMO (Aleyda Solis): https://seofomo.co (Newsletter tổng hợp tin tức & công cụ SEO hàng tuần)
+- Ahrefs Blog: https://ahrefs.com/blog (Hướng dẫn thực hành, data-driven)
+- Backlinko: https://backlinko.com (On-page, cấu trúc bài viết, Link Building)
+- Semrush Blog: https://www.semrush.com/blog (Kiến thức nền tảng & nâng cao)
+- Moz Blog: https://moz.com/blog (Kiến thức cốt lõi & nghiên cứu thuật toán)
+- Appfigures Resources: https://appfigures.com/resources (Chuyên sâu App & Game ASO)
+- AppTweak Blog: https://www.apptweak.com/en/aso-blog (Chuyên sâu App & Game ASO)
+
+=== 3. CỘNG ĐỒNG FACEBOOK & ASO QUỐC TẾ ===
+- SEO Signals Lab (Facebook Group) - Chia sẻ kết quả test thuật toán thực tế
+- The Proper SEO Group (Facebook Group) - Thảo luận chuyên môn cao, kiểm duyệt chặt
+- Affiliate SEO Mastermind (Facebook Group) - Cộng đồng của Matt Diggity về Affiliate & AI SEO
+- Superstar SEO (Facebook Group) - Local SEO, xây dựng agency và thủ thuật thực chiến
+- ASO Stack (Cộng đồng/Slack của Phiture) - Cộng đồng quốc tế chuyên sâu về App & Game ASO
+
+=== 4. NGUỒN KIẾN THỨC SEO VIỆT NAM ===
+[Website]
+- SEONGON Blog: https://seongon.com/blog (SEO tổng thể, Search Intent, Entity, GEO)
+- GTV SEO Blog: https://gtvseo.com (Technical SEO, Entity Building, tối ưu chuyển đổi)
+- VietMoz: https://vietmoz.edu.vn (Quy trình lập kế hoạch SEO bài bản từ A-Z)
+
+[YouTube]
+- GTV SEO - Tư duy SEO tổng thể, Entity, case study thực tế
+- SEONGON - Chia sẻ về Google Search, Content SEO, AI Search/GEO
+- VietMoz - Hướng dẫn thao tác công cụ trực quan
+
+[Facebook Group]
+- Nghiện SEO - Cộng đồng lớn nhất VN, cập nhật biến động Core Update và case study hàng ngày
+- Cộng đồng SEO Việt Nam - Thảo luận sâu Technical SEO, Off-page, chiến lược dự án
+- Cộng đồng SEO GTV / SEONGON - Trao đổi chuyên sâu theo phương pháp SEO tổng thể

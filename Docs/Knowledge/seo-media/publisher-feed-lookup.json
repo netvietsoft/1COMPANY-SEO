@@ -1,0 +1,454 @@
+{
+  "method": "Apple Podcasts directory, exact normalized show or artist match; first four results per source. A match is a lead to verify manually. Feed scan checks for publisher-supplied SRT/VTT.",
+  "sources": [
+    {
+      "source": "https://www.youtube.com/@SurferSEO",
+      "query": "Surfer Academy",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@AhrefsCom",
+      "query": "Ahrefs",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/neilpatel",
+      "query": "Neil Patel",
+      "feed": "https://anchor.fm/s/2082326c/podcast/rss",
+      "artist": "Neil Patel",
+      "show": "Growth Vertical",
+      "status": "feed_screened",
+      "episodes_listed": 96,
+      "timed_transcript_candidates": [],
+      "identity_review": "unverified homonym; excluded from learning",
+      "verified_alternative_feed": "https://feeds.megaphone.fm/ESHO5419936864",
+      "alternative_show": "Marketing School with Neil Patel and Eric Siu"
+    },
+    {
+      "source": "https://www.youtube.com/@nathangotch",
+      "query": "Nathan Gotch",
+      "feed": "https://feeds.soundcloud.com/users/soundcloud:users:420879948/sounds.rss",
+      "artist": "Nathan Gotch",
+      "show": "The SEO Entrepreneur Show",
+      "status": "feed_screened",
+      "episodes_listed": 3,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@GhulamAliseo",
+      "query": "Ghulam Ali SEO",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@distribbapp",
+      "query": "Distribb",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@MattDiggity",
+      "query": "Matt Diggity",
+      "feed": "https://feeds.megaphone.fm/matt-diggity",
+      "artist": "Matt Diggity",
+      "show": "Matt Diggity",
+      "status": "feed_screened",
+      "episodes_listed": 71,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@JakeAIMarketing",
+      "query": "Jake AI Marketing",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@jonocatliff",
+      "query": "Jono Catliff",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@sandyleeai",
+      "query": "Sandy Lee AI",
+      "feed": "https://anchor.fm/s/1155ce520/podcast/rss",
+      "artist": "Sandy Lee AI",
+      "show": "Sandy Lee AI Podcast",
+      "status": "feed_screened",
+      "episodes_listed": 16,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@AgriciDaniel",
+      "query": "Daniel Agrici",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@sellingwithnas",
+      "query": "Selling With Nas",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@patrickriceco",
+      "query": "Patrick Rice",
+      "feed": "https://feed.podbean.com/patrickriceco/feed.xml",
+      "artist": "Patrick Rice",
+      "show": "Patrick Rice Co. Podcast",
+      "status": "feed_screened",
+      "episodes_listed": 12,
+      "timed_transcript_candidates": [
+        {
+          "title": "AI SEO Explained by the Mad Scientist (James Wirth)",
+          "transcript": "https://mcdn.podbean.com/mf/web/duqhbtmpzpfs73ng/ai-seo-explained-by-the-mad-scientist-58NV7qiRIhs.srt",
+          "date": "Fri, 04 Dec 2026 14:19:07 -0500"
+        }
+      ]
+    },
+    {
+      "source": "https://www.youtube.com/@GregIsenberg",
+      "query": "Greg Isenberg",
+      "feed": "https://rss2.flightcast.com/ordbkg8yojpehffas7vr7qpc.xml",
+      "artist": "Greg Isenberg",
+      "show": "The Startup Ideas Podcast",
+      "status": "feed_screened",
+      "episodes_listed": 401,
+      "timed_transcript_candidates": [
+        {
+          "title": "Muse AI Connectors: The Next App Store Moment?",
+          "transcript": "https://rss.flightcast.com/transcripts/01M3A8MAC6C2KX8AH816V14RJ9.vtt",
+          "date": "Thu, 24 Sep 2026 18:45:00 -0000"
+        }
+      ]
+    },
+    {
+      "source": "https://www.youtube.com/@roboverse987",
+      "query": "Roboverse",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@matteo-AI-69",
+      "query": "Matteo AI",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@BenAI92",
+      "query": "Ben AI",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@TheConversionClinic",
+      "query": "Josiah Roche — Google Ads + SEO Training",
+      "feed": "https://anchor.fm/s/fa33a130/podcast/rss",
+      "artist": "Josiah Roche",
+      "show": "The Conversion Clinic",
+      "status": "feed_screened",
+      "episodes_listed": 125,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@Nico_AIRanking",
+      "query": "Nico | AI Ranking",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@AISearchandInbound",
+      "query": "Rob Hoffman ",
+      "feed": "https://feeds.acast.com/public/shows/628d18f54d69b7001308f009",
+      "artist": "Rob Hoffman",
+      "show": "Running Out of Time",
+      "status": "feed_screened",
+      "episodes_listed": 16,
+      "timed_transcript_candidates": [],
+      "identity_review": "unverified common name; excluded from learning"
+    },
+    {
+      "source": "https://www.youtube.com/@GoogleSearchCentral",
+      "query": "Google Search Central",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@semrush",
+      "query": "Semrush",
+      "feed": "https://feeds.simplecast.com/Ji4xp_DQ",
+      "artist": "Semrush",
+      "show": "Technically, Her",
+      "status": "feed_screened",
+      "episodes_listed": 4,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@Moz",
+      "query": "Moz",
+      "feed": "https://anchor.fm/s/6fb0878/podcast/rss",
+      "artist": "MoZ",
+      "show": "Explorando Un Curso de Milagros con MoZ",
+      "status": "feed_screened",
+      "episodes_listed": 1342,
+      "timed_transcript_candidates": [],
+      "identity_review": "unrelated show, rejected",
+      "publisher_evidence": "moz-intent.json"
+    },
+    {
+      "source": "https://www.youtube.com/@AuthorityHacker",
+      "query": "AuthorityHacker",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@ExposureNinja",
+      "query": "Exposure Ninja",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@RankMath",
+      "query": "Rank Math SEO",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@IncomeSchool",
+      "query": "Income School",
+      "feed": "https://creatorfiles.com/feed/podcast/",
+      "artist": "Income School",
+      "show": "Creator Files",
+      "status": "feed_screened",
+      "episodes_listed": 51,
+      "timed_transcript_candidates": [
+        {
+          "title": "46 We Met With The YouTube Engineers on the Thumbnail Tool. Here’s What They Had to Say.",
+          "transcript": "https://transcripts.blubrry.com/2754562/132999371-33477.srt",
+          "date": "Fri, 12 Jul 2024 16:58:50 +0000"
+        }
+      ]
+    },
+    {
+      "source": "https://www.youtube.com/@MeasureSchool",
+      "query": "MeasureSchool",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@AnalyticsMania",
+      "query": "Analytics Mania - Google Analytics & Tag Manager",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@HubSpotMarketing",
+      "query": "HubSpot Marketing",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@seongon",
+      "query": "SEONGON",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=GTV+SEO",
+      "query": "GTV SEO",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=VietMoz+Academy",
+      "query": "VietMoz Academy",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SEODO",
+      "query": "SEODO",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SEOSONA",
+      "query": "Seosona",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SEO+Cong+Huong",
+      "query": "SEO Cong Huong",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Vinalink+SEO",
+      "query": "Vinalink SEO",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@appmasters",
+      "query": "App Masters",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@AndroidDevelopers",
+      "query": "Android Developers",
+      "feed": "https://rss.libsyn.com/shows/332855/destinations/2710847.xml",
+      "artist": "Android Developers",
+      "show": "Android Developers Backstage",
+      "status": "feed_screened",
+      "episodes_listed": 226,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@AppleDeveloper",
+      "query": "Apple Developer",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=AppTweak+ASO",
+      "query": "AppTweak - App Store Marketing Platform",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=MobileAction+ASO",
+      "query": "MobileAction",
+      "feed": "https://anchor.fm/s/5c7d8c58/podcast/rss",
+      "artist": "MobileAction",
+      "show": "Mobile Action Growth Podcast",
+      "status": "feed_screened",
+      "episodes_listed": 7,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=App+Radar+ASO",
+      "query": "App Radar",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SplitMetrics",
+      "query": "SplitMetrics",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=AppsFlyer",
+      "query": "AppsFlyer",
+      "feed": "https://feeds.simplecast.com/mIuv_Iw6",
+      "artist": "AppsFlyer",
+      "show": "Level Up UA",
+      "status": "feed_screened",
+      "episodes_listed": 13,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=RevenueCat",
+      "query": "RevenueCat",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@SteamworksDev",
+      "query": "Steamworks Development",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@Gdconf",
+      "query": "GDC Festival of Gaming",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Chris+Zukowski+How+To+Market+A+Game",
+      "query": "Chris Zukowski How To Market A Game",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=GameAnalytics",
+      "query": "GameAnalytics",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=GameRefinery",
+      "query": "GameRefinery",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Deconstructor+of+Fun",
+      "query": "Deconstructor of Fun",
+      "feed": "https://anchor.fm/s/500026c/podcast/rss",
+      "artist": "Deconstructor of Fun",
+      "show": "Deconstructor of Fun",
+      "status": "feed_screened",
+      "episodes_listed": 851,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Indie+Game+Marketing+Steam",
+      "query": "Indie Game Marketing Steam",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@YouTubeCreators",
+      "query": "YouTubeCreators",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@creatorinsider",
+      "query": "Creator Insider",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@vidIQ",
+      "query": "vidIQ",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@TubeBuddy",
+      "query": "TubeBuddy",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@ThinkMediaTV",
+      "query": "Think Media",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@VideoCreators",
+      "query": "Video Creators",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@PrimalVideo",
+      "query": "Justin Brown - Primal Video",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@FilmBooth",
+      "query": "Film Booth",
+      "status": "no_exact_publisher_name_match"
+    },
+    {
+      "source": "https://www.youtube.com/@PaddyGalloway",
+      "query": "PaddyGalloway",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@NickNimmin",
+      "query": "Nick Nimmin",
+      "feed": "https://feeds.captivate.fm/nimminlive/",
+      "artist": "Nick Nimmin",
+      "show": "Nimmin Live - For YouTubers",
+      "status": "feed_screened",
+      "episodes_listed": 212,
+      "timed_transcript_candidates": []
+    },
+    {
+      "source": "https://www.youtube.com/@ChannelMakers",
+      "query": "Channel Makers",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@ColinandSamir",
+      "query": "Colin and Samir",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/@SocialMediaExaminer",
+      "query": "Social Media Examiner",
+      "feed": "https://feeds.acast.com/public/shows/6aea36334ca6aa86042d96e4",
+      "artist": "Social Media Examiner",
+      "show": "Social Media Examiner",
+      "status": "network_or_feed_error",
+      "alternative_feed_lead": "https://rss.art19.com/social-media-marketing-podcast",
+      "alternative_show": "Social Media Marketing Podcast with Michael Stelzner"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Holistic+SEO",
+      "query": "Koray Tuğberk GÜBÜR",
+      "status": "network_or_feed_error"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Crawling+Mondays",
+      "query": "Crawling Mondays",
+      "status": "network_or_feed_error"
+    }
+  ]
+}

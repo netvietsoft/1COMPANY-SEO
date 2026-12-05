@@ -1,0 +1,165 @@
+{
+  "checked": "2026-12-05",
+  "episodes": [
+    {
+      "publisher": "Google Search Central",
+      "title": "Google crawlers behind the scenes",
+      "publisher_source": "https://search-off-the-record.libsyn.com/website/google-crawlers-behind-the-scenes",
+      "youtube_episode": "https://www.youtube.com/watch?v=JpweMBnpS4Q",
+      "relationship": "same_episode",
+      "caption_origin": "publisher dated speaker turns, cue end from next turn",
+      "cue_count": 53,
+      "last_cue_end": "00:25:06,005",
+      "source_audio": "https://traffic.libsyn.com/secure/search-off-the-record/SOTR107_final.mp3",
+      "status": "audio_and_srt",
+      "files": {
+        "RESOURES/seo-media/JpweMBnpS4Q.publisher.en.srt": "9a5d20d81ca223ef91ab1f4800f2965fe4bb79c1074ab9d4d454ab70185ec61d",
+        "RESOURES/seo-media/JpweMBnpS4Q.mp3": "6278441ba99e83e865d95940617ddea6346dfc5fcec937b65fc85c108e89ba9c",
+        "RESOURES/seo-media/JpweMBnpS4Q.publisher.pdf": "dde75b3a131250a52f6db72d4de9c13cd8e311e61635f659a7ad597fd22b8308"
+      },
+      "duration_seconds": 1506.005333,
+      "audio_bytes": 36468550,
+      "publisher_transcript": "https://traffic.libsyn.com/secure/search-off-the-record/SOTR107_Episode105_-_Inside_Googlebot_-_Transcript.pdf"
+    },
+    {
+      "publisher": "Exposure Ninja",
+      "title": "Distinctive Thought Leadership Wins in AI Search",
+      "publisher_source": "https://exposureninja.com/podcast/thought-leadership-content/",
+      "youtube_episode": "https://www.youtube.com/watch?v=_hKgfaOyiVk",
+      "relationship": "same_episode",
+      "caption_origin": "faster-whisper base en",
+      "cue_count": 17,
+      "last_cue_end": "00:02:07,800",
+      "source_audio": "https://anchor.fm/s/f98fe784/podcast/play/123473083/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-6-29%2F428822879-44100-2-e3a9b8f346e7c.mp3",
+      "status": "audio_and_srt",
+      "files": {
+        "RESOURES/seo-media/_hKgfaOyiVk.en.srt": "eed2f9e2c469c751622d13a2b2536dae7b298fac4aa69bf24b60d00b7fa38736",
+        "RESOURES/seo-media/_hKgfaOyiVk.mp3": "1a71057d158e568dfd0c2bdb20c786915f77482c3bd3c74d21a5320035cfbf1c"
+      },
+      "duration_seconds": 148.096009,
+      "audio_bytes": 2370663
+    },
+    {
+      "publisher": "vidIQ",
+      "title": "Stop Copying Mr Beast Thumbnails Please",
+      "publisher_source": "https://rss.buzzsprout.com/271511.rss",
+      "youtube_episode": "https://www.youtube.com/watch?v=_kUOrWhNynw",
+      "relationship": "same_episode",
+      "caption_origin": "publisher SRT",
+      "cue_count": 1439,
+      "last_cue_end": "00:58:04,480",
+      "source_audio": "https://dts.podtrac.com/redirect.mp3/www.buzzsprout.com/271511/episodes/19826873-stop-copying-mr-beast-thumbnails-please.mp3",
+      "status": "srt_only_audio_http_403",
+      "files": {
+        "RESOURES/seo-media/_kUOrWhNynw.en.srt": "517fe732a27bb2bed9c1a1009f9485380a6c78b93c7f99459b810c217c47e68b"
+      },
+      "publisher_transcript": "https://www.buzzsprout.com/271511/19826873/transcript.srt"
+    },
+    {
+      "publisher": "Crawling Mondays by Aleyda",
+      "title": "Google Released the August 2025 Spam Update - #SEOFOMO TL;DR September 1st, 2025",
+      "publisher_source": "https://anchor.fm/s/216cdab0/podcast/rss",
+      "youtube_episode": "https://www.youtube.com/watch?v=tk5BPPGMXxo",
+      "relationship": "same_episode",
+      "caption_origin": "faster-whisper base en",
+      "cue_count": 95,
+      "last_cue_end": "00:04:47,552",
+      "source_audio": "https://anchor.fm/s/216cdab0/podcast/play/107662865/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2025-8-1%2F406682845-44100-2-ca2ac84e36858.mp3",
+      "status": "audio_and_srt",
+      "files": {
+        "RESOURES/seo-media/tk5BPPGMXxo.en.srt": "7fb28771c90d2d2e074ef283c3b6ca424e2631dd49a95f85ca66a4a587c7131c",
+        "RESOURES/seo-media/tk5BPPGMXxo.mp3": "43e2814c128e7cf6cd12fd97911126c6d07409fd13d34ad6588d620d2eaab3d5"
+      },
+      "duration_seconds": 287.551995,
+      "audio_bytes": 4601729
+    },
+    {
+      "publisher": "App Masters",
+      "title": "How Often Should I Update Keywords for ASO?",
+      "publisher_source": "https://anchor.fm/s/1df311ec/podcast/rss",
+      "youtube_episode": "https://www.youtube.com/watch?v=XMO-pUK9Mbg",
+      "relationship": "same_episode_same_title_and_channel",
+      "caption_origin": "faster-whisper base en",
+      "cue_count": 18,
+      "last_cue_end": "00:01:37,600",
+      "source_audio": "https://anchor.fm/s/1df311ec/podcast/play/12745595/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2020-3-22%2F66532282-44100-2-b64a032719844497.mp3",
+      "status": "audio_and_srt",
+      "files": {
+        "RESOURES/seo-media/appmasters-keywords.en.srt": "69fee6ce40f1b172adee03905c524d3bb7bed80157da375187cc6e725d1a8d2d",
+        "RESOURES/seo-media/appmasters-keywords.mp3": "87566563bf490f6ee892b48076b3e4addc2edc76754883047d6b83e26b55b991"
+      },
+      "duration_seconds": 101.982041,
+      "audio_bytes": 1816305
+    },
+    {
+      "publisher": "Neil Patel and Eric Siu",
+      "title": "Marketing School #2319: How Accurate Are SEO Tools and Should You Rely on Them?",
+      "publisher_source": "https://omny.fm/shows/marketing-school-digital-marketing-and-online-mark/how-accurate-are-seo-tools-and-should-you-rely-on",
+      "feed": "https://feeds.megaphone.fm/ESHO5419936864",
+      "youtube_episode": null,
+      "relationship": "publisher podcast, no YouTube match claimed",
+      "caption_origin": "English ASR on full downloaded audio",
+      "cue_count": 59,
+      "last_cue_end": "00:05:07,760",
+      "status": "audio_and_srt",
+      "duration_seconds": 339.278,
+      "audio_bytes": 5483173,
+      "files": {
+        "RESOURES/seo-media/marketing-school/ep2319.en.srt": "52c5e782c4ddd8170a926d3d64ff685389b077e985afdbb8ad0128e049508ed6",
+        "RESOURES/seo-media/marketing-school/ep2319.mp3": "7f7f24b738acaa5706d096e7ce95dcf59af1f8beb3d9eb848b979f82d5895b72"
+      }
+    },
+    {
+      "publisher": "Josiah Roche",
+      "title": "How to Fix UTM Tracking for Google Ads and WhatConverts",
+      "publisher_source": "https://podcasters.spotify.com/pod/show/the-conversion-clinic/episodes/How-to-Fix-UTM-Tracking-for-Google-Ads-and-WhatConverts--Updated-2026-e3glndd",
+      "feed": "https://anchor.fm/s/fa33a130/podcast/rss",
+      "youtube_episode": null,
+      "relationship": "publisher podcast, no YouTube match claimed",
+      "caption_origin": "English ASR on full downloaded audio",
+      "status": "audio_and_srt",
+      "duration_seconds": 61.394,
+      "audio_bytes": 983457,
+      "files": {
+        "RESOURES/seo-media/josiah-roche/utm.mp3": "f8252f3afb1f3c54204f06210ec37cd4ecc9add489523d02517e3ddcd31f61b0",
+        "RESOURES/seo-media/josiah-roche/utm.en.srt": "6c109e0c200b0c7a888744174ce0bc521bffe0b2e83d380b0d98ce981ad0a580"
+      },
+      "cue_count": 18,
+      "last_cue_end": "00:01:01,394"
+    },
+    {
+      "publisher": "Matt Diggity; presenter Brendan Tully",
+      "title": "Google Search Console (GSC): Search Analytics Walkthrough",
+      "publisher_source": "https://www.youtube.com/watch?v=_L8CL3Zlh5w",
+      "feed": "https://feeds.megaphone.fm/matt-diggity",
+      "rss_guid": "6a918c56-eaa7-11f1-9e9b-fb5579b598fd",
+      "youtube_episode": "https://www.youtube.com/watch?v=_L8CL3Zlh5w",
+      "relationship": "same title/channel; original video 2018; RSS repost 2026, duration does not match. Only downloaded audio coverage verified.",
+      "caption_origin": "English ASR on full downloaded audio",
+      "status": "retrieved_audio_and_srt_rss_duration_mismatch",
+      "rss_duration_seconds": 390,
+      "duration_seconds": 195.892,
+      "audio_bytes": 2763464,
+      "files": {
+        "RESOURES/seo-media/matt-diggity/gsc.mp3": "7866306f7ea798cc5f2c9f822a3f6869a14f667e3d6b5cc21289274411c45260",
+        "RESOURES/seo-media/matt-diggity/gsc.en.srt": "b8069f2247b68d522a2242258e9b67ae2b7d7eea8064208631e24d5278f30e7f"
+      },
+      "cue_count": 54,
+      "last_cue_end": "00:03:13,240"
+    }
+  ],
+  "other_episode_records": [
+    "apple-10888.json",
+    "apple-111460.json",
+    "moz-intent.json",
+    "greg-isenberg.json",
+    "income-school.json",
+    "patrick-rice.json",
+    "authority-hacker.json",
+    "think-media.json",
+    "vietmoz.json",
+    "gtv-seo.json",
+    "../SEO_AHREFS_EPISODE.md",
+    "game-marketing.json"
+  ]
+}

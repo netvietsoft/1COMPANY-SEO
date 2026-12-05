@@ -1,0 +1,119 @@
+DANH SÁCH REPO SEO WEBSITE, APP, GAME, VIDEO VÀ HUGGING FACE
+
+1. SKILLS VÀ WORKSPACE CHO PHÒNG SEO AI
+
+https://github.com/coreyhaines31/marketingskills
+https://github.com/AgriciDaniel/claude-seo
+https://github.com/TheCraigHewitt/seomachine
+https://github.com/semrush/skills
+https://github.com/seranking/seo-skills
+
+
+2. MCP KẾT NỐI DỮ LIỆU VÀ CÔNG CỤ CHO AGENT
+
+https://github.com/surendranb/google-search-console-mcp
+https://github.com/googleanalytics/google-analytics-mcp
+https://github.com/ChromeDevTools/chrome-devtools-mcp
+https://github.com/dataforseo/mcp-server-typescript
+https://github.com/firecrawl/firecrawl-mcp-server
+
+
+3. SEO WEBSITE: AUDIT, CRAWL, HIỆU NĂNG VÀ THEO DÕI THỨ HẠNG
+
+https://github.com/every-app/open-seo
+https://github.com/seo-skills/seo-audit-skill
+https://github.com/StJudeWasHere/seonaut
+https://github.com/janreges/siteone-crawler
+https://github.com/PhialsBasement/LibreCrawl
+https://github.com/unclecode/crawl4ai
+https://github.com/firecrawl/firecrawl
+https://github.com/GoogleChrome/lighthouse
+https://github.com/harlan-zw/unlighthouse
+https://github.com/sitespeedio/sitespeed.io
+https://github.com/towfiqi/serpbear
+https://github.com/eliasdabbas/advertools
+
+
+4. TRÍCH XUẤT NỘI DUNG, TỪ KHÓA VÀ PHÂN NHÓM CHỦ ĐỀ
+
+https://github.com/adbar/trafilatura
+https://github.com/MaartenGr/KeyBERT
+https://github.com/MaartenGr/BERTopic
+
+
+5. TÍCH HỢP SEO VÀO WEBSITE WORDPRESS, NEXT.JS VÀ SITEMAP
+
+https://github.com/Yoast/wordpress-seo
+https://github.com/garmeeh/next-seo
+https://github.com/ekalinin/sitemap.js
+
+
+6. ASO VÀ NGHIÊN CỨU THỊ TRƯỜNG APP, GAME
+
+https://github.com/fastlane/fastlane
+https://github.com/rorkai/App-Store-Connect-CLI
+https://github.com/rorkai/app-store-connect-cli-skills
+https://github.com/JoMingyu/google-play-scraper
+https://github.com/facundoolano/app-store-scraper
+https://github.com/appgoblin-dev/adscrawler
+https://github.com/appgoblin-dev/appgoblin-data
+https://github.com/woctezuma/download-steam-reviews
+
+
+7. SEO VIDEO, NGHIÊN CỨU YOUTUBE VÀ XỬ LÝ TRANSCRIPT
+
+https://github.com/vid-io/vidiq-mcp
+https://github.com/eat-pray-ai/yutu
+https://github.com/googleapis/google-api-python-client
+https://github.com/yt-dlp/yt-dlp
+https://github.com/jdepoix/youtube-transcript-api
+https://github.com/SYSTRAN/faster-whisper
+https://github.com/ggml-org/whisper.cpp
+https://github.com/m-bain/whisperX
+
+
+8. HUGGING FACE: MODEL EMBEDDING VÀ RERANKER
+
+https://huggingface.co/Qwen/Qwen3-Embedding-0.6B
+https://huggingface.co/Qwen/Qwen3-Reranker-0.6B
+https://huggingface.co/AITeamVN/Vietnamese_Embedding_v2
+https://huggingface.co/BAAI/bge-m3
+https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+
+9. HUGGING FACE: MODEL VÀ DATASET CHUYÊN PHÂN NHÓM KEYWORD SEO
+
+Model:
+https://huggingface.co/Krasovskiy/kwtopic-pairs
+
+Dataset:
+https://huggingface.co/datasets/Krasovskiy/kwtopic-pairs-dataset
+
+
+10. HUGGING FACE SPACE ĐỂ THAM KHẢO GIAO DIỆN VÀ PROMPT
+
+https://huggingface.co/spaces/0xnu/seo-agent
+
+Ghi chú:
+Trong mã app.py đã kiểm tra, phần nghiên cứu keyword yêu cầu LLM
+ước lượng lượng tìm kiếm và cạnh tranh. Chỉ nên tham khảo giao diện
+và prompt; không coi các số ước lượng đó là dữ liệu thị trường đã đo.
+
+
+11. CÁC REPO ĐÃ NHẮC ĐẾN NHƯNG CẦN CÂN NHẮC TRƯỚC KHI DÙNG
+
+https://github.com/facundoolano/google-play-scraper
+Ghi chú: Tác giả thông báo không còn chủ động bảo trì, chủ yếu xem xét
+PR cộng đồng. Cần có khả năng sửa parser khi Google Play thay đổi.
+
+https://github.com/facundoolano/aso
+Ghi chú: Phù hợp tham khảo thuật toán hoặc thử nghiệm.
+Traffic score là điểm tự tính, không phải search volume thực.
+
+https://github.com/GeneralMills/pytrends
+Ghi chú: Repo đã archive. Không ưu tiên làm nền cho hệ thống mới.
+
+https://github.com/dataforseo/mcp-server-typescript-deprecated
+Ghi chú: Phiên bản MCP cũ đã deprecated.
+Dùng repo hiện hành:
+https://github.com/dataforseo/mcp-server-typescript

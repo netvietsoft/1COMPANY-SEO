@@ -1,0 +1,16 @@
+{
+  "publisher": "Apple Developer",
+  "title": "Get started with product page optimization",
+  "publisher_video_id": "tech-talks-10888",
+  "page": "https://developer.apple.com/videos/play/tech-talks/10888/",
+  "source_media": "https://devstreaming-cdn.apple.com/videos/tech-talks/10888/4/75B3FC7F-CB21-4CED-B75E-5FB0A7A9ACCE/downloads/tech-talks-10888_sd.mp4?dl=1",
+  "access": "publisher download",
+  "language": "en",
+  "caption_origin": "Apple timed transcript data-start; end times inferred from next cue, final end from audio duration",
+  "duration_seconds": 1690.036,
+  "cues": 558,
+  "local_files": {
+    "RESOURES/seo-media/apple-10888/apple-10888.en.srt": "95798fe54dbd92dde86d66b86b9ad2ffdb8276317d7a497c7fa0db6056ddb77a",
+    "RESOURES/seo-media/apple-10888/apple-10888.m4a": "de6c8c84499552711ba5d156c71112d244da9e9a93305f36045eebc9af60a9ba"
+  }
+}

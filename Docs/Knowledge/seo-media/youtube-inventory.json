@@ -1,0 +1,815 @@
+{
+  "checked_at": "2026-12-05T09:05:21.390323+00:00",
+  "sources": [
+    {
+      "source": "https://www.youtube.com/@SurferSEO",
+      "references": [
+        "yt.txt:9"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCmW0I6tx3Co4B6T2euHj6iw",
+      "channel": "Surfer Academy",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=QL_fgTOS4pI",
+      "title": "How to Write SEO Content That Ranks in Google and AI Search (Content Writing for SEO 2026 Guide)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AhrefsCom",
+      "references": [
+        "yt.txt:10",
+        "yt.txt:179"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCWquNQV8Y0_defMKnGKrFOQ",
+      "channel": "Ahrefs",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=b8PyeJOE--Y",
+      "title": "Keyword & Prompt Research for AI SEO (AEO) | 2.2. AEO Course by Ahrefs",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/neilpatel",
+      "references": [
+        "yt.txt:11",
+        "yt.txt:191"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCl-Zrl0QhF66lu1aGXaTbfw",
+      "channel": "Neil Patel",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=lz7U10yRx-Y",
+      "title": "I'll Teach You 98% of SEO in 10 Minutes",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@nathangotch",
+      "references": [
+        "yt.txt:12",
+        "yt.txt:188"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCNEsahyXxNJvYNsMhru-UzQ",
+      "channel": "Nathan Gotch",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=9CajZ7SJQ_w",
+      "title": "The Complete SEO Keyword Research Masterclass for 2026",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@GhulamAliseo",
+      "references": [
+        "yt.txt:13"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UC8bl_M7f2NFnKFQJmIb5AmQ",
+      "channel": "Ghulam Ali SEO",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=G-7gJY0egJE",
+      "title": "Untapped Local SEO Keyword Research Methods",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@distribbapp",
+      "references": [
+        "yt.txt:14"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCCN6jObwrmJFmIEvQOHj-Sg",
+      "channel": "Distribb",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=eeeLAlthEj8",
+      "title": "How to Do Keyword Research for SEO (Beginners Guide)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@MattDiggity",
+      "references": [
+        "yt.txt:15",
+        "yt.txt:194"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCP5A5lVxaT7cO_LehpxjTZg",
+      "channel": "Matt Diggity",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=0ccnRNTxwqc",
+      "title": "I Let AI Agents Run My SEO. Here’s what happened…",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@JakeAIMarketing",
+      "references": [
+        "yt.txt:16"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UC-ZUc2CLx3mwcq39zyqfhDA",
+      "channel": "Jake AI Marketing",
+      "titles_screened": 12,
+      "watch_url": "https://www.youtube.com/watch?v=PqKXA9LvWUc",
+      "title": "I Built an Entire SEO Automation to Rank #1 on Google for $1 (AI Agent + N8N)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@jonocatliff",
+      "references": [
+        "yt.txt:17",
+        "yt.txt:19"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCnzxPyNnn8jk4bHFk3JUBhA",
+      "channel": "Jono Catliff",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=PvGnb8tKtgw",
+      "title": "Claude Code SEO: Steal Your Competitor's Traffic (5 Prompts)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@sandyleeai",
+      "references": [
+        "yt.txt:18"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCcrH_UUxL4KFjS3pwaXvMXA",
+      "channel": "Sandy Lee AI",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=_m8SEL46YFc",
+      "title": "Would Claude Watermark End Your Content SEO?",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AgriciDaniel",
+      "references": [
+        "yt.txt:20"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCuCpyjRfW157950O5VBaWlw",
+      "channel": "Daniel Agrici",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=zO74OFIBndg",
+      "title": "Claude SEO 2.5: my free SEO plugin got a security upgrade",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@sellingwithnas",
+      "references": [
+        "yt.txt:21"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCKicxEde4D9n6yhntZy_EDw",
+      "channel": "Selling With Nas",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=aT3CD-h4TsE",
+      "title": "I built an SEO AI Agent that ranks me on Google and ChatGPT & Claude",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@patrickriceco",
+      "references": [
+        "yt.txt:22"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCMzvl2pyEcBfpykqzNvDmZw",
+      "channel": "Patrick Rice",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=RSstLmprj_s",
+      "title": "Google Search Console for AI Visibility: What Actually Matters with Matt from SEO Gets",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@GregIsenberg",
+      "references": [
+        "yt.txt:23"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCPjNBjflYl0-HQtUvOx0Ibw",
+      "channel": "Greg Isenberg",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=84q4WA3kA8Q",
+      "title": "Meta Muse AI Connectors: The App Store for AI?",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@roboverse987",
+      "references": [
+        "yt.txt:24"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCZ3KGRwOA_uONNE_6VGG2bA",
+      "channel": "Roboverse",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@matteo-AI-69",
+      "references": [
+        "yt.txt:25"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCGQ2e-iocKJn9tVEnO_OQbg",
+      "channel": "Matteo AI",
+      "titles_screened": 29
+    },
+    {
+      "source": "https://www.youtube.com/@BenAI92",
+      "references": [
+        "yt.txt:26"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UC3KK7ENB_ierAXvrxVNnbZQ",
+      "channel": "Ben AI",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@TheConversionClinic",
+      "references": [
+        "yt.txt:27"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCVRlMfP4z96xZNyoaEU_VGg",
+      "channel": "Josiah Roche — Google Ads + SEO Training",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=2R3CgLp4YHg",
+      "title": "AEO vs GEO vs SEO — (3 Search Strategies Explained)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@Nico_AIRanking",
+      "references": [
+        "yt.txt:28"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCWD0OMrAWdSUan3Hh_q9QCA",
+      "channel": "Nico | AI Ranking",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=A0wf7TnyK5U",
+      "title": "Hormozi Told SEO Agencies To Sell AEO. Here’s How To Do It Yourself In 20 Mins",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AISearchandInbound",
+      "references": [
+        "yt.txt:29"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCg7cL-3MHTR33W5Ft7pBcuA",
+      "channel": "Rob Hoffman ",
+      "titles_screened": 26,
+      "watch_url": "https://www.youtube.com/watch?v=DPKODJx-vcM",
+      "title": "6 Keywords That Rank #1 on Google (SEO Tutorial)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@GoogleSearchCentral",
+      "references": [
+        "yt.txt:176"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCWf2ZlNsCGDS89VBF_awNvA",
+      "channel": "Google Search Central",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=hBUuXgR-PSw",
+      "title": "AI Websites, Crawling and Search Console updates  (Q1 ‘26)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@semrush",
+      "references": [
+        "yt.txt:182"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCj7v9UM1aGx6GR-nsY-9u8w",
+      "channel": "Semrush",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=Jkv2czv45Qs",
+      "title": "Using Semrush to Create a Citable Pages Content Plan For GEO (From Scratch!)",
+      "player_reason": "Sign in to confirm you're human"
+    },
+    {
+      "source": "https://www.youtube.com/@Moz",
+      "references": [
+        "yt.txt:185"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCs26XZBwrSZLiTEH8wcoVXw",
+      "channel": "Moz",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=TzigSp1TRrU",
+      "title": "MozCon 2026 - Join us for the leading SEO and AI Search Conference",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AuthorityHacker",
+      "references": [
+        "yt.txt:197"
+      ],
+      "status": "discovery_pending",
+      "detail": "HTTP transport curl 22"
+    },
+    {
+      "source": "https://www.youtube.com/@ExposureNinja",
+      "references": [
+        "yt.txt:200"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCjzMc58B0E8ikYtW20_dUfg",
+      "channel": "Exposure Ninja",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=y3el5Cwpyk8",
+      "title": "Ultimate GEO / AEO Course for Marketing Leaders",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@RankMath",
+      "references": [
+        "yt.txt:203"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCI87SVbB_RAVCMubmVa3SIA",
+      "channel": "Rank Math SEO",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=wO28FZWmVwE",
+      "title": "The 2027 SEO & GEO Checklist (What Your Site Might Be Missing)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@IncomeSchool",
+      "references": [
+        "yt.txt:206"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCytOqtKYpACcWMD14UjhSeQ",
+      "channel": "Income School",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=2bCuhYvODBM",
+      "title": "Easy SEO Hacks You NEED to Do TODAY",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@MeasureSchool",
+      "references": [
+        "yt.txt:209"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UClgihdkPzNDtuoQy4xDw5mA",
+      "channel": "MeasureSchool",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=a_rp0KDEn_U",
+      "title": "Top 5 Data Analytics Trends for 2024",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AnalyticsMania",
+      "references": [
+        "yt.txt:212"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCOEX0WT2MJZX3ev954syP3A",
+      "channel": "Analytics Mania - Google Analytics & Tag Manager",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=G9q9UU2jvww",
+      "title": "Data Manager in Google Analytics 4 - New Feature",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@HubSpotMarketing",
+      "references": [
+        "yt.txt:215"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCVeuau7DLrg7zlAjxxDbdww",
+      "channel": "HubSpot Marketing",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@seongon",
+      "references": [
+        "yt.txt:261"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCtrrnzoBRCxAGEeQYlP5ipg",
+      "channel": "SEONGON",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=zPAOBDUVWFs",
+      "title": "Winning the AI Recommendation (Phần 3): Từ nền tảng SEO đến 7 bước để thương hiệu được AI đề xuất",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=GTV+SEO",
+      "references": [
+        "yt.txt:264"
+      ],
+      "status": "player_login_required",
+      "identity_evidence": "https://gtvseo.com/",
+      "channel_id": "UCj4C0vUfThkC_ul47dZbybw",
+      "channel": "GTV SEO",
+      "titles_screened": 20,
+      "watch_url": "https://www.youtube.com/watch?v=GYKUuAOAeHg",
+      "title": "Khóa học SEO Blueprint | Thành thạo SEO chỉ sau 27 giờ | GTV SEO",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=VietMoz+Academy",
+      "references": [
+        "yt.txt:267"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCGwCz2iUYt8BtbMujj6HnOA",
+      "channel": "VietMoz Academy",
+      "titles_screened": 6
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SEODO",
+      "references": [
+        "yt.txt:270"
+      ],
+      "status": "player_login_required",
+      "identity_evidence": "https://seodo.vn/",
+      "channel_id": "UCob2upiZtP_YBcPtQ0gV8sg",
+      "channel": "SEODO",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=G9GTDxUK4I4",
+      "title": "SEO GROWTH HACKING 2023 - SỰ KIỆN SEO LỚN NHẤT DO SEODO ĐỒNG TỔ CHỨC",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SEOSONA",
+      "references": [
+        "yt.txt:273"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UClCo5BZ8BmWUUc0QtpExS-g",
+      "channel": "Seosona",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=wCf9BucKwss",
+      "title": "Buổi 2 - [Mindset Đúng Khi Làm SEO] SEO Là Gì? 2 Ngộ Nhận Khiến Bạn Đi Sai Đường",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SEO+Cong+Huong",
+      "references": [
+        "yt.txt:276"
+      ],
+      "status": "discovery_pending",
+      "detail": "Identity unverified in channel search"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Vinalink+SEO",
+      "references": [
+        "yt.txt:279"
+      ],
+      "status": "discovery_pending",
+      "detail": "Identity unverified in channel search"
+    },
+    {
+      "source": "https://www.youtube.com/@appmasters",
+      "references": [
+        "yt.txt:464"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCSyXF669KRoj65UFVBC66Xw",
+      "channel": "App Masters",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=aut8B51wINM",
+      "title": "My Favorite ASO Tool for Keyword Research",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AndroidDevelopers",
+      "references": [
+        "yt.txt:467"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCVHFbqXqoYvEWM1Ddxl0QDg",
+      "channel": "Android Developers",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=3eyIKAAzY9Y",
+      "title": "Google Play PolicyBytes - October 2026 policy updates",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@AppleDeveloper",
+      "references": [
+        "yt.txt:470"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCwrVwiJllwhJUKXKmjLcckQ",
+      "channel": "Apple Developer",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=nr9nHEZJ7gQ",
+      "title": "Maximize your monetization efforts with App Store Connect Analytics | Apple",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=AppTweak+ASO",
+      "references": [
+        "yt.txt:473"
+      ],
+      "status": "player_login_required",
+      "identity_evidence": "https://www.apptweak.com/",
+      "channel_id": "UCZUg9QTOHBdasciePfwnwFg",
+      "channel": "AppTweak - App Store Marketing Platform",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=8CP8sPE_Bw0",
+      "title": "[AI in ASO] How AI is changing the app stores: what ASO teams should do now",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=MobileAction+ASO",
+      "references": [
+        "yt.txt:476"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCiR3InTmD6S6EO67brT_nNg",
+      "channel": "MobileAction",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=cTp13ewlARc",
+      "title": "How to Group the Keywords After Keyword Research?",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=App+Radar+ASO",
+      "references": [
+        "yt.txt:479"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCwFfQJIWBpSMtKghUkImwpQ",
+      "channel": "App Radar",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=z6UFkqHXuIo",
+      "title": "App Store Optimization for Apple: iOS Keyword Field 🔑",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=SplitMetrics",
+      "references": [
+        "yt.txt:482"
+      ],
+      "status": "player_login_required",
+      "identity_evidence": "https://splitmetrics.com/",
+      "channel_id": "UCPcUvTk791dYPDeVVlpveGg",
+      "channel": "SplitMetrics",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=fawD75jLC-E",
+      "title": "App Growth Week 2025 | How AI Aligns Apple Ads & ASO in 2026",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=AppsFlyer",
+      "references": [
+        "yt.txt:485"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCD_WD96-i5-2pe5r0x2tFyA",
+      "channel": "AppsFlyer",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=WPEo-W4Od24",
+      "title": "Mobile Marketing 2026: Retention, Trends & AI",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=RevenueCat",
+      "references": [
+        "yt.txt:488"
+      ],
+      "status": "discovery_pending",
+      "detail": "Identity unverified in channel search"
+    },
+    {
+      "source": "https://www.youtube.com/@SteamworksDev",
+      "references": [
+        "yt.txt:569"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCStZs-X5W6V3TFJLnwkzN5w",
+      "channel": "Steamworks Development",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@Gdconf",
+      "references": [
+        "yt.txt:572"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "identity_evidence": "https://gdconf.com/",
+      "channel_id": "UC0JB7TSe49lg56u6qH8y_MQ",
+      "channel": "GDC Festival of Gaming",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Chris+Zukowski+How+To+Market+A+Game",
+      "references": [
+        "yt.txt:575"
+      ],
+      "status": "discovery_pending",
+      "detail": "Identity unverified in channel search"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=GameAnalytics",
+      "references": [
+        "yt.txt:578"
+      ],
+      "status": "player_login_required",
+      "identity_evidence": "https://www.gameanalytics.com/",
+      "channel_id": "UCrnhvkBxGZEusttEojXeT7g",
+      "channel": "GameAnalytics",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=ldTdJOEXefw",
+      "title": "AnalyticsIQ Pro Retention Triggers: Measure retention the way your players play | GameAnalytics",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=GameRefinery",
+      "references": [
+        "yt.txt:581"
+      ],
+      "status": "discovery_pending",
+      "detail": "Identity unverified in channel search"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Deconstructor+of+Fun",
+      "references": [
+        "yt.txt:584"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCbJdp9rI3sDhVzKKZkWDZuw",
+      "channel": "Deconstructor of Fun",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Indie+Game+Marketing+Steam",
+      "references": [
+        "yt.txt:587"
+      ],
+      "status": "discovery_pending",
+      "detail": "Topic search; input does not identify a publisher"
+    },
+    {
+      "source": "https://www.youtube.com/@YouTubeCreators",
+      "references": [
+        "yt.txt:694"
+      ],
+      "status": "discovery_pending",
+      "detail": "'metadata'"
+    },
+    {
+      "source": "https://www.youtube.com/@creatorinsider",
+      "references": [
+        "yt.txt:697"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCGg-UqjRgzhYDPJMr-9HXCg",
+      "channel": "Creator Insider",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=D-FBTLrVsTM",
+      "title": "New! Custom Shorts thumbnails, Ask Studio multitasking, multi-track editing in YouTube Create",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@vidIQ",
+      "references": [
+        "yt.txt:700"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCZLFu8bHbwtnIgWLg5UtINw",
+      "channel": "vidIQ",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=XqrMMgQMUdk",
+      "title": "The New Thumbnail Trick For More Views",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@TubeBuddy",
+      "references": [
+        "yt.txt:703"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCo33niDKpTpgwZ_dohqvylg",
+      "channel": "TubeBuddy",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=Z7eUUns2v9k",
+      "title": "The New Era of YouTube SEO Has Just Begun (What Works Now)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@ThinkMediaTV",
+      "references": [
+        "yt.txt:706"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCGxjDWAN1KwrkXYVi8CXtjQ",
+      "channel": "Think Media",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@VideoCreators",
+      "references": [
+        "yt.txt:709"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCcB3bcWy0_QK7uPQvTD0LwQ",
+      "channel": "Video Creators",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@PrimalVideo",
+      "references": [
+        "yt.txt:712"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCO4Nw0vUpxgb0zsziJ1SaMg",
+      "channel": "Justin Brown - Primal Video",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@FilmBooth",
+      "references": [
+        "yt.txt:715"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCSQ6ebJE6MTrEAN_P-L-fuA",
+      "channel": "Film Booth",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=Nv60Vww-YZ4",
+      "title": "Thumbnail Hacks YouTubers Use To Hook You",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@PaddyGalloway",
+      "references": [
+        "yt.txt:718"
+      ],
+      "status": "discovery_pending",
+      "detail": "HTTP transport curl 22"
+    },
+    {
+      "source": "https://www.youtube.com/@NickNimmin",
+      "references": [
+        "yt.txt:721"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCei6wyubYC1I1FwZ54LZFiA",
+      "channel": "Nick Nimmin",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=No8Ep8GKEXk",
+      "title": "Upscale Your Thumbnails For Big Screens NOW! (Free)",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@ChannelMakers",
+      "references": [
+        "yt.txt:724"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCbayot0NQ0HWeCs9J8Mx7fA",
+      "channel": "Channel Makers",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=dmbOFDbNSo8",
+      "title": "This Will Change the Way You Make Thumbnails",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/@ColinandSamir",
+      "references": [
+        "yt.txt:727"
+      ],
+      "status": "no_topic_match_in_first_page",
+      "channel_id": "UCamLstJyCa-t5gfZegxsFMw",
+      "channel": "Colin and Samir",
+      "titles_screened": 30
+    },
+    {
+      "source": "https://www.youtube.com/@SocialMediaExaminer",
+      "references": [
+        "yt.txt:730"
+      ],
+      "status": "player_login_required",
+      "channel_id": "UCS3lFRhXKfCZ8FvRqPjy9NA",
+      "channel": "Social Media Examiner",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=iFbOD0Z6ueU",
+      "title": "YouTube Retention Strategy: How to Hook, Hold, and Convert Viewers",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Holistic+SEO",
+      "references": [
+        "chanel.txt:4"
+      ],
+      "status": "player_login_required",
+      "identity_evidence": "https://www.holisticseo.digital/",
+      "channel_id": "UCXTg_CjVldLQ1RH8jxTTqiw",
+      "channel": "Koray Tuğberk GÜBÜR",
+      "titles_screened": 30,
+      "watch_url": "https://www.youtube.com/watch?v=xh5rJlAbw5A",
+      "title": "SEO Masterclass: Scaling SEO Agencies with Topical Authority and Holistic SEO Mindset",
+      "player_reason": "Sign in to confirm you’re not a bot"
+    },
+    {
+      "source": "https://www.youtube.com/results?search_query=Crawling+Mondays",
+      "references": [
+        "chanel.txt:5"
+      ],
+      "status": "discovery_pending",
+      "detail": "Identity unverified in channel search"
+    }
+  ]
+}

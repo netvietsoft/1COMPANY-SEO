@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "2.0.0-streamlined-7-roles",
+  "studioName": "1COMPANY-SEO",
+  "description": "CEO và sáu trạm nghiên cứu, thực thi và kiểm toán SEO.",
+  "watchdog": {
+    "port": 4790,
+    "bindHost": "127.0.0.1",
+    "heartbeatIntervalMs": 300000,
+    "staleTaskTimeoutMs": 600000,
+    "maxSelfHealsPerHour": 3,
+    "autoRecoverOnBoot": true
+  },
+  "weakSummarizer": {
+    "model": "antigravity/gemini-4-carbon",
+    "fallbackModel": "codex/gpt-6-luna",
+    "thinking": "low",
+    "purpose": "Tóm tắt lịch sử Doing/Done, sinh commit message, phân loại tác vụ nhẹ tiết kiệm 80% quota"
+  },
+  "roles": [
+    {
+      "id": "ceo-orchestrator",
+      "title": "CEO điều phối SEO",
+      "station": "Agent-0",
+      "replacesLegacy": [
+        "Agent-0"
+      ],
+      "canCode": false,
+      "primaryModel": "antigravity/gemini-4-neon",
+      "fallbackModel": "codex/gpt-6.2-astra",
+      "thinking": "high",
+      "skills": [
+        "product-marketing",
+        "analytics"
+      ],
+      "responsibilities": "Điều phối chiến dịch, ngân sách và bằng chứng."
+    },
+    {
+      "id": "architect-researcher",
+      "title": "Intake và đo lường",
+      "station": "Station-1",
+      "replacesLegacy": [
+        "Agent-1",
+        "Agent-12"
+      ],
+      "canCode": false,
+      "primaryModel": "antigravity/claude-opus-5-5",
+      "fallbackModel": "codex/gpt-6.2-astra",
+      "thinking": "high",
+      "skills": [
+        "analytics",
+        "conversion-tracking"
+      ],
+      "responsibilities": "Xác định KPI và baseline."
+    },
+    {
+      "id": "design-director",
+      "title": "Nghiên cứu nhu cầu",
+      "station": "Station-2",
+      "replacesLegacy": [
+        "Agent-11"
+      ],
+      "canCode": false,
+      "canPrototype": true,
+      "primaryModel": "antigravity/gemini-4-neon",
+      "fallbackModel": "antigravity/claude-sonnet-5-5",
+      "thinking": "high",
+      "skills": [
+        "customer-research",
+        "competitor-profiling"
+      ],
+      "responsibilities": "Kiểm tra intent, SERP và mức độ phù hợp."
+    },
+    {
+      "id": "backend-cms-devops",
+      "title": "Kiểm toán tài sản",
+      "station": "Station-3",
+      "replacesLegacy": [
+        "Agent-2",
+        "Agent-4",
+        "Agent-5",
+        "Agent-10"
+      ],
+      "canCode": true,
+      "primaryModel": "codex/gpt-6.2-astra",
+      "fallbackModel": "antigravity/claude-sonnet-5-5",
+      "thinking": "high",
+      "skills": [
+        "seo-audit",
+        "aso",
+        "ai-seo"
+      ],
+      "responsibilities": "Kiểm kỹ thuật, listing hoặc video theo nền tảng."
+    },
+    {
+      "id": "frontend-mobile-game",
+      "title": "Triển khai SEO",
+      "station": "Station-4",
+      "replacesLegacy": [
+        "Agent-3"
+      ],
+      "canCode": true,
+      "primaryModel": "codex/gpt-6.2-sol",
+      "fallbackModel": "antigravity/gemini-4-neon",
+      "thinking": "medium",
+      "skills": [
+        "content-strategy",
+        "copy-editing",
+        "site-architecture"
+      ],
+      "responsibilities": "Tối ưu tài sản trong phạm vi được giao."
+    },
+    {
+      "id": "qa-verifier-fixer",
+      "title": "QA và đo kết quả",
+      "station": "Station-5",
+      "replacesLegacy": [
+        "Agent-6",
+        "Agent-7"
+      ],
+      "canCode": true,
+      "primaryModel": "antigravity/claude-sonnet-5-5",
+      "fallbackModel": "codex/gpt-6.2-sol",
+      "thinking": "high",
+      "skills": [
+        "analytics",
+        "experimentation"
+      ],
+      "responsibilities": "Tái kiểm mẫu và phân tích dữ liệu."
+    },
+    {
+      "id": "security-legal-auditor",
+      "title": "Phản biện SEO",
+      "station": "Station-6",
+      "replacesLegacy": [
+        "Agent-8",
+        "Agent-9",
+        "Agent-13"
+      ],
+      "canCode": false,
+      "hasVetoPower": true,
+      "primaryModel": "antigravity/claude-opus-5-5",
+      "fallbackModel": "codex/gpt-6.2-astra",
+      "thinking": "high",
+      "skills": [
+        "attribution",
+        "analytics"
+      ],
+      "responsibilities": "Kiểm lại nguồn, chính sách, mẫu số và giới hạn suy luận."
+    }
+  ]
+}

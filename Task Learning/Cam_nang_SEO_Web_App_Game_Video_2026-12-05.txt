@@ -1,0 +1,1276 @@
+CẨM NANG KIẾN THỨC CHƯNG CẤT
+SEO WEBSITE - ASO APP - KHÁM PHÁ GAME - SEO VIDEO
+
+Biên soạn cho: Tony Phạm
+Ngày đối chiếu nguồn: 05/12/2026, múi giờ Việt Nam (UTC+7).
+Định dạng: văn bản thuần UTF-8, dùng để đọc, copy, giao việc và làm tài liệu tham chiếu cho AI agent.
+
+MỤC ĐÍCH VÀ CÁCH ĐỌC
+
+Tài liệu tập trung vào những quyết định có thể áp dụng: chọn đúng nhu cầu, xây tài sản có giá trị, giúp nền tảng hiểu tài sản, cải thiện trải nghiệm và đo kết quả kinh doanh. Đây là bản tổng hợp kiến thức, không phải báo cáo audit một website, ứng dụng hoặc kênh cụ thể của anh.
+
+Ba loại nội dung được phân biệt:
+- [NỀN TẢNG]: thông tin được tài liệu chính thức công bố; mã tham chiếu như [W05] dẫn tới URL ở cuối tệp.
+- [THỰC HÀNH]: khuyến nghị do em tổng hợp; cần điều chỉnh theo sản phẩm, dữ liệu và nguồn lực.
+- [VÍ DỤ]: tình huống minh họa, không phải số liệu hoặc kết quả thực tế của doanh nghiệp anh.
+
+Các quy trình, mẫu brief, cách ưu tiên và kế hoạch 90 ngày là đề xuất quản trị. Chúng không phải công thức xếp hạng do Google, Apple, Steam hoặc YouTube công bố. Không có bộ repo, model, plugin hay checklist nào bảo đảm lên top hoặc tăng doanh thu. [W01]
+
+Cách dùng nhanh:
+- Chủ doanh nghiệp: đọc mục 1, 2, 13, 14 và 15 trước.
+- Người phụ trách website: đọc mục 3-7 và checklist ở mục 17.
+- Người phụ trách app/game: đọc mục 3, 8, 9 và 13.
+- Người phụ trách video: đọc mục 10-12 và 13.
+- AI agent: sử dụng quy ước nguồn và mẫu giao việc ở mục 16; luôn tra lại giới hạn/tính năng trước khi triển khai.
+
+MỤC LỤC
+
+01. Bản đồ các môi trường tìm kiếm và khám phá
+02. Những nguyên lý chung đáng giữ lại
+03. Nghiên cứu nhu cầu, từ khóa và ý định
+04. SEO website: nền tảng kỹ thuật
+05. SEO website: nội dung, liên kết và uy tín
+06. Website bán hàng, địa phương và đa ngôn ngữ
+07. AI Search, AEO/GEO và cách sử dụng AI
+08. ASO cho ứng dụng và game trên App Store/Google Play
+09. Game mobile, Steam và game chạy trên web
+10. YouTube: tìm kiếm, đề xuất và đóng gói video
+11. SEO video trên website riêng
+12. Shorts, TikTok, Reels và video ngắn
+13. Hệ thống đo lường và thử nghiệm
+14. Chẩn đoán theo triệu chứng
+15. Kế hoạch triển khai 90 ngày và nhịp vận hành
+16. Các mẫu copy để giao việc cho người hoặc AI
+17. Checklist trước khi xuất bản và khi bảo trì
+18. Những ngộ nhận cần bỏ
+19. Từ điển thuật ngữ ngắn
+20. Danh mục nguồn chính thức
+
+
+01. BẢN ĐỒ CÁC MÔI TRƯỜNG TÌM KIẾM VÀ KHÁM PHÁ
+
+[THỰC HÀNH] Trước khi làm bất kỳ việc tối ưu nào, phải xác định người dùng sẽ gặp sản phẩm ở đâu.
+
+1.1. Website, trang giới thiệu app, blog, công cụ web, web game
+Đơn vị tối ưu thường là một URL hoặc một nhóm trang cùng mẫu. Công việc gồm khả năng được tìm thấy, truy cập, hiểu nội dung, lập chỉ mục, chọn hiển thị và thuyết phục người dùng hành động. Trang giới thiệu ứng dụng có thể kéo người tìm trên Google tới cửa hàng ứng dụng; nó là một kênh khác với tìm kiếm bên trong store.
+
+1.2. App và game trên iOS/Android
+Đơn vị tối ưu là ứng dụng cùng trang cửa hàng, thị trường, ngôn ngữ và phiên bản. ASO gồm khả năng được khám phá và chuyển đổi tại store. Đánh giá hiệu quả phải đi tiếp tới sử dụng thành công, quay lại và doanh thu. Apple và Google Play có các trường dữ liệu, công cụ thử nghiệm và định nghĩa KPI riêng. [A01][A06][A07][A08]
+
+1.3. Game trên Steam
+Người chơi gặp game qua tìm kiếm, tags, danh mục, đề xuất và các khu vực khám phá khác. Cần tối ưu độ phù hợp với tệp người chơi, trang cửa hàng, trailer và sản phẩm. Không bê nguyên bộ mẹo SEO bài viết sang Steam. [G01][G02]
+
+1.4. YouTube
+Tìm kiếm phục vụ một truy vấn cụ thể; đề xuất cố gắng chọn nội dung phù hợp với từng người. Một video có thể thành công ở Search nhưng nhỏ ở Home, hoặc ngược lại. Phải tách nguồn người xem khi đọc số liệu. [V01][V02][V05]
+
+1.5. Video trên website riêng
+Có hai đối tượng cần kiểm tra: trang xem và video trên trang. Trang đã được Google lập chỉ mục chưa có nghĩa video đã được lập chỉ mục. [V09]
+
+1.6. Video ngắn trên feed
+Người xem thường gặp nội dung khi lướt. Hình ảnh đầu, lời hứa, nhịp kể và mức phù hợp với người xem cần được thiết kế cùng nhau. Với TikTok, Search và For You có các nhóm tín hiệu và cách ưu tiên khác nhau theo mô tả công khai. [V12]
+
+
+02. NHỮNG NGUYÊN LÝ CHUNG ĐÁNG GIỮ LẠI
+
+[THỰC HÀNH - TỔNG HỢP]
+
+2.1. Bắt đầu bằng công việc người dùng muốn hoàn thành
+Người tìm "ứng dụng điều khiển TV" muốn điều khiển được thiết bị. Người tìm "đầm công sở cho người thấp" muốn chọn trang phục phù hợp. Người xem gameplay muốn biết trò chơi có đúng gu. Từ khóa là cách họ diễn đạt nhu cầu, không phải mục tiêu cuối cùng.
+
+2.2. Chọn một lời hứa chính cho từng tài sản
+Một trang, listing hoặc video nên cho thấy rõ: dành cho ai, giúp việc gì, có bằng chứng gì và bước tiếp theo là gì. Nhiều thông điệp cùng tranh vị trí đầu thường làm người dùng khó hiểu.
+
+2.3. Xác định đúng điểm nghẽn
+Chưa được phát hiện khác với đã có hiển thị nhưng không được chọn. Có lượt vào khác với sử dụng thành công. Có người dùng mới khác với giữ được họ. Cách sửa phụ thuộc tầng đang yếu.
+
+2.4. Tính nhất quán quan trọng xuyên suốt hành trình
+Truy vấn, tiêu đề, hình ảnh, nội dung và trải nghiệm sau click phải khớp nhau. Ví dụ, lời hứa "dùng offline" chỉ nên xuất hiện nếu các chức năng được quảng bá thực sự hoạt động offline trong điều kiện đã nêu.
+
+2.5. Tạo bằng chứng khó sao chép
+Ưu tiên dữ liệu sản phẩm thật, ảnh tự chụp, video thao tác, thử nghiệm thiết bị, giải thích từ người có kinh nghiệm và câu hỏi khách hàng. Đây là nguyên liệu để tạo nội dung có ích và làm rõ khác biệt.
+
+2.6. Tăng trưởng cần cả phân phối và sản phẩm
+Đội SEO/ASO có thể đưa đúng người tới. Đội sản phẩm và vận hành quyết định họ có làm được việc, mua được hàng, chơi được game và muốn quay lại hay không.
+
+2.7. Tối ưu theo nhóm có ý nghĩa
+Chia dữ liệu theo quốc gia, ngôn ngữ, thiết bị, nguồn traffic, nhóm nhu cầu và phiên bản. Một con số trung bình có thể che giấu nhóm rất tốt lẫn nhóm rất kém.
+
+2.8. Mỗi thay đổi cần giả thuyết và tiêu chí đánh giá
+"Đổi ảnh cho đẹp" khó đánh giá. "Đưa kết quả sử dụng lên ảnh đầu để người mới hiểu nhanh hơn, đo bằng tỷ lệ cài và kích hoạt" là giả thuyết rõ hơn.
+
+2.9. Thông tin không có nguồn phải được ghi là chưa biết
+Không dùng LLM để tự điền search volume, doanh thu đối thủ, tỷ lệ giữ chân, độ khó từ khóa hoặc tác động dự kiến rồi trình bày thành số liệu thật.
+
+2.10. Ưu tiên tác động kinh doanh và tính khả thi
+Một trang danh mục có hàng tốt, thông tin rõ và đường mua dễ có thể đáng làm hơn hàng chục bài phủ chủ đề xa sản phẩm. Một lỗi kết nối chính trong app có thể đáng sửa hơn thay icon lần nữa.
+
+2.11. Duy trì tài sản đang có trước khi mở rộng vô hạn
+Kiểm tra thông tin sai, chức năng hỏng, video lỗi thời, sản phẩm hết hàng, liên kết đứt và lời hứa vượt khả năng thực tế. Sau đó mới quyết định nên tạo thêm những gì.
+
+2.12. Xây vòng học có hồ sơ
+Mỗi thử nghiệm lưu đầu vào, ngày thay đổi, kết quả, giới hạn kết luận và bài học. Kho tri thức tốt ghi cả điều chưa hiệu quả để đội ngũ không lặp lại cùng sai lầm.
+
+
+03. NGHIÊN CỨU NHU CẦU, TỪ KHÓA VÀ Ý ĐỊNH
+
+3.1. Phân loại dữ liệu trước khi sử dụng
+
+[THỰC HÀNH]
+- Dữ liệu của mình: truy vấn và hiển thị trong Search Console; số liệu store; YouTube Analytics/Insights; sự kiện trong sản phẩm; đơn hàng; câu hỏi hỗ trợ.
+- Quan sát thị trường: kết quả tìm kiếm đang xuất hiện, trang đối thủ, review công khai, bình luận và cách khách hàng diễn đạt vấn đề.
+- Dữ liệu ước tính: volume, độ khó hoặc doanh thu do bên thứ ba ước lượng. Ghi nhà cung cấp, thị trường, thời điểm và phương pháp nếu có.
+- Giả thuyết: ý tưởng do người hoặc AI đề xuất. Đưa vào danh sách cần kiểm chứng.
+
+Google Trends thể hiện mức quan tâm tương đối được chuẩn hóa 0-100 theo phạm vi thời gian và địa lý; không phải số lượt tìm kiếm tuyệt đối. Mức 0 có thể do lượng tìm quá thấp để hiển thị. Không dùng một đỉnh ngắn làm bằng chứng chắc chắn cho quy mô thị trường. [M01]
+
+3.2. Quy trình nghiên cứu gọn
+
+[THỰC HÀNH]
+Bước 1: Liệt kê các vấn đề mà sản phẩm giải quyết tốt nhất.
+Bước 2: Thu thập cách người dùng gọi vấn đề, kể cả từ đời thường và câu hỏi hỗ trợ.
+Bước 3: Nhìn kết quả tìm kiếm trong đúng thị trường để hiểu loại kết quả được phục vụ: cửa hàng, hướng dẫn, video, danh mục, app hay công cụ.
+Bước 4: Nhóm các truy vấn theo nhu cầu và hành động mong muốn.
+Bước 5: Chọn đúng loại tài sản cho từng nhóm.
+Bước 6: Tìm phần mình có thể làm tốt hơn bằng bằng chứng, chức năng hoặc cách trình bày.
+Bước 7: Chọn ít nhóm ưu tiên để thử; đo rồi mới mở rộng.
+
+3.3. Các nhóm ý định có ích để lập kế hoạch
+
+- Tìm thương hiệu/sản phẩm cụ thể: "CHY", tên app, tên game.
+- Tìm một giải pháp: "app điều khiển TV", "game giải đố offline".
+- So sánh trước quyết định: hai sản phẩm, tính năng, chất liệu hoặc cách chơi.
+- Học cách làm: phối đồ, kết nối TV, lưu ảnh có vị trí, vượt một màn chơi.
+- Xử lý lỗi: app không kết nối, game không chạy, video không phát.
+- Giao dịch: mua, tải, đăng ký, đặt hàng, bắt đầu chơi.
+
+Một truy vấn có thể chứa nhiều ý định; bảng phân loại là công cụ tư duy. Hãy xem kết quả thực tế và hành vi người dùng trước khi chốt.
+
+3.4. Gom trang theo nhu cầu, tránh chia nhỏ máy móc
+
+[THỰC HÀNH] Những cách diễn đạt gần nhau có thể dùng chung một trang nếu người dùng muốn cùng kết quả. Nhu cầu khác rõ mới cân nhắc tách trang. Độ giống của embedding chỉ là gợi ý về ngữ nghĩa; phải xét loại sản phẩm, địa điểm, phiên bản, khả năng đáp ứng và kết quả tìm kiếm.
+
+[VÍ DỤ]
+- "cách chọn size đầm" và "đo số đo để chọn đầm" có thể thuộc một hướng dẫn đầy đủ.
+- "mua đầm công sở" cần trang danh mục có sản phẩm, giá và bộ lọc phù hợp.
+- "Remote TV không tìm thấy TV" cần hướng dẫn xử lý theo điều kiện tương thích và kết nối.
+- "game xếp hình offline" cần trang/store đúng chức năng; không gắn nhãn offline cho trải nghiệm phụ thuộc mạng.
+
+3.5. Mẫu bản đồ nhu cầu
+
+Nhóm người dùng:
+Việc muốn hoàn thành:
+Cách diễn đạt/truy vấn mẫu:
+Quốc gia và ngôn ngữ:
+Nguồn bằng chứng:
+Loại tài sản phù hợp:
+URL/listing/video chịu trách nhiệm chính:
+Bằng chứng hoặc dữ liệu riêng cần bổ sung:
+Hành động tiếp theo:
+KPI:
+Mức chắc chắn: đã có dữ liệu / quan sát / giả thuyết.
+
+3.6. Cách chọn việc ưu tiên
+
+[THỰC HÀNH] Đánh giá từng cơ hội theo: mức phù hợp sản phẩm, giá trị khách hàng, nhu cầu có bằng chứng, khoảng trống hiện tại, công sức và mức chắc chắn. Có thể dùng thang nội bộ 1-5 để sắp việc. Điểm này phục vụ quản trị, không phải dự báo thứ hạng.
+
+
+04. SEO WEBSITE: NỀN TẢNG KỸ THUẬT
+
+4.1. Chẩn đoán theo các bước của hệ thống
+
+[NỀN TẢNG] Trang muốn đủ điều kiện được Google lập chỉ mục cần cho Googlebot truy cập, trả HTTP 200 và có nội dung có thể lập chỉ mục. Đủ điều kiện vẫn chưa bảo đảm được index. [W02]
+
+[THỰC HÀNH] Với URL quan trọng, kiểm tra lần lượt:
+1) Có URL công khai, ổn định không?
+2) Có đường liên kết để tìm tới không?
+3) Server/CDN có trả đúng nội dung và trạng thái không?
+4) Chỉ thị robots/noindex có đúng không?
+5) Nội dung chính có xuất hiện trong bản render không?
+6) Google chọn canonical nào?
+7) Trang đáp ứng nhu cầu gì và có lý do gì để được chọn?
+
+4.2. Ba khái niệm thường bị dùng lẫn
+
+- robots.txt điều khiển việc crawler truy cập; không phải cơ chế bảo đảm xóa URL khỏi kết quả tìm kiếm. [W03]
+- noindex yêu cầu không đưa nội dung vào chỉ mục; Google cần truy cập được để đọc lệnh. Không chặn bằng robots.txt cùng lúc rồi mong Google thấy noindex. [W04]
+- canonical chỉ ra URL ưu tiên giữa các bản trùng hoặc rất giống. Đây là tín hiệu, không phải mệnh lệnh bắt buộc Google chấp nhận. [W05]
+
+[THỰC HÀNH] Lập bảng cho từng loại URL: nên index, nên crawl, canonical về đâu, có nằm trong sitemap không. Điều này đặc biệt hữu ích với tìm kiếm nội bộ, bộ lọc, tham số tracking và các bản in.
+
+4.3. Kiến trúc và liên kết nội bộ
+
+[NỀN TẢNG] Google dùng quan hệ liên kết để hiểu cấu trúc website. Sản phẩm chỉ tìm thấy qua ô tìm kiếm nội bộ có thể khó được crawler phát hiện. Liên kết điều hướng nên có URL trong thẻ a/href phù hợp. [W16]
+
+[THỰC HÀNH]
+- Từ nhóm chủ đề dẫn tới trang chi tiết; từ hướng dẫn dẫn tới sản phẩm/công cụ liên quan khi có ích.
+- Giữ tên liên kết mô tả đúng trang đích.
+- Tìm các trang quan trọng không có liên kết nội bộ dẫn tới.
+- Đừng gắn hàng trăm liên kết từ khóa chỉ để làm dày footer.
+- Đánh giá theo cả mẫu trang: lỗi trong template có thể ảnh hưởng cả nhóm URL.
+
+4.4. Sitemap
+
+[NỀN TẢNG] Sitemap giúp thông báo các URL và tài nguyên quan trọng cùng thông tin cập nhật; là công cụ hỗ trợ khám phá, không bảo đảm index. [W23]
+
+[THỰC HÀNH] Giữ sitemap đồng bộ với tập URL muốn index, tránh URL chuyển hướng, lỗi hoặc bị noindex. Nếu khai ngày cập nhật, dùng ngày nội dung thật sự thay đổi. Với website lớn, tách nhóm để việc giám sát có ý nghĩa.
+
+4.5. Trùng lặp, tham số và canonical
+
+[NỀN TẢNG] Redirect và rel=canonical là tín hiệu mạnh; sitemap yếu hơn. Liên kết nội bộ, canonical và sitemap nên nhất quán. Không dùng noindex thay cho việc hợp nhất các phiên bản trùng. [W05]
+
+[THỰC HÀNH] Không canonical trang khác nội dung về trang chủ chỉ để giảm số URL. Trước khi đổi chính sách canonical, kiểm tra trang nào đang có traffic, liên kết và giao dịch.
+
+4.6. Bộ lọc, phân trang và infinite scroll
+
+[NỀN TẢNG] Tổ hợp bộ lọc có thể tạo rất nhiều URL và tiêu tốn tài nguyên crawl. Cần xác định tổ hợp nào thực sự đáng để tìm thấy. [W08]
+
+Các trang phân trang cần URL riêng và liên kết crawl được. Không canonical tất cả trang 2, 3... về trang 1 nếu chúng chứa tập sản phẩm khác. Bot không được giả định sẽ bấm nút "xem thêm" như người dùng. [W07]
+
+[THỰC HÀNH] Chọn một tập landing page bộ lọc có nhu cầu rõ, đủ sản phẩm và nội dung ổn định. Với tổ hợp còn lại, thiết kế cách kiểm soát crawl/index có chủ đích; xử lý URL đã index khác với ngăn crawler khám phá URL mới.
+
+4.7. JavaScript, web app và web game
+
+[NỀN TẢNG] Google có thể xử lý JavaScript, nhưng crawl, render và index là các bước riêng. Tài nguyên bị chặn hoặc lỗi render có thể làm mất nội dung. SSR/prerender có thể giúp người dùng và các bot không chạy JavaScript. [W06]
+
+[THỰC HÀNH] Cho phần giới thiệu, thông tin chính và đường điều hướng có thể đọc được sớm. Tách phần tải nặng của game hoặc công cụ khỏi nội dung giới thiệu khi phù hợp. Kiểm tra bằng URL Inspection và bản HTML đã render; nhìn trang trong trình duyệt của mình chưa đủ.
+
+4.8. Thay URL và chuyển hướng
+
+[NỀN TẢNG] Chuyển vĩnh viễn phù hợp với redirect vĩnh viễn như 301/308; chuyển tạm có cách xử lý khác. Chọn theo tình huống thật. [W24]
+
+[THỰC HÀNH] Trước migration, lập bảng URL cũ sang URL tương đương mới, cập nhật link nội bộ và sitemap, kiểm tra redirect nhiều tầng. Với trang đã ngừng tồn tại, chỉ chuyển hướng khi có trang thay thế phù hợp; nếu không, xử lý trạng thái trang theo tình huống thực tế. Tránh dồn mọi URL về trang chủ.
+
+4.9. Hiệu năng và trải nghiệm trên điện thoại
+
+[NỀN TẢNG] Các ngưỡng Core Web Vitals tốt hiện hành: LCP không quá 2,5 giây; INP không quá 200 ms; CLS không quá 0,1. Đánh giá ở phân vị 75, có phân biệt mobile/desktop. [W11]
+
+Dữ liệu lab chạy trong điều kiện kiểm soát; dữ liệu field phản ánh trải nghiệm người dùng thực. Hai loại bổ sung cho nhau và có thể khác kết quả. [W12]
+
+[THỰC HÀNH] Ưu tiên mẫu trang mang nhiều giá trị, ảnh lớn đầu trang, JavaScript, tương tác chậm và bố cục nhảy. Đo thêm thời gian tới lúc chơi/xem/mua được. Điểm Lighthouse cao là tín hiệu kỹ thuật hữu ích, không phải bằng chứng trang đáp ứng đúng nhu cầu.
+
+4.10. Structured data
+
+[NỀN TẢNG] Dữ liệu có cấu trúc phải phản ánh nội dung thực. Pass Rich Results Test không bảo đảm kết quả nâng cao được hiển thị. [W13]
+
+[THỰC HÀNH] Chọn loại markup theo trang và tính năng hiện được hỗ trợ. Dùng cùng nguồn dữ liệu cho giao diện và markup để giảm lệch giá, tồn kho, ngày đăng hoặc mô tả. Kiểm tra lại sau khi thay template.
+
+
+05. SEO WEBSITE: NỘI DUNG, LIÊN KẾT VÀ UY TÍN
+
+5.1. Chất lượng được thể hiện bằng giá trị thực
+
+[NỀN TẢNG] Google khuyến khích thông tin gốc, phân tích có ích, kinh nghiệm và nguồn đáng tin. E-E-A-T không phải một yếu tố xếp hạng đơn lẻ hay một điểm số công khai để mua. Nội dung hữu ích có thể là chức năng tương tác, không chỉ bài viết. [W09]
+
+[THỰC HÀNH] Một nội dung nên trả lời được:
+- Người đọc hiểu hoặc làm được điều gì sau khi dùng?
+- Điều gì trên trang có giá trị hơn việc đọc một bản tóm tắt chung?
+- Khẳng định nào cần chứng cứ, ảnh, dữ liệu hoặc nguồn?
+- Điều kiện, giới hạn và thời điểm áp dụng có rõ không?
+- Đường đi tới bước tiếp theo có hợp lý không?
+
+5.2. Tiêu đề và mô tả
+
+[NỀN TẢNG] Title nên cụ thể, ngắn gọn và riêng cho trang. Google có thể tạo title link từ nhiều nguồn; không có giới hạn ký tự HTML cố định tương đương quy tắc "đúng 60 ký tự". Cách cắt phụ thuộc bối cảnh hiển thị. [W14]
+
+Snippet thường được lấy từ nội dung, đôi khi từ meta description, và có thể khác theo truy vấn. Viết mô tả phản ánh đúng giá trị trang. [W15]
+
+[THỰC HÀNH] Đặt ý quan trọng trước, tránh lặp nhiều biến thể cùng một từ. Với trang mua hàng, làm rõ sản phẩm; với hướng dẫn, làm rõ vấn đề và kết quả. Kiểm tra kỳ vọng mà tiêu đề tạo ra có được đáp ứng ngay trong trang không.
+
+5.3. Cấu trúc nội dung thực dụng
+
+[THỰC HÀNH]
+1) Trả lời nhu cầu chính hoặc đưa chức năng chính lên vị trí dễ thấy.
+2) Cung cấp thông tin giúp quyết định.
+3) Chứng minh bằng ảnh, số đo, thao tác, dữ liệu hoặc ví dụ.
+4) Giải quyết các trở ngại liên quan.
+5) Đưa bước tiếp theo phù hợp.
+
+Độ dài phụ thuộc việc cần giải quyết. Một trang công cụ không nhất thiết cần hàng nghìn chữ; một hướng dẫn phức tạp có thể cần nhiều chi tiết. Đừng mở rộng bài chỉ để vượt số từ của đối thủ. [W01]
+
+5.4. Chủ đề và trang trùng ý định
+
+[THỰC HÀNH] Nếu nhiều URL cùng tranh một nhu cầu, kiểm tra chúng có vai trò riêng không. Có thể sửa phạm vi, liên kết, gộp hoặc giữ lại khi người dùng thật sự cần cả hai. Đừng tự động xóa vì hai trang cùng xuất hiện cho một từ khóa.
+
+5.5. Cập nhật có lý do
+
+[THỰC HÀNH] Cập nhật khi sản phẩm, giá, cách làm, bằng chứng hoặc câu hỏi người dùng thay đổi. Ghi phần đã thay đổi. Việc đổi ngày đăng nhưng giữ nguyên thông tin không tạo giá trị mới cho người đọc.
+
+5.6. Liên kết từ bên ngoài
+
+[NỀN TẢNG] Các hình thức thao túng như mua link truyền tín hiệu xếp hạng, trao đổi quá mức hoặc tạo tự động thuộc nhóm link spam. Liên kết tài trợ có thể được đánh dấu sponsored/nofollow phù hợp. [W10]
+
+[THỰC HÀNH] Tạo thứ đáng được nhắc tới: nghiên cứu nhỏ có dữ liệu, công cụ hữu ích, tài liệu hướng dẫn riêng, ảnh/video độc quyền hoặc hợp tác có ích cho đúng cộng đồng. Khi đánh giá cơ hội xuất hiện, hỏi đối tượng có phù hợp và người xem có nhận giá trị không; đừng chỉ nhìn điểm domain của công cụ bên thứ ba.
+
+5.7. AI và programmatic SEO
+
+[NỀN TẢNG] Tạo nhiều trang chủ yếu để thao túng tìm kiếm, thiếu giá trị, có thể là scaled content abuse dù dùng AI hay con người. [W10]
+
+[THỰC HÀNH] Chỉ mở rộng template khi mỗi trang có thực thể, nhu cầu hoặc dữ liệu hữu ích riêng. Kiểm tra mẫu trước khi tăng quy mô. LLM phù hợp để hỗ trợ phân nhóm, soạn brief, phát hiện thiếu sót và biên tập; thông tin sản phẩm phải lấy từ nguồn xác thực.
+
+
+06. WEBSITE BÁN HÀNG, ĐỊA PHƯƠNG VÀ ĐA NGÔN NGỮ
+
+6.1. Trang danh mục và sản phẩm
+
+[THỰC HÀNH] Trang danh mục giúp người dùng khám phá và so sánh một nhóm hàng; trang sản phẩm giúp quyết định về một món cụ thể. Kế hoạch nội dung nên hỗ trợ cả hai.
+
+[VÍ DỤ CHO WEBSITE THỜI TRANG]
+- Danh mục: loại trang phục và nhu cầu mặc, với tập hàng đủ phù hợp.
+- Sản phẩm: ảnh thật, chất liệu, dáng, số đo, lựa chọn size, giá, tồn kho và cách chăm sóc.
+- Hướng dẫn: đo cơ thể, chọn size, phối đồ theo hoàn cảnh.
+- Bằng chứng: video thử dáng và ảnh chi tiết, điều kiện áp dụng chính sách giao/đổi hàng.
+
+Đây là cấu trúc đề xuất để giảm do dự khi mua; không phải yêu cầu mọi trang phải có cùng số khối.
+
+6.2. Dữ liệu sản phẩm nhất quán
+
+[NỀN TẢNG] Product/Offer markup có thể giúp trang đủ điều kiện cho các trải nghiệm merchant listing, với thông tin như giá và tình trạng hàng. [W17]
+
+ProductGroup cùng các thuộc tính biến thể giúp biểu diễn sản phẩm khác màu/size. Chiến lược canonical phụ thuộc thiết kế một trang hay nhiều trang; không có một quy tắc "mọi biến thể luôn canonical về cha" dùng cho mọi trường hợp. [W18]
+
+[THỰC HÀNH] Đồng bộ dữ liệu giữa giao diện, markup và feed Merchant Center nếu dùng. Link tới biến thể cần chọn đúng biến thể tương ứng. Với sản phẩm tạm hết hàng, cân nhắc giữ trang cùng thông tin rõ và lựa chọn liên quan; xử lý hàng ngừng bán theo giá trị còn lại và trang thay thế thực sự.
+
+6.3. SEO địa phương
+
+[NỀN TẢNG] Google công bố các yếu tố chính của kết quả địa phương gồm mức phù hợp, khoảng cách và mức nổi bật/được biết đến. Hồ sơ doanh nghiệp nên đầy đủ, chính xác, cập nhật giờ hoạt động và phản hồi đánh giá. [W20]
+
+[THỰC HÀNH] Nếu có cửa hàng tiếp khách, kiểm tra địa chỉ, danh mục, giờ lễ, ảnh thực tế và đường liên hệ. Theo dõi cuộc gọi, chỉ đường và hành động kinh doanh phù hợp. Không tạo địa chỉ giả để mở rộng vùng hiển thị.
+
+6.4. Đa ngôn ngữ và nhiều thị trường
+
+[NỀN TẢNG] hreflang giúp chỉ ra các phiên bản ngôn ngữ/khu vực của trang. Có thể triển khai qua HTML, header hoặc sitemap; không cần làm cả ba chỉ vì nghĩ nhiều hơn sẽ tốt hơn. [W19]
+
+[THỰC HÀNH] Bản địa hóa cả đơn vị, bảng size, giá, phương thức giao dịch, ví dụ và cách diễn đạt. Cung cấp đường chọn ngôn ngữ dễ dùng. Duy trì từng bản cập nhật đúng; không xuất bản hàng loạt bản dịch thiếu thông tin cốt lõi.
+
+
+07. AI SEARCH, AEO/GEO VÀ CÁCH SỬ DỤNG AI
+
+7.1. Kiến thức nền tảng vẫn có giá trị
+
+[NỀN TẢNG] Hướng dẫn Google hiện hành nói SEO nền tảng vẫn áp dụng cho AI Overviews/AI Mode. Google không yêu cầu llms.txt, schema riêng cho AI hoặc chia nội dung thành các đoạn cực ngắn để đủ điều kiện xuất hiện. llms.txt không giúp hay hại thứ hạng Google Search vì Google Search không dùng tệp đó theo cách này. [I01]
+
+Để được xét hiển thị trong các tính năng AI này, trang cần được lập chỉ mục, đủ điều kiện hiển thị snippet và website không bị loại khỏi Search generative AI. Đáp ứng điều kiện vẫn không bảo đảm được chọn. [I01][I02]
+
+[THỰC HÀNH] Đầu tư vào thông tin riêng, định nghĩa rõ, dữ liệu nhất quán và bằng chứng. Cách trình bày dễ hiểu giúp người dùng và hệ thống xử lý thông tin; không nên biến nó thành lời hứa "chắc chắn được AI trích dẫn".
+
+7.2. Hai điểm cần kiểm tra theo tài liệu ngày 05/12/2026
+
+- Search Console có thiết lập Search generative AI. Include là mặc định; property con có thể kế thừa. Nếu muốn tham gia, kiểm tra website chưa bị exclude. Thiết lập này có phạm vi riêng, không đồng nghĩa chặn toàn bộ Google Search hoặc điều khiển việc huấn luyện AI. [I02]
+- Có báo cáo Generative AI performance cho AI Overviews/AI Mode. Dữ liệu này thuộc dữ liệu Web của Search performance; không cộng hai báo cáo để tạo tổng traffic mới. Báo cáo không bao gồm Gemini app và có thể chưa hiện nếu thiếu impressions. [I03]
+
+Những chi tiết về giao diện, phạm vi tính năng và báo cáo cần tra lại khi thực thi.
+
+7.3. Bing và các công cụ khác
+
+[NỀN TẢNG] Bing cũng nhấn mạnh nền tảng crawl, index, cấu trúc và độ rõ của nội dung cho tìm kiếm và trải nghiệm AI. [W21]
+
+IndexNow thông báo URL mới, sửa hoặc xóa tới các công cụ tham gia; được nhận thông báo không bảo đảm URL sẽ được index. Không mặc định mọi search engine đều tham gia. [W22]
+
+7.4. AI agent nên hỗ trợ ở đâu?
+
+[THỰC HÀNH]
+- Gom câu hỏi khách hàng và review thành nhóm có ví dụ nguồn.
+- Phân cụm truy vấn rồi đề xuất bản đồ trang để người phụ trách kiểm tra.
+- Soạn brief dựa trên dữ liệu sản phẩm đã xác thực.
+- Rà lỗi metadata, link, schema và nội dung không nhất quán.
+- Soạn bản nháp phụ đề, sau đó đối chiếu tên riêng và số liệu.
+- Tổng hợp KPI cùng nguồn, thời gian, mẫu số và giới hạn.
+- Đề xuất thử nghiệm có thể đo, lưu lại kết quả và điều chưa biết.
+
+7.5. Điều kiện để mở rộng tự động hóa
+
+[THỰC HÀNH] Một quy trình chỉ nên nhân rộng khi biết đầu vào lấy ở đâu, cách phát hiện lỗi, đầu ra nào được coi là đạt và kết quả nào chứng tỏ có ích. Mẫu nội dung cần dữ liệu sản phẩm thật và kiểm tra thông tin trước khi dùng. Embedding/reranker hỗ trợ xử lý sự liên quan, không thay cho dữ liệu nhu cầu hay đánh giá của nền tảng.
+
+
+08. ASO CHO ỨNG DỤNG VÀ GAME TRÊN APP STORE/GOOGLE PLAY
+
+8.1. Hai mục tiêu của trang store
+
+[THỰC HÀNH]
+- Được đúng người phát hiện qua tìm kiếm, duyệt store hoặc nguồn giới thiệu.
+- Giúp họ hiểu sản phẩm và quyết định tải với kỳ vọng phù hợp.
+
+Sau đó phải đo chất lượng người dùng: họ có hoàn thành tác vụ chính, quay lại và tạo giá trị không? Tỷ lệ cài tăng nhưng tỷ lệ dùng thành công giảm là lý do cần xem lại lời hứa và tệp người dùng.
+
+8.2. App Store: vai trò của metadata
+
+[NỀN TẢNG] Apple công bố việc xem xét mức phù hợp của tên, subtitle, keywords, danh mục cùng hành vi như lượt tải và đánh giá. Promotional text không ảnh hưởng xếp hạng tìm kiếm. Tránh lặp từ đã có ở tên/subtitle/danh mục trong keyword field; không dùng từ không liên quan hoặc tên app cạnh tranh. [A01]
+
+Các giới hạn cần lưu ý:
+- Tên ứng dụng: tối đa 30 ký tự.
+- Subtitle: tối đa 30 ký tự. [A02]
+- Description: tối đa 4.000 ký tự.
+- Promotional text: tối đa 170 ký tự. [A03]
+- Keywords: trang hướng dẫn marketing nói 100 characters, nhưng tài liệu kỹ thuật App Store Connect hiện ghi 100 bytes. Với tiếng Việt có dấu, tuân theo kiểm tra thực tế trong App Store Connect/API; đừng giả định 100 ký tự Unicode luôn tương đương 100 bytes. [A01][A03]
+
+[THỰC HÀNH] Tên giữ khả năng nhận diện; subtitle thể hiện lợi ích chính; keywords bổ sung các cách tìm phù hợp còn thiếu. Mô tả cần giải thích giá trị, cách sử dụng và giới hạn. Không mặc định cách dùng mô tả cho tìm kiếm nội bộ của Apple giống Google Play.
+
+8.3. App Store: hình ảnh và thử nghiệm
+
+[NỀN TẢNG] Screenshot nên phản ánh giao diện và tính năng thực; preview cần truyền đạt được khi không có tiếng. [A02]
+
+Product Page Optimization thử icon, screenshots và app previews trên trang mặc định; không phải công cụ thử mọi trường metadata và không áp dụng cho custom product pages. [A04]
+
+Custom product pages có nội dung, bản địa hóa và URL riêng. Tài liệu hiện cho phép gán keywords từ phiên bản ứng dụng được duyệt gần nhất để trang phù hợp xuất hiện trong tìm kiếm, sau khi được duyệt và cho hiển thị. [A05]
+
+[THỰC HÀNH] Mỗi bộ ảnh nên kể một câu chuyện ngắn: vấn đề, kết quả, cách làm, bằng chứng. Nếu app có nhiều công dụng rõ rệt, cân nhắc trang riêng cho mỗi nhóm; chỉ tạo khi có thông điệp khác và cách đo phù hợp.
+
+8.4. Google Play: metadata và chất lượng
+
+[NỀN TẢNG] Các giới hạn hiện hành: tên app 30 ký tự; short description 80; full description 4.000. Từ khóa lặp lại hoặc không liên quan có thể vi phạm chính sách. [A07]
+
+Android vitals có ảnh hưởng tới khả năng hiển thị. Các vấn đề chất lượng như crash và ANR cần được xem ở cấp tổng thể và nhóm thiết bị; cách tính của Android vitals có thể khác SDK đo lường riêng. [A10]
+
+[THỰC HÀNH]
+- Tên nói rõ sản phẩm; short description chọn một lợi ích quan trọng.
+- Full description giải thích công dụng và điều kiện sử dụng bằng ngôn ngữ tự nhiên.
+- Xử lý lỗi cản trở tác vụ chính trước khi tăng quy mô kéo lượt cài.
+- Kiểm tra ngưỡng chất lượng và ngày hiệu lực trong Console/tài liệu khi thực thi; không đưa quy định tương lai vào báo cáo như đã có hiệu lực.
+
+8.5. Google Play: thử nghiệm và custom listings
+
+[NỀN TẢNG] Store Listing Experiments hỗ trợ thử nội dung/hình ảnh theo loại thử nghiệm. Tài liệu hiện cho chọn chỉ số mục tiêu và các thiết lập như mức khác biệt tối thiểu cần phát hiện, mức tin cậy; kết quả được trình bày kèm khoảng tin cậy. Không nên cố định thông số từ hướng dẫn cũ. [A08]
+
+Custom store listings có thể hướng tới quốc gia, từ khóa hoặc nhóm người dùng và nguồn chiến dịch theo các khả năng hiện hành. Cần chủ động quản lý bản dịch cho custom listings. [A09]
+
+[THỰC HÀNH] Viết rõ giả thuyết trước khi làm biến thể. Nếu muốn hiểu tác động một yếu tố, giữ các yếu tố khác ổn định. Nếu thử cả một concept, kết luận về concept, không gán toàn bộ tác động cho riêng màu nền hoặc câu headline.
+
+8.6. Bản địa hóa ASO
+
+[THỰC HÀNH]
+- Dùng cách người dùng địa phương gọi vấn đề, không chỉ dịch từng chữ.
+- Điều chỉnh screenshot và ví dụ theo ngữ cảnh sử dụng.
+- Kiểm tra lời hứa với tính năng thực ở thị trường đó.
+- Tách kết quả theo ngôn ngữ, quốc gia và nguồn tải.
+- Giữ metadata đồng bộ với phiên bản đang phát hành.
+
+8.7. Đánh giá và review là nguồn hiểu sản phẩm
+
+[NỀN TẢNG] Google Play cấm thao túng reviews, ratings và lượt cài, bao gồm phản hồi có thưởng hoặc giả. Khi trả lời review, tập trung hỗ trợ thay vì yêu cầu tăng sao. [A11]
+
+[THỰC HÀNH] Gom review thành các nhóm: lỗi, khó sử dụng, thiếu tính năng, giá/quảng cáo, kỳ vọng sai và lời khen. Đếm theo phiên bản và thiết bị nếu có dữ liệu; xác minh các lỗi lặp lại. Một đợt tăng review xấu sau release có thể là tín hiệu sản phẩm cần xử lý, không phải bài toán viết lại mô tả.
+
+8.8. Đo đúng chỉ số của Apple
+
+[NỀN TẢNG] App Store Connect phân biệt impressions, product page views, first-time downloads và redownloads. Tài liệu hiện định nghĩa conversion rate bằng (total downloads + pre-orders) / unique-device impressions; không phải mặc định downloads chia product page views. Một pre-order đã được tính vào tỷ lệ sẽ không được tính lại khi ứng dụng được tải xuống thiết bị. Usage data dựa trên người dùng đồng ý chia sẻ analytics. [A06]
+
+[THỰC HÀNH] Dashboard nội bộ có thể có các tỷ lệ khác, nhưng phải đặt tên và mẫu số rõ. Ví dụ "kích hoạt/người cài mới trong cohort" khác với conversion rate do store báo.
+
+8.9. Ví dụ KPI cho app tiện ích
+
+[VÍ DỤ - CẦN KHỚP CHỨC NĂNG THỰC]
+- Remote TV: kết nối được thiết bị tương thích và thực hiện lệnh điều khiển đầu tiên.
+- GPS Photo: chụp/lưu được ảnh với dữ liệu vị trí đúng nhu cầu đã cam kết.
+- Share Now: hoàn thành lần chuyển tệp đầu tiên.
+
+Sau kích hoạt, đo việc dùng lại phù hợp chu kỳ của sản phẩm. Một tiện ích chỉ cần dùng khi đi du lịch không nên được đánh giá bằng cùng kỳ vọng dùng hằng ngày như trò chơi hoặc ứng dụng chat.
+
+
+09. GAME MOBILE, STEAM VÀ GAME CHẠY TRÊN WEB
+
+9.1. Game mobile: ASO cần thể hiện đúng trải nghiệm chơi
+
+[THỰC HÀNH] Ngoài các nguyên tắc ở mục 8, phải làm rõ:
+- Vòng lặp chơi chính: người chơi liên tục làm gì và nhận phản hồi gì?
+- Thể loại, góc nhìn, độ khó và cảm giác chơi.
+- Chơi một mình hay nhiều người; có điều kiện mạng không?
+- Quảng cáo, mua trong game và giới hạn thực tế nếu ảnh hưởng kỳ vọng.
+- Ảnh/trailer có phản ánh gameplay hiện có không?
+
+KPI đề xuất: cài mới; hoàn thành tutorial; bắt đầu/kết thúc phiên đầu; quay lại theo cohort; chất lượng kỹ thuật; giá trị kinh doanh. Chọn định nghĩa sự kiện phù hợp từng game, không dùng cùng một ngưỡng D1/D7 cho mọi thể loại.
+
+9.2. Steam: điều được công bố và điều cần thử
+
+[NỀN TẢNG] Steam nhấn mạnh người mua/chơi, ngôn ngữ hỗ trợ và tags. Wishlist nhìn chung không trực tiếp quyết định hiển thị thuật toán, với ngoại lệ như Popular Upcoming. Traffic trang và tỷ lệ mua sau khi vào trang không phải yếu tố hiển thị trực tiếp. Wishlist vẫn có ích cho việc giữ liên hệ và thông báo phù hợp. [G01]
+
+[THỰC HÀNH] Trang bán tốt vẫn đáng tối ưu vì mang lại giao dịch. Nhưng phải phân biệt tác động kinh doanh với tuyên bố về tín hiệu xếp hạng trực tiếp. Không kết luận rằng bơm lượt truy cập sẽ khiến Steam phân phối game.
+
+9.3. Tags trên Steam
+
+[NỀN TẢNG] Top 20 tags tác động các trang tag và những cơ chế khám phá có sử dụng tags. Tags cụ thể có thể mô tả sự tương đồng tốt hơn một nhãn quá rộng; cộng đồng cũng góp phần vào trọng số. [G02]
+
+[THỰC HÀNH] Lập mô tả theo thể loại, cơ chế, góc nhìn, chủ đề và trải nghiệm thật. Dùng game tương đồng để kiểm tra cách diễn đạt, rồi xác nhận với người đã chơi. Không chọn tag thịnh hành nếu game không đáp ứng được kỳ vọng đó.
+
+9.4. Trailer và trang Steam
+
+[NỀN TẢNG] Steam khuyến nghị trailer đầu chủ yếu là gameplay và thể hiện góc nhìn người chơi; cần truyền đạt được khi tắt âm thanh. [G03]
+
+[THỰC HÀNH]
+- Cho thấy hành động thú vị sớm, giảm thời gian người xem phải đoán game là gì.
+- Dùng screenshot thể hiện quyết định và tình huống chơi khác nhau.
+- Mô tả ngắn trả lời: ai chơi, chơi gì, điểm khác biệt nào?
+- Đồng bộ tags, trailer, hình ảnh và bản game thực tế.
+- Nội dung theo chiến dịch phải dẫn tới một lời hứa nhất quán trên store.
+
+9.5. Đo nguồn quan tâm tới Steam
+
+[NỀN TẢNG] Steamworks UTM Analytics có thể liên hệ các link chiến dịch với lượt truy cập và hành động như wishlist/mua trong phạm vi theo dõi của báo cáo. Có giới hạn quyền riêng tư và trường hợp không được theo dõi. [G04]
+
+[THỰC HÀNH] Đặt quy ước UTM cho các nguồn bên ngoài để so chất lượng người xem. Đánh giá từng nhóm nội dung bằng hành động sau click; tránh chỉ báo cáo tổng views của trailer.
+
+9.6. Web game
+
+[THỰC HÀNH] Mỗi game nên có trang công khai đủ thông tin để người chơi chọn:
+- Tên và thể loại chính xác.
+- Hình/gameplay thật, hướng dẫn điều khiển và luật cơ bản.
+- Điều kiện thiết bị, trình duyệt, mạng khi có ảnh hưởng.
+- Nút chơi dễ thấy và phản hồi tải rõ.
+- Liên kết tới game liên quan theo nhu cầu.
+
+Áp dụng nguyên tắc JavaScript ở mục 4.7. Theo dõi tỷ lệ từ mở trang tới bắt đầu chơi, lỗi tải và người quay lại. Nếu nhiều người mở nhưng không bắt đầu, kiểm tra khả năng chơi trên thiết bị và thời gian tải trước khi tạo thêm trang kéo traffic.
+
+9.7. Vòng phối hợp nội dung và sản phẩm
+
+[THỰC HÀNH] Review và bình luận giúp phát hiện lời hứa chưa rõ hoặc trở ngại khi chơi. Biến các vấn đề lớn thành backlog; sau khi cải thiện, cập nhật store, hướng dẫn và video minh họa. Tài sản marketing phải phản ánh phiên bản game mà người mới thực sự nhận được.
+
+
+10. YOUTUBE: TÌM KIẾM, ĐỀ XUẤT VÀ ĐÓNG GÓI VIDEO
+
+10.1. Search và recommendations cần được đọc riêng
+
+[NỀN TẢNG] YouTube Search xét sự phù hợp, tương tác và chất lượng; metadata và nội dung video cần khớp truy vấn. Kết quả có thể được cá nhân hóa. [V01]
+
+Tài liệu đề xuất nhóm tín hiệu thành: người xem có chọn xem, có tiếp tục xem và có hài lòng hay không. Tiêu đề/thumbnail cần đặt kỳ vọng phù hợp; phần mở đầu cần thực hiện lời hứa đó. [V02]
+
+[THỰC HÀNH] Chọn nguồn khám phá chính khi lên ý tưởng. Video trả lời lỗi cụ thể có thể phù hợp Search; video kể câu chuyện hoặc minh họa hấp dẫn có thể cần cách trình bày khác để người chưa chủ động tìm vẫn muốn xem.
+
+10.2. Viết lời hứa trước khi quay
+
+[THỰC HÀNH] Dùng câu: "Sau video này, người xem sẽ hiểu/làm/chọn được ...". Sau đó mới xây title, thumbnail, kịch bản và hành động tiếp theo.
+
+[VÍ DỤ]
+- Thời trang: cho thấy một dáng váy trên các điều kiện vóc dáng được nêu rõ.
+- App: chứng minh hoàn thành một tác vụ trên thiết bị thật.
+- Game: cho thấy quyết định và cảm giác trong vòng lặp chơi.
+- Phim ngắn: đưa ra tình huống và lý do theo dõi tiếp mà không hứa sai nội dung.
+
+10.3. Tiêu đề, thumbnail và phần mở đầu là một bộ
+
+[THỰC HÀNH]
+- Title xác định chủ đề hoặc kết quả cụ thể.
+- Thumbnail bổ sung bằng chứng, tình huống hoặc điểm gây tò mò phù hợp.
+- Mở đầu cho người xem thấy mình đã vào đúng video.
+- Thân video giải quyết lời hứa với nhịp phù hợp.
+- Kết thúc gợi ý bước tiếp theo liên quan.
+
+Hạn chế đoạn mở đầu làm người xem chờ mà chưa biết sẽ nhận được gì. Không cần áp một thời lượng mở đầu cố định cho mọi nội dung; dùng retention và phản hồi để tìm chỗ thừa.
+
+10.4. Tags, mô tả, phụ đề và chapters
+
+[NỀN TẢNG] Tags chủ yếu hữu ích với cách viết dễ sai; không phải hạng mục nên dành phần lớn công sức. [V02]
+
+Phụ đề tự động có thể nhận sai giọng, tên riêng và thuật ngữ; nên rà soát. [V08]
+
+Chapters thủ công bắt đầu 00:00, có ít nhất ba mốc tăng dần và mỗi chapter tối thiểu 10 giây theo hướng dẫn hiện hành. [V07]
+
+[THỰC HÀNH] Mô tả mở đầu bằng giá trị thực và thông tin cần thiết, sau đó thêm tài nguyên/đường dẫn liên quan. Tên chương nên giúp tìm lại một phần. Sửa phụ đề những chỗ ảnh hưởng hướng dẫn, thương hiệu, số liệu hoặc tính năng. Không nhồi danh sách từ khóa lặp.
+
+10.5. Đọc CTR và retention cùng bối cảnh
+
+[NỀN TẢNG] CTR phụ thuộc đối tượng và vị trí xuất hiện. Video ít impressions có thể đang được xem bởi tệp nhỏ, trung thành hơn. Không suy ra chất lượng bằng một ngưỡng CTR cố định cho mọi nguồn. [V04]
+
+[THỰC HÀNH]
+- CTR thấp: xem độ phù hợp của chủ đề, người xem và cách trình bày.
+- Nhiều click nhưng rơi sớm: xem lời hứa có khớp, mở đầu có chậm hoặc người xem có bị dẫn sai không.
+- Xem lâu nhưng ít reach: xem quy mô nhu cầu, cạnh tranh và tệp; chưa đủ để kết luận bị hạn chế phân phối.
+- Xem nhiều nhưng ít kết quả kinh doanh: kiểm tra nhu cầu, bước tiếp theo và trang đích.
+
+Đọc từng điểm giảm mạnh trong retention bằng cách xem lại đoạn tương ứng. Đừng coi mọi chỗ giảm là lỗi: người xem có thể đã lấy đủ thông tin hoặc chuyển sang bước họ cần.
+
+10.6. Thử nghiệm title/thumbnail
+
+[NỀN TẢNG] Công cụ A/B của YouTube hiện cho thử tối đa ba biến thể title/thumbnail hoặc tổ hợp, với tiêu chí dựa trên watch time. Có điều kiện về tài khoản/nội dung; hiện không hỗ trợ Shorts. Kết quả có thể chưa đủ dữ liệu để phân định. [V03]
+
+[THỰC HÀNH] Thử những phương án khác nhau về lời hứa hoặc bằng chứng, không chỉ thay màu rất nhỏ. Ghi giả thuyết và dùng kết quả đúng phạm vi. Việc đổi thumbnail hôm nay rồi so với tuần trước chịu ảnh hưởng thay đổi khán giả và nguồn traffic; không tương đương thử ngẫu nhiên đồng thời.
+
+10.7. Nhóm nội dung để vận hành
+
+[THỰC HÀNH]
+- Hướng dẫn có nhu cầu lặp lại: ưu tiên rõ ràng, đúng phiên bản, dễ tìm lại.
+- Khám phá/giải trí: ưu tiên ý tưởng, câu chuyện, nhịp và cảm xúc phù hợp người xem.
+- Bằng chứng sản phẩm: minh họa thao tác hoặc kết quả cụ thể.
+- Nội dung đồng hành: giải đáp câu hỏi, cập nhật và hỗ trợ người đã dùng.
+
+Một kênh có thể dùng nhiều nhóm nhưng mỗi video vẫn cần người xem mục tiêu và vai trò rõ.
+
+
+11. SEO VIDEO TRÊN WEBSITE RIÊNG
+
+11.1. Trang xem là đơn vị thiết kế chính
+
+[NỀN TẢNG] Để video đủ điều kiện được lập chỉ mục cho các tính năng video của Google, video phải nằm trên trang xem mà mục đích chính là xem một video. Player/video cần được phát hiện trong HTML hoặc HTML đã render, không phụ thuộc tương tác người dùng để mới xuất hiện. Thumbnail cần hợp lệ và ổn định. [V09][V15]
+
+[THỰC HÀNH] Với website phim/video, có thể tổ chức theo series, tập và chủ đề; mỗi trang xem có tiêu đề, tóm tắt, video nổi bật và đường tới tập liên quan. Trang danh mục giúp khám phá nhưng có vai trò khác trang xem.
+
+11.2. Phân biệt các loại URL
+
+- URL trang xem: địa chỉ trang mà người dùng truy cập.
+- contentUrl: địa chỉ nội dung media thực.
+- embedUrl: địa chỉ player có thể nhúng.
+- thumbnailUrl: địa chỉ ảnh đại diện video.
+
+[NỀN TẢNG] Không điền URL trang xem vào mọi trường vì nghĩ chúng tương đương. Đối với video structured data dùng cho các tính năng video của Google Search, các thuộc tính bắt buộc hiện được liệt kê là name, thumbnailUrl và uploadDate. Các thuộc tính khác có thể giúp mô tả đầy đủ hơn. [V10]
+
+[THỰC HÀNH] Sinh giao diện, markup và sitemap từ cùng bản ghi video. Đảm bảo ngày đăng, tên và ảnh mô tả đúng video; hạn chế URL tài nguyên thay đổi tùy tiện làm khó việc truy cập lại.
+
+11.3. Sitemap video và kiểm tra
+
+[NỀN TẢNG] Sitemap video cung cấp thông tin giúp Google khám phá và hiểu video; tài nguyên được tham chiếu cần truy cập được theo yêu cầu. Có thể dùng sitemap riêng hoặc mở rộng sitemap hiện có. [V11]
+
+[THỰC HÀNH] Với mỗi mẫu trang, kiểm tra player, thumbnail, dữ liệu có cấu trúc và sitemap đồng bộ. Khi video bị gỡ hoặc chuyển, cập nhật các nơi tham chiếu.
+
+11.4. Hai tầng lập chỉ mục
+
+[NỀN TẢNG] Video indexing report chỉ bao gồm các trang đã index mà Google phát hiện video. Không thấy URL trong báo cáo có thể do trang chưa index hoặc Google chưa phát hiện video. Tổng trong báo cáo không đơn giản bằng số file video của website. [V15]
+
+[THỰC HÀNH] Kiểm tra Page Indexing/URL Inspection trước, rồi tới lỗi video. Nếu đã phát hiện nhưng chưa index, kiểm tra loại trang xem, thumbnail và khả năng truy cập media/player theo lỗi được báo. Đừng chỉ thêm schema nhiều lần khi lỗi gốc là trang hoặc tài nguyên không truy cập được.
+
+11.5. Dùng video bên thứ ba và video sở hữu
+
+[THỰC HÀNH] Chọn cách lưu/phát phù hợp mục tiêu và nguồn lực. Kiểm tra khả năng phát, hiệu năng trên điện thoại và tính ổn định. Khi video hỗ trợ bán hàng, đo cả hành động sau xem; khi website chuyên xem phim, đo bắt đầu xem, xem tiếp và quay lại. Bản quyền và thông tin nội dung cần được xử lý trong quy trình xuất bản thực tế của doanh nghiệp.
+
+
+12. SHORTS, TIKTOK, REELS VÀ VIDEO NGẮN
+
+12.1. Thiết kế để người chưa biết mình vẫn hiểu
+
+[THỰC HÀNH]
+- Mở bằng tình huống, hành động hoặc kết quả có ý nghĩa.
+- Chữ trên màn hình cần đọc được và hỗ trợ điều đang diễn ra.
+- Mỗi clip tập trung một điểm chính.
+- Lời nói, caption và hình ảnh thống nhất.
+- Bước tiếp theo phải hợp nội dung: xem tập tiếp, xem hướng dẫn đầy đủ, tới sản phẩm hoặc thử app.
+
+Video ngắn nhiều view chưa chắc đem đúng người cho sản phẩm. Đánh giá chất lượng bước tiếp theo thay vì chỉ nhìn tốc độ tăng views.
+
+12.2. TikTok Search và For You
+
+[NỀN TẢNG] Theo mô tả công khai truy xuất được, TikTok Search xét mức khớp giữa nội dung và truy vấn cùng các dữ liệu khác; For You xét tương tác và việc xem/bỏ qua, trong đó thời gian xem thường quan trọng. Nền tảng không công bố một tỷ trọng cố định dùng cho mọi trường hợp. [V12]
+
+[THỰC HÀNH] Với nội dung để tìm lại, dùng cách gọi vấn đề tự nhiên trong lời nói/caption. Với nội dung cho feed, làm rõ tình huống và giá trị nhanh. Hashtag nên mô tả chủ đề phù hợp; nhiều hashtag không thay cho nội dung đáp ứng nhu cầu.
+
+12.3. Instagram Reels
+
+[NỀN TẢNG] Instagram có hướng dẫn Best Practices trong professional dashboard về sáng tạo, tương tác, reach và các chủ đề liên quan. Trial Reels cho phép thử nội dung với người chưa theo dõi khi tài khoản đủ điều kiện. [V13][V14]
+
+[THỰC HÀNH] Dùng hướng dẫn và Insights của chính tài khoản để chọn giả thuyết. Trial Reels hữu ích cho khám phá ý tưởng, nhưng không tự coi mọi so sánh giữa hai clip là thử nghiệm A/B có kiểm soát.
+
+12.4. Mốc thay đổi định nghĩa views cần lưu ý
+
+[NỀN TẢNG] Tài liệu YouTube hiện ghi từ tháng 11/2026, public views có ước tính người cùng xem trên TV; views được tính từ lúc bắt đầu phát trên các định dạng. Đây là lý do cần chú thích khi so sánh qua thời kỳ. Không dùng public views thay thế chỉ số hợp lệ riêng cho YPP. [V06]
+
+YouTube cũng phân biệt engaged views, thời gian xem và các báo cáo theo định dạng/nguồn. Dùng định nghĩa trong báo cáo cho AVD và các tỷ lệ; không tự chia hai tổng khác phạm vi rồi gán tên chỉ số chính thức. [V05]
+
+12.5. Tái sử dụng nội dung có chủ đích
+
+[THỰC HÀNH] Một buổi quay có thể tạo video đầy đủ, đoạn trả lời câu hỏi, ảnh cho listing và tài liệu hướng dẫn. Mỗi bản cần bối cảnh, tỷ lệ khung, lời mở đầu và bước tiếp theo phù hợp nơi đăng. Chọn đoạn có ý nghĩa độc lập; việc cắt ngắn tự động không bảo đảm tạo clip hữu ích.
+
+
+13. HỆ THỐNG ĐO LƯỜNG VÀ THỬ NGHIỆM
+
+13.1. Tách bốn lớp kết quả
+
+[THỰC HÀNH]
+Lớp 1 - Khả năng xuất hiện: đủ điều kiện, index, impressions, reach hoặc vị trí phù hợp bề mặt.
+Lớp 2 - Được chọn: click, mở trang, bắt đầu xem hoặc hành động trên store.
+Lớp 3 - Nhận giá trị: mua được hàng, hoàn thành tác vụ, chơi được game, xem nội dung hữu ích.
+Lớp 4 - Giá trị bền vững: quay lại, mua lại, duy trì trả phí hoặc đóng góp vào mục tiêu kinh doanh.
+
+Một dashboard tốt cho biết tầng nào đang cải thiện và tầng nào đang yếu. Không ép mọi nền tảng vào cùng một phễu có cùng định nghĩa.
+
+13.2. Dashboard website tối thiểu
+
+[NỀN TẢNG] Search Console có clicks, impressions, CTR và average position cùng các chiều phân tích như truy vấn, trang, quốc gia, thiết bị. Kết quả tìm thủ công có thể khác vì bối cảnh người tìm. [M02]
+
+Cách tổng hợp theo property khác cách tổng hợp theo page; tổng bảng và biểu đồ có thể không giống nhau. Số liệu gần hiện tại có thể còn sơ bộ. [M03]
+
+[THỰC HÀNH] Theo dõi:
+- Click và nhu cầu theo nhóm trang/nhóm truy vấn, tách brand và non-brand nếu phân loại được.
+- URL quan trọng có thể xuất hiện, các lỗi chung của template.
+- Người dùng vào trang đích và hành động tạo giá trị.
+- Đơn hàng/lead đủ chất lượng hoặc sự kiện sản phẩm.
+- Chất lượng trải nghiệm tại các nhóm thiết bị quan trọng.
+
+Average position phục vụ chẩn đoán; không thay kết quả kinh doanh. CTR giảm có thể do mở rộng sang nhóm truy vấn/đối tượng khác, nên phải phân đoạn trước khi sửa title hàng loạt.
+
+13.3. Analytics và attribution
+
+[NỀN TẢNG] GA4 dùng key event cho các hành động quan trọng với doanh nghiệp. Có thể đánh dấu sự kiện phù hợp rồi phân tích theo các chiều dữ liệu. [M04]
+
+Các chiều nguồn traffic có phạm vi user, session hoặc event; cách gán nguồn không phải lúc nào cũng giống nhau. [M05]
+
+[THỰC HÀNH] Search Console đo tương tác trên Search, analytics đo hành vi theo cấu hình website/app. Đừng yêu cầu hai nguồn khớp từng click/phiên. Kiểm tra múi giờ, khoảng ngày, phạm vi, attribution, tracking và giới hạn thu thập trước khi kết luận một hệ thống sai.
+
+13.4. Dashboard app/game tối thiểu
+
+[THỰC HÀNH]
+- Phân phối: nguồn phát hiện, thị trường, listing và phiên bản.
+- Thu hút: chỉ số xem/tải/cài theo định nghĩa store.
+- Kích hoạt: hoàn thành tác vụ có giá trị đầu tiên.
+- Duy trì: cohort quay lại theo chu kỳ sử dụng hợp lý.
+- Chất lượng: lỗi cản trở sử dụng theo nhóm thiết bị/phiên bản.
+- Kinh doanh: người trả phí, giá trị thu được, hoàn tiền hoặc chỉ số phù hợp mô hình.
+
+Với Steam, thêm chất lượng nguồn chiến dịch và kết quả store trong phạm vi báo cáo sẵn có. Với web game, thêm tỷ lệ bắt đầu chơi và lỗi tải.
+
+13.5. Dashboard video tối thiểu
+
+[THỰC HÀNH]
+- Tách Search, Browse/Home, Suggested, Shorts Feed và External theo báo cáo có sẵn. [V05]
+- Đọc chỉ số được chọn xem cùng với giữ chân và kết quả sau xem.
+- So các video cùng định dạng, độ tuổi xuất bản và nguồn người xem khi có thể.
+- Đo hành động tiếp theo: xem tiếp nội dung liên quan, truy cập trang, thử app, wishlist hoặc mua.
+- Giữ ghi chú khi định nghĩa chỉ số thay đổi.
+
+13.6. Mẫu định nghĩa KPI nội bộ
+
+Tên chỉ số:
+Mục tiêu kinh doanh liên quan:
+Nguồn dữ liệu:
+Tử số:
+Mẫu số:
+Đơn vị: người / thiết bị / phiên / sự kiện / lượt hiển thị.
+Điều kiện đủ dữ liệu:
+Khoảng thời gian và múi giờ:
+Phân khúc:
+Giới hạn hoặc phần chưa quan sát được:
+
+[VÍ DỤ TỰ ĐỊNH NGHĨA]
+- Tỷ lệ kích hoạt 24 giờ = số người mới hoàn thành tác vụ chính trong 24 giờ / số người mới trong cùng cohort đã có đủ 24 giờ để quan sát.
+- D7 chính xác = số người trong cohort hoạt động đúng ngày thứ 7 / số người của cohort đã đủ thời gian quan sát ngày thứ 7.
+- Tỷ lệ phiên có mua = số phiên có ít nhất một giao dịch / tổng phiên thuộc phạm vi đã định nghĩa.
+
+Đây là ví dụ xây KPI nội bộ, không phải khẳng định mọi nền tảng dùng cùng cách tính. D7 chính xác khác rolling retention; số người khác số thiết bị; lượt cài khác người dùng mới. Chỉ ghép các tỷ lệ khi chúng cùng tập người, cửa sổ thời gian và định nghĩa.
+
+13.7. Thiết kế một thử nghiệm có thể học được
+
+[THỰC HÀNH]
+1) Nêu vấn đề dựa trên bằng chứng.
+2) Viết giả thuyết về cơ chế thay đổi hành vi.
+3) Chọn biến hoặc concept cần thử.
+4) Chọn metric chính và metric kiểm tra tác dụng phụ.
+5) Xác định đối tượng, cách phân nhóm và điều kiện đủ dữ liệu.
+6) Ghi các thay đổi khác: release, giá, quảng cáo, mùa vụ, nội dung.
+7) Chạy theo thiết kế; xem khoảng bất định và mức cải thiện có ý nghĩa.
+8) Kết luận: áp dụng, bác bỏ hoặc chưa đủ bằng chứng.
+
+Nếu có công cụ thử nghiệm đồng thời phù hợp, ưu tiên dùng đúng hướng dẫn nền tảng. Với website SEO, chia nhóm trang và so diễn biến có thể giúp học nhưng không tự loại hết sai lệch. So trước-sau đơn thuần chỉ cho thấy thay đổi đồng thời, chưa đủ chứng minh nguyên nhân.
+
+13.8. Tránh kết luận vội
+
+[THỰC HÀNH] Không áp một thời lượng "7 ngày" hoặc một cỡ mẫu cố định cho mọi thử nghiệm. Lưu lượng, tỷ lệ nền, mức khác biệt muốn phát hiện và độ biến động quyết định lượng dữ liệu cần có. Khi dữ liệu ít, có thể học bằng phỏng vấn và quan sát sử dụng, nhưng phải ghi đúng tính chất bằng chứng.
+
+
+14. CHẨN ĐOÁN THEO TRIỆU CHỨNG
+
+Các mục dưới là cây câu hỏi thực hành; triệu chứng không chứng minh sẵn nguyên nhân.
+
+14.1. Trang không có impressions
+- Đã được phát hiện, crawl và index đúng URL chưa?
+- Nội dung render có đầy đủ và chỉ thị index có đúng không?
+- Có nhu cầu tìm kiếm tương ứng không?
+- Trang có đúng loại kết quả người tìm đang cần không?
+Việc tiếp theo: xác định tầng lỗi, lấy một nhóm URL đại diện để kiểm tra.
+
+14.2. Impressions có, click thấp
+- Kết quả đang xuất hiện cho truy vấn/đối tượng nào?
+- Tiêu đề, snippet, hình ảnh và lời hứa có rõ không?
+- Có thay đổi vị trí, thiết bị hoặc bố cục kết quả tìm kiếm không?
+Việc tiếp theo: chọn phân khúc cụ thể để sửa, tránh thay toàn bộ vì CTR tổng giảm.
+
+14.3. Traffic tốt, giao dịch thấp
+- Người vào có đúng nhu cầu mua hoặc đúng giai đoạn quyết định không?
+- Giá, tồn kho, thông tin sản phẩm và cách đặt hàng có rõ không?
+- Có lỗi trên điện thoại hoặc bước đăng ký/thanh toán không?
+Việc tiếp theo: quan sát hành trình thực và sửa trở ngại trước khi tăng sản lượng nội dung.
+
+14.4. Lượt cài tăng, kích hoạt giảm
+- Listing có thu hút nhóm không phù hợp không?
+- Lời hứa có vượt khả năng tương thích hoặc tính năng hiện có không?
+- Có lỗi release, onboarding hoặc quyền truy cập làm hỏng tác vụ đầu không?
+Việc tiếp theo: tách cohort theo nguồn, phiên bản và thiết bị; đối chiếu review và sự kiện sản phẩm.
+
+14.5. Video có click nhưng người xem rời sớm
+- Mở đầu có thực hiện lời hứa không?
+- Có đoạn giới thiệu dài, chất lượng âm thanh kém hoặc nội dung sai đối tượng không?
+- Người xem đã nhận được câu trả lời nên rời đi hay bỏ vì thất vọng?
+Việc tiếp theo: xem đoạn tương ứng, đọc phản hồi, thiết kế lại video sau hoặc packaging phù hợp.
+
+14.6. Video trên website chưa được index
+- Trang xem có được index và Google có phát hiện video không?
+- Lỗi báo ở trang, thumbnail, player hay tài nguyên media?
+- Trang có thực sự phục vụ việc xem video chính không?
+Việc tiếp theo: dùng hai tầng báo cáo ở mục 11.4, sửa theo lỗi cụ thể.
+
+14.7. Traffic giảm trên diện rộng
+
+[NỀN TẢNG] Google khuyến nghị kiểm tra nhiều khả năng: kỹ thuật, thay đổi hệ thống xếp hạng, bảo mật/spam, mùa vụ, nhu cầu và migration; phân tích theo nhóm trang, quốc gia, thiết bị và khoảng thời gian tương đương. [M06]
+
+[THỰC HÀNH] Trước hết xác nhận việc ghi nhận dữ liệu có thay đổi không. Sau đó xem ngày bắt đầu, phạm vi ảnh hưởng và nhật ký release. Đừng mặc định do thuật toán rồi xóa/sửa hàng loạt tài sản đang có giá trị.
+
+
+15. KẾ HOẠCH TRIỂN KHAI 90 NGÀY VÀ NHỊP VẬN HÀNH
+
+Đây là lịch tổ chức công việc đề xuất, không phải cam kết sau 90 ngày sẽ lên hạng. Với đội nhỏ, chọn một sản phẩm và một kênh chính trước; các kênh còn lại hỗ trợ khi có vai trò rõ.
+
+15.1. Ngày 1-14: biết mình đang ở đâu
+
+Đầu ra cần có:
+- Một mục tiêu kinh doanh và định nghĩa khách hàng/người dùng có giá trị.
+- Danh sách tài sản chính: URL, app listing, game store, video/kênh.
+- Bản đồ dữ liệu đang có, KPI và phần chưa đo được.
+- Danh sách lỗi cản trở truy cập, sử dụng hoặc mua hàng.
+- Bản đồ một số nhóm nhu cầu ưu tiên.
+
+Thứ tự: xác nhận dữ liệu, sửa lỗi ngăn người dùng nhận giá trị, chọn nhóm công việc có tác động rõ.
+
+15.2. Ngày 15-30: hoàn thiện tài sản cốt lõi
+
+Website: cải thiện trang danh mục/sản phẩm/công cụ quan trọng và mẫu kỹ thuật.
+App: làm rõ lời hứa listing, sửa trở ngại kích hoạt, chuẩn bị một giả thuyết thử nghiệm.
+Game: đồng bộ mô tả, gameplay, tags hoặc từ khóa với trải nghiệm thực.
+Video: xây một nhóm nội dung trả lời nhu cầu rõ, có lời hứa và bước tiếp theo.
+
+Đầu ra: tài sản đã cải thiện, hồ sơ nguồn, sự kiện đo hoạt động và nhật ký thay đổi.
+
+15.3. Ngày 31-60: thử và học
+
+- Chạy thử nghiệm phù hợp lượng dữ liệu.
+- Đọc kết quả theo phân khúc và ghi giới hạn kết luận.
+- Mở rộng nội dung cho khoảng trống đã có bằng chứng.
+- Dùng câu hỏi/review để cải thiện cả marketing lẫn sản phẩm.
+- Xem phần chi phí và kết quả của từng nhóm công việc.
+
+Đầu ra: một số bài học đủ rõ để giữ, sửa hoặc dừng hướng triển khai.
+
+15.4. Ngày 61-90: nhân rộng phần có cơ sở
+
+- Áp dụng cách làm hiệu quả vào nhóm tương tự có nhu cầu thật.
+- Chuẩn hóa template và nguồn dữ liệu.
+- Tự động hóa các việc lặp có quy tắc rõ.
+- Kiểm tra chất lượng khi tăng quy mô.
+- Chốt kế hoạch quý tiếp theo từ điểm nghẽn và bằng chứng mới.
+
+Đầu ra: SOP, backlog có ưu tiên, dashboard và kho thử nghiệm có thể truy lại.
+
+15.5. Nhịp vận hành cho đội nhỏ
+
+Hằng ngày hoặc theo cảnh báo: xem lỗi nghiêm trọng đang cản sử dụng và bất thường lớn về dữ liệu.
+Hằng tuần: xem KPI theo nhóm, review/câu hỏi mới, tình trạng thử nghiệm và công việc cần quyết định.
+Hằng tháng: rà tài sản cũ, hiệu quả theo thị trường, dữ liệu sản phẩm và cơ hội mới.
+Hằng quý: xem lại mục tiêu, kênh, nguồn lực và hệ thống đo.
+
+Tần suất phải phù hợp quy mô. Không biến việc kiểm tra thứ hạng mỗi giờ thành hoạt động chính của đội.
+
+15.6. Cách ưu tiên backlog
+
+Ưu tiên 1: lỗi khiến người dùng không truy cập, không dùng hoặc không mua được; lỗi đo lường làm mất khả năng quyết định.
+Ưu tiên 2: cải thiện tài sản có nhu cầu và cơ hội kinh doanh đã được chứng minh.
+Ưu tiên 3: thử nghiệm có câu hỏi rõ và khả năng tạo bài học dùng lại.
+Ưu tiên 4: mở rộng thị trường, chủ đề hoặc tự động hóa khi nền tảng đã đủ ổn.
+
+Gắn cho mỗi việc: người phụ trách, bằng chứng, kết quả mong đợi, công sức, ngày xem lại. Đây là thứ tự quản trị đề xuất, cần điều chỉnh nếu tình huống thực tế khác.
+
+
+16. CÁC MẪU COPY ĐỂ GIAO VIỆC CHO NGƯỜI HOẶC AI
+
+16.1. Mẫu brief tài sản
+
+Mục tiêu kinh doanh:
+Người dùng mục tiêu:
+Nhu cầu cụ thể:
+Nền tảng và nơi được khám phá:
+Tài sản cần tạo/sửa:
+Thông tin sản phẩm đã xác thực:
+Bằng chứng phải có:
+Thông điệp chính:
+Điều kiện/giới hạn cần nói rõ:
+Hành động tiếp theo:
+KPI chính và định nghĩa:
+Nguồn tham chiếu:
+Ngày kiểm tra:
+Tiêu chí hoàn thành:
+
+16.2. Mẫu thẻ thử nghiệm
+
+Tên thử nghiệm:
+Vấn đề quan sát được:
+Bằng chứng và phân khúc:
+Giả thuyết:
+Biến/concept thay đổi:
+Nhóm đối chiếu hoặc cách so sánh:
+Metric chính:
+Metric kiểm tra tác dụng phụ:
+Phạm vi dữ liệu/thời gian:
+Điều kiện đủ dữ liệu:
+Các thay đổi khác cùng kỳ:
+Kết quả:
+Giới hạn kết luận:
+Quyết định: áp dụng / bác bỏ / chưa đủ bằng chứng.
+Bài học có thể dùng lại:
+
+16.3. Mẫu báo cáo tuần cho chủ doanh nghiệp
+
+Mục tiêu tuần:
+Kết quả kinh doanh và thay đổi đáng chú ý:
+Phân khúc nào tạo ra thay đổi:
+Điểm nghẽn đang lớn nhất:
+Bằng chứng xác nhận, bằng chứng còn thiếu:
+Việc đã hoàn thành và tác động quan sát được:
+Thử nghiệm đang chạy, tình trạng dữ liệu:
+Ba việc ưu tiên tiếp theo cùng lý do:
+Quyết định cần chủ doanh nghiệp đưa ra:
+
+16.4. Prompt nghiên cứu nhu cầu
+
+"Hãy phân tích [sản phẩm] cho [nhóm người dùng, thị trường, ngôn ngữ].
+Sử dụng dữ liệu và nguồn tôi cung cấp; nếu tra cứu thêm hãy ghi URL và ngày.
+Tách rõ: dữ liệu quan sát, ước tính bên thứ ba, suy luận và điều chưa biết.
+Gom nhu cầu theo việc người dùng muốn hoàn thành, đề xuất loại trang/listing/video phù hợp.
+Không tự tạo search volume, độ khó, doanh thu hoặc số liệu đối thủ.
+Mỗi cơ hội cần có bằng chứng, mức phù hợp sản phẩm, tài sản cần làm và KPI.
+Ưu tiên một danh sách nhỏ có lý do rõ thay vì hàng trăm từ khóa chưa kiểm chứng."
+
+16.5. Prompt audit tài sản
+
+"Audit [URL/listing/video] theo mục tiêu [mục tiêu].
+Trình bày cho từng phát hiện: quan sát cụ thể, bằng chứng, ảnh hưởng có thể có, mức chắc chắn và cách kiểm tra.
+Phân biệt lỗi kỹ thuật, vấn đề thông điệp, thiếu bằng chứng và trở ngại sử dụng.
+Không suy ra nguyên nhân từ một chỉ số đơn lẻ.
+Đề xuất thứ tự sửa dựa trên tác động, phạm vi và công sức.
+Nếu thiếu dữ liệu, nói rõ dữ liệu cần bổ sung; không điền bằng giả định."
+
+16.6. Prompt soạn nội dung/metadata
+
+"Tạo bản nháp cho [tài sản] theo brief này: [brief].
+Chỉ dùng các tính năng, thông số, lợi ích và bằng chứng đã được xác thực.
+Nêu các chỗ còn thiếu thông tin trước khi khẳng định.
+Dùng ngôn ngữ phù hợp người dùng và nền tảng; kiểm tra giới hạn trường theo tài liệu hiện hành.
+Đề xuất vài phương án khác nhau về thông điệp, kèm giả thuyết cần kiểm chứng.
+Ghi nguồn cho các khẳng định có thể kiểm tra.
+Đầu ra gồm bản nháp, điểm cần xác minh và cách đo sau triển khai."
+
+16.7. Mẫu hồ sơ tri thức để AI không biến suy luận thành sự thật
+
+Khẳng định/quy tắc:
+Phạm vi nền tảng:
+Nguồn chính thức hoặc bằng chứng nội bộ:
+Ngày đối chiếu:
+Ngày hiệu lực nếu có:
+Loại: nền tảng công bố / kết quả quan sát / khuyến nghị / giả thuyết.
+Điều kiện áp dụng:
+Ngoại lệ hoặc điểm chưa chắc:
+Khi nào cần tra lại:
+
+
+17. CHECKLIST TRƯỚC KHI XUẤT BẢN VÀ KHI BẢO TRÌ
+
+Checklist dưới đây là bản thực hành rút từ các mục trước. Dấu đạt thể hiện đã kiểm tra, không bảo đảm kết quả phân phối.
+
+17.1. Website
+[ ] Có nhu cầu, loại trang và hành động tiếp theo rõ.
+[ ] Thông tin và bằng chứng đúng với sản phẩm/dịch vụ.
+[ ] URL, trạng thái, khả năng render và chính sách index đúng.
+[ ] Canonical, liên kết nội bộ và sitemap nhất quán.
+[ ] Tiêu đề/mô tả phù hợp nội dung thực.
+[ ] Trang dùng được trên thiết bị quan trọng.
+[ ] Markup phản ánh dữ liệu hiển thị và đã kiểm tra.
+[ ] Sự kiện tạo giá trị được ghi nhận.
+
+17.2. App/game trên store
+[ ] Metadata phản ánh tính năng và tương thích thực.
+[ ] Giới hạn trường đã được kiểm tra theo store hiện hành.
+[ ] Ảnh/trailer cho thấy trải nghiệm thực và đọc được trên màn hình nhỏ.
+[ ] Bản địa hóa được kiểm tra theo thị trường.
+[ ] Tác vụ đầu tiên hoạt động ở nhóm thiết bị quan trọng.
+[ ] Listing, release và bộ đo đang cùng phiên bản/phạm vi.
+[ ] Thử nghiệm có giả thuyết và metric rõ.
+[ ] Review mới đã được phân loại thành việc cần xử lý.
+
+17.3. Game Steam/web
+[ ] Tệp người chơi và trải nghiệm chính được mô tả rõ.
+[ ] Tags/thể loại tương ứng gameplay.
+[ ] Trailer/screenshot giúp hiểu game sớm.
+[ ] Điều kiện chơi được nêu đúng.
+[ ] Đường từ nội dung bên ngoài tới trang đích nhất quán.
+[ ] Có cách đo bắt đầu chơi hoặc hành động store phù hợp.
+
+17.4. Video
+[ ] Người xem, nguồn khám phá và lời hứa được xác định.
+[ ] Title/thumbnail/mở đầu cùng truyền đạt một giá trị.
+[ ] Nội dung thực hiện lời hứa.
+[ ] Phụ đề/tên riêng/số liệu đã rà.
+[ ] Hành động tiếp theo phù hợp nội dung.
+[ ] KPI phân theo nguồn và định dạng.
+[ ] Nếu có watch page: đã kiểm tra riêng trang và video.
+
+
+18. NHỮNG NGỘ NHẬN CẦN BỎ
+
+1) "Càng nhiều nội dung càng tốt."
+   Chỉ mở rộng khi có giá trị riêng và nhu cầu có cơ sở; xem mục 5.7.
+
+2) "Một công thức keyword dùng cho Google, App Store, Steam và YouTube."
+   Trường dữ liệu, bề mặt khám phá và hành vi người dùng khác nhau; xem mục 1.
+
+3) "Pass công cụ audit là hoàn thành SEO."
+   Công cụ kiểm một phần kỹ thuật; mục tiêu còn gồm nhu cầu, trải nghiệm và kết quả.
+
+4) "Tăng click/lượt cài/lượt xem chắc chắn là tăng trưởng tốt."
+   Cần kiểm tra giá trị nhận được, giữ chân và kết quả kinh doanh.
+
+5) "Đối thủ dùng một kỹ thuật nên mình cũng phải dùng."
+   Quan sát chưa chỉ ra kỹ thuật đó là nguyên nhân thành công hay phù hợp sản phẩm mình.
+
+6) "Sau thay đổi có tăng là đã chứng minh hiệu quả."
+   Cần xem yếu tố khác, nhóm đối chiếu và độ bất định; xem mục 13.7.
+
+7) "Chỉ số của các nền tảng cùng tên thì so sánh trực tiếp được."
+   Phải kiểm tra định nghĩa, đơn vị, cửa sổ thời gian và cách thu thập.
+
+8) "AI đã viết tự tin thì có thể dùng làm dữ liệu."
+   Sự tự tin của câu văn không thay thế nguồn và kiểm chứng.
+
+9) "Có một ngưỡng CTR/retention bảo đảm viral."
+   Đối tượng, định dạng, nguồn phân phối và cạnh tranh khác nhau; cần thử và đo.
+
+10) "Cần triển khai đủ mọi hạng mục trước khi bắt đầu."
+    Đội nhỏ có thể chọn một nhu cầu, một tài sản, một KPI và một vòng học rõ ràng.
+
+
+19. TỪ ĐIỂN THUẬT NGỮ NGẮN
+
+SEO: cải thiện khả năng nội dung được tìm thấy, hiểu và lựa chọn qua tìm kiếm.
+ASO: tối ưu sự hiện diện và chuyển đổi của app/game trên cửa hàng ứng dụng.
+Search intent: việc người dùng muốn đạt được khi tìm kiếm.
+Crawl: hệ thống truy cập và thu thập tài nguyên.
+Render: dựng nội dung trang, có thể gồm thực thi JavaScript.
+Index: đưa nội dung vào hệ thống chỉ mục để có thể được xem xét phục vụ.
+Canonical: URL được ưu tiên/được chọn đại diện nhóm nội dung trùng hoặc rất giống.
+SSR: máy chủ tạo HTML để gửi cho người truy cập.
+Structured data/schema: dữ liệu có cấu trúc mô tả thực thể và nội dung.
+Impressions: lượt hiển thị theo điều kiện ghi nhận của từng hệ thống.
+CTR: tỷ lệ click trên impressions tương ứng; phạm vi phụ thuộc nền tảng.
+Conversion/CVR: hành động chuyển đổi/tỷ lệ chuyển đổi theo định nghĩa đã chọn.
+Activation: người dùng hoàn thành hành động đầu tiên thể hiện đã nhận giá trị.
+Retention: duy trì sử dụng/quay lại theo một định nghĩa thời gian và cohort.
+Cohort: nhóm người có cùng điều kiện bắt đầu để theo dõi theo thời gian.
+Attribution: cách phân bổ kết quả cho các điểm chạm/kênh.
+MDE: mức khác biệt tối thiểu muốn có khả năng phát hiện trong thử nghiệm.
+Watch page: trang có mục đích chính là xem một video.
+Embedding: biểu diễn dữ liệu thành vector để hỗ trợ so sánh/truy hồi ngữ nghĩa.
+Reranker: mô hình chấm lại độ phù hợp giữa truy vấn và ứng viên đã tìm được.
+AEO/GEO: thuật ngữ thị trường cho việc cải thiện hiện diện trong trải nghiệm trả lời/tìm kiếm bằng AI; cần kiểm chứng theo từng nền tảng.
+
+
+20. DANH MỤC NGUỒN CHÍNH THỨC
+
+Các URL dưới đây được đối chiếu trong quá trình biên soạn ngày 05/12/2026. Tài liệu nền tảng có thể tiếp tục thay đổi. Khi triển khai, tra lại những phần có giới hạn ký tự, tính năng thử nghiệm, ngưỡng chất lượng, metric và điều kiện đủ tiêu chuẩn.
+
+Cách sử dụng nguồn: tìm mã [W..], [A..], [G..], [V..], [M..] hoặc [I..] ở đoạn cần kiểm tra rồi mở URL tương ứng. Tài liệu này diễn giải và tổng hợp, không sao chép nguyên văn tài liệu nguồn.
+
+NHÓM W - WEBSITE, KỸ THUẬT VÀ CHẤT LƯỢNG
+
+[W01] Google Search Central - SEO Starter Guide
+https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+
+[W02] Google Search technical requirements
+https://developers.google.com/search/docs/essentials/technical
+
+[W03] Introduction to robots.txt
+https://developers.google.com/search/docs/crawling-indexing/robots/intro
+
+[W04] Block Search indexing with noindex
+https://developers.google.com/search/docs/crawling-indexing/block-indexing
+
+[W05] Canonical URLs and consolidation methods
+https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+
+[W06] JavaScript SEO basics
+https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+
+[W07] Pagination and incremental page loading
+https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
+
+[W08] Managing crawling of faceted navigation URLs
+https://developers.google.com/crawling/docs/faceted-navigation
+
+[W09] Creating helpful, reliable, people-first content
+https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+
+[W10] Spam policies for Google web search
+https://developers.google.com/search/docs/essentials/spam-policies
+
+[W11] web.dev - Web Vitals
+https://web.dev/articles/vitals
+
+[W12] web.dev - Lab and field data differences
+https://web.dev/articles/lab-and-field-data-differences
+
+[W13] General structured data guidelines
+https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+
+[W14] Influencing title links in search results
+https://developers.google.com/search/docs/appearance/title-link
+
+[W15] Control snippets and meta descriptions
+https://developers.google.com/search/docs/appearance/snippet
+
+[W16] Ecommerce website navigation structure
+https://developers.google.com/search/docs/specialty/ecommerce/help-google-understand-your-ecommerce-site-structure
+
+[W17] Merchant listing structured data
+https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+
+[W18] Product variant structured data
+https://developers.google.com/search/docs/appearance/structured-data/product-variants
+
+[W19] Localized versions and hreflang
+https://developers.google.com/search/docs/specialty/international/localized-versions
+
+[W20] Google Business Profile - Improve local ranking
+https://support.google.com/business/answer/7091?hl=en
+
+[W21] Bing Webmaster Guidelines
+https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a
+
+[W22] IndexNow FAQ
+https://www.indexnow.org/faq
+
+[W23] Google Search Central - Learn about sitemaps
+https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview
+
+[W24] Redirects and Google Search
+https://developers.google.com/search/docs/crawling-indexing/301-redirects
+
+NHÓM I - TÌM KIẾM BẰNG AI
+
+[I01] Google - Optimizing for generative AI features on Search
+https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+
+[I02] Search Console - Search generative AI control
+https://support.google.com/webmasters/answer/16908024
+
+[I03] Search Console - Generative AI performance report
+https://support.google.com/webmasters/answer/16984139
+
+NHÓM A - APP STORE VÀ GOOGLE PLAY
+
+[A01] Apple - App Store search
+https://developer.apple.com/app-store/search/
+
+[A02] Apple - Creating your product page
+https://developer.apple.com/app-store/product-page/
+
+[A03] App Store Connect - Platform version information
+https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/
+
+[A04] App Store Connect - Product page optimization overview
+https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization
+
+[A05] App Store Connect - Configure multiple product page versions
+https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions/
+
+[A06] App Store Connect Analytics - Metric definitions
+https://developer.apple.com/help/app-store-connect-analytics/reference/metrics-definitions/
+
+[A07] Google Play - Create and set up your app
+https://support.google.com/googleplay/android-developer/answer/9859152?hl=en
+
+[A08] Google Play - Run A/B tests on your store listing
+https://support.google.com/googleplay/android-developer/answer/12053285?hl=en
+
+[A09] Google Play - Custom store listings
+https://support.google.com/googleplay/android-developer/answer/9867158?hl=en
+
+[A10] Android Developers - Android vitals
+https://developer.android.com/games/optimize/vitals
+
+[A11] Google Play - User ratings, reviews, and installs
+https://support.google.com/googleplay/android-developer/answer/9898684?hl=en
+
+NHÓM G - GAME TRÊN STEAM
+
+[G01] Steamworks - Visibility on Steam
+https://partner.steamgames.com/doc/marketing/visibility
+
+[G02] Steamworks - Steam Tags
+https://partner.steamgames.com/doc/store/tags
+
+[G03] Steamworks - Trailers
+https://partner.steamgames.com/doc/store/trailer
+
+[G04] Steamworks - UTM Analytics
+https://partner.steamgames.com/doc/marketing/utm_analytics
+
+NHÓM V - YOUTUBE, VIDEO WEBSITE VÀ VIDEO NGẮN
+
+[V01] YouTube - How search works
+https://support.google.com/youtube/answer/16090438?hl=en
+
+[V02] YouTube - Content performance and recommendations
+https://support.google.com/youtube/answer/16559650?hl=en
+
+[V03] YouTube - A/B test titles and thumbnails
+https://support.google.com/youtube/answer/16391400?hl=en
+
+[V04] YouTube - Impressions and CTR FAQs
+https://support.google.com/youtube/answer/7628154?hl=en
+
+[V05] YouTube - Understand content performance
+https://support.google.com/youtube/answer/12220281
+
+[V06] YouTube - How engagement metrics are counted
+https://support.google.com/youtube/answer/2991785
+
+[V07] YouTube - Video chapters
+https://support.google.com/youtube/answer/9884579?hl=en
+
+[V08] YouTube - Automatic captions
+https://support.google.com/youtube/answer/6373554?hl=en
+
+[V09] Google Search Central - Video SEO best practices
+https://developers.google.com/search/docs/appearance/video
+
+[V10] Google Search Central - Video structured data
+https://developers.google.com/search/docs/appearance/structured-data/video
+
+[V11] Google Search Central - Video sitemaps
+https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+
+[V12] TikTok Help Center - How TikTok recommends content
+https://support.tiktok.com/en/using-tiktok/exploring-videos/how-tiktok-recommends-content
+Ghi chú truy xuất: đối chiếu qua kết quả tìm kiếm trích nội dung chính thức; mở trực tiếp không ổn định. Dùng cho nguyên lý công khai, tra lại khi cần chi tiết triển khai.
+
+[V13] Meta - Best Practices for creators on Instagram
+https://about.fb.com/news/2024/10/best-practices-education-hub-creators-instagram/
+
+[V14] Meta - Trial Reels with non-followers
+https://about.fb.com/news/2024/12/trial-reels-try-content-non-followers-first-see-what-perfoms-best/
+
+[V15] Search Console - Video indexing report
+https://support.google.com/webmasters/answer/9495631?hl=en
+
+NHÓM M - NGHIÊN CỨU, ĐO LƯỜNG VÀ CHẨN ĐOÁN
+
+[M01] Google Trends - Data FAQ
+https://support.google.com/trends/answer/4365533?hl=en
+
+[M02] Search Console - Performance report overview
+https://support.google.com/webmasters/answer/7576553?hl=en
+
+[M03] Search Console - Performance report data
+https://support.google.com/webmasters/answer/17011364?hl=en
+
+[M04] Google Analytics - Key events
+https://support.google.com/analytics/answer/9267568?hl=en
+
+[M05] Google Analytics - Traffic-source dimension scopes
+https://support.google.com/analytics/answer/11080067?hl=en
+
+[M06] Google Search Central - Debugging traffic drops
+https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops?hl=en
+
+KẾT THÚC TÀI LIỆU
+
+Gợi ý bắt đầu: chọn một sản phẩm, một nhóm nhu cầu, một tài sản ưu tiên và một KPI có định nghĩa rõ. Hoàn thành một vòng triển khai - đo - học, rồi quyết định việc nhân rộng từ bằng chứng thu được.

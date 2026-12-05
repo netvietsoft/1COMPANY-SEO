@@ -1,0 +1,18 @@
+{
+  "publisher": "Patrick Rice",
+  "show": "Patrick Rice Co. Podcast",
+  "title": "AI SEO Explained by the Mad Scientist (James Wirth)",
+  "page": "https://patrickriceco.podbean.com/e/ai-seo-explained-by-the-mad-scientist-james-wirth/",
+  "feed": "https://feed.podbean.com/patrickriceco/feed.xml",
+  "srt_origin": "https://mcdn.podbean.com/mf/web/duqhbtmpzpfs73ng/ai-seo-explained-by-the-mad-scientist-58NV7qiRIhs.srt",
+  "audio_url": "https://mcdn.podbean.com/mf/web/3ozd9di08m170bp6/ai-seo-explained-by-the-mad-scientist-58NV7qiRIhs.mp3",
+  "date": "Fri, 04 Dec 2026 14:19:07 -0500",
+  "relationship": "same episode, title and publisher match; publisher SRT filename also contains YouTube ID",
+  "files": {
+    "RESOURES/seo-media/patrick-rice/episode.en.srt": "9d436b58a2716b84d45a139726468230180f22573853f798eb539921ac7328f4",
+    "RESOURES/seo-media/patrick-rice/audio.mp3": "6a9e8deaf74fca5b38eeecfe99a93f6ced32722a71861fc8cf24ccbbbf25b993"
+  },
+  "cues": 389,
+  "duration": 829.93068,
+  "youtube_episode": "https://www.youtube.com/watch?v=58NV7qiRIhs"
+}

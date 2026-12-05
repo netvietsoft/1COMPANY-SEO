@@ -1,0 +1,24 @@
+=== 1. WEB SEO, TECHNICAL AUDIT & AI SEO (GEO / AEO) ===
+https://github.com/towfiqi/serpbear - Theo doi thu hang tu khoa (Rank Tracker), self-hosted, tich hop GSC
+https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills - Bo MCP Server & Agent Skills cho SEO, GEO, Backlinks, Audit
+https://github.com/CorgiCorner/bisibility - Nen tang SEO ma nguon mo thay the Ahrefs/Semrush
+https://github.com/adityaarsharma/sitewalk - Technical SEO Crawler (thay the Screaming Frog), co MCP server
+https://github.com/tmolavi/siteprobe - Audit Technical SEO, Core Web Vitals & Lighthouse (Python CLI + MCP)
+https://github.com/AkashPriyadarshii/jev-seo - Cong cu CLI audit SEO/GEO/AEO viet bang Rust, tich hop MCP
+https://github.com/serpapi/awesome-seo-tools - Danh muc tong hop cong cu SEO
+
+=== 2. APP & GAME SEO (ASO) ===
+https://github.com/appeeky/aso-skills - Bo AI Agent Skills chuyen ve ASO va App Marketing
+https://github.com/ngo275/app-agent - Cong cu AI-first toi uu ASO & quan ly metadata da ngon ngu
+https://github.com/respectlytics/respectaso - Nghien cuu tu khoa ASO mien phi cho App Store
+
+=== 3. VIDEO SEO (YOUTUBE & SHORT-FORM) ===
+https://github.com/topics/youtube-seo - Tap hop script Python & cong cu toi uu YouTube SEO
+https://github.com/topics/video-seo - Pipeline tu dong boc bang va toi uu SEO video (YouTube, TikTok, Reels)
+
+=== 4. HUGGING FACE (DATASETS, COLLECTIONS & SPACES) ===
+https://huggingface.co/datasets/nebulatech/llm-seo-research - Dataset nghien cuu AI SEO, LLM SEO, GEO, semantic retrieval
+https://huggingface.co/collections/captainzorro/seo-tools - Bo suu tap model va Space ho tro SEO
+https://huggingface.co/spaces/aiqcamp/SEO-checker - Space kiem tra nhanh On-page SEO theo URL
+https://huggingface.co/spaces/ANASAKHTAR/Youtube_SEO_Content_Generator - Space tao tieu de va mo ta chuan SEO cho YouTube
+

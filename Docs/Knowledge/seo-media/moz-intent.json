@@ -1,0 +1,19 @@
+{
+  "publisher": "Moz, Whiteboard Friday",
+  "title": "Understanding & Fulfilling Search Intent - Whiteboard Friday",
+  "page": "https://moz.com/blog/understanding-fulfilling-search-intent",
+  "publisher_video_id": "oz23yhbxa8",
+  "embed": "https://fast.wistia.net/embed/iframe/oz23yhbxa8",
+  "asset_source": "https://embed-ssl.wistia.com/deliveries/7cd8955339d6eb47dbe4bace0a57b996e7c79012.bin",
+  "caption_source": "https://fast.wistia.net/embed/captions/oz23yhbxa8.vtt?language=eng",
+  "youtube_episode": "https://www.youtube.com/watch?v=-mpDJdwLnGA",
+  "source_relation": "Publisher, series, lesson title and presenter Britney Muller match the public Moz YouTube episode. This lesson differs from the MozCon announcement screened as the initial candidate. Audio and cue times come from the Moz/Wistia publication.",
+  "captions": "English timed WebVTT from the publisher-embedded player, converted to SRT with FFmpeg. Caption authorship method not specified.",
+  "duration_seconds": 570.751995,
+  "cue_count": 160,
+  "local_files": {
+    "RESOURES/seo-media/moz-intent/moz-intent.m4a": "7f0c9311abb214831c9eaa31f412197e88b9ec825c3f0c1674d745422bbe785d",
+    "RESOURES/seo-media/moz-intent/moz-intent.en.vtt": "f307e3c9cdc938df011b2c1c4805a76dc8d6820b276f5d8cf389b129f4093f15",
+    "RESOURES/seo-media/moz-intent/moz-intent.en.srt": "3594899ae0848807e47d1b74796da2075498afb9cac253feabe6d99b337e46bd"
+  }
+}
