@@ -6,6 +6,7 @@ Công ty SEO một người của Chủ tịch Tony. CEO điều phối các age
 
 | Việc cần làm | Tài liệu |
 | --- | --- |
+| Chạy chiến dịch web có giám sát trên dữ liệu được cấp quyền | [Hướng dẫn từ nhập dữ liệu đến kiểm bản nháp](Docs/Workflows/SEO/CAMPAIGN.md) · [Pilot đã thực hiện ngày 06/12](PROJECTS/matanhsang/2026-12-06-pilot.md) |
 | Chạy SEO Engine V2 trên một máy | [Hướng dẫn chạy và giới hạn](#chạy-seo-engine-v2) · [Kế hoạch V2](Docs/Architecture/MASTER_PLAN_V2.md) |
 | Chuẩn bị dữ liệu cho Mắt Ánh Sáng | [Pilot và chủ sở hữu từng đầu vào](PROJECTS/matanhsang/V2-PILOT.md) · [Mẫu CSV lịch khám](Docs/Contracts/organic-appointments-weekly-v1.csv) |
 | Nhận việc, phân vai và bàn giao | [Luật agent](AGENTS.md) · [Hợp đồng bằng chứng](Docs/rules.md) |

@@ -9,6 +9,7 @@
 
 | ID | Status | Category | Component | Summary | Updated | Owner |
 |---|---|---|---|---|---|---|
+| ACQ-20261206-032 | VALIDATED | ANALYTICS | seo/measurement | Đánh giá tính đầy đủ từ số đếm gốc và độ trưởng thành cohort; tỷ lệ với mẫu số 0 nhận null | 2026-12-06 | SEO S5/S6 |
 | ACQ-20261205-031 | VALIDATED | QA | seo/restore | Khôi phục sáu báo cáo cùng sổ phê duyệt và lịch đo của chiến dịch | 2026-12-05 | SEO S6 |
 | ACQ-20261124-001 | STANDARD | PROCESS | orchestrator/ao-cli | Cấu hình `ao` chuẩn Windows: `--kind worker` cho Cron, auto-detect harness (`agy`), check `state=="ready"` | 2026-11-24 | agent-0-orchestrator |
 | ACQ-20261124-002 | STANDARD | ARCHITECTURE | nextai/reconstruction | Chuẩn hóa NextAI Brand + phân loại AdMob Test Keys + Backend port `3002..10000` tránh `:3001` của AO | 2026-11-24 | agent-1-architect |
@@ -41,6 +42,12 @@
 | ACQ-20261205-030 | STANDARD | PROCESS | ai-film/preprod-6pack-and-local-post | 1STUDIO AI Film Hard Standard: Mandatory 6-Pack Pre-Production Asset Lock (`preprod-gate.cjs`), Dialogue-Only Video Gen (`VIDEO_PROMPT_MUST_EXCLUDE_BGM` — no BGM in Flow prompts), Zero-Skip Failed-Shot Law (`postprod-check` verifying gen-log + 100% `SHOT_001..N` completeness before post-prod), Smooth 8s/15s Transitions & Continuous Local 3-Bus Music Score (`-fps_mode cfr`, `-8 dB` auto-ducking, `-14 LUFS`) | 2026-12-05 | ceo-1company |
 
 ---
+
+## ACQ-20261206-032 — Phân biệt kỳ đo rỗng và tỷ lệ chưa xác định
+
+- Status: VALIDATED
+
+Khi toàn bộ số đếm gốc đã được chốt ở 0, lưu quan sát kỳ đó với trạng thái `MEASURED`. Với mẫu số 0, để tỷ lệ là `null`. Tuần thiếu dữ liệu hoặc chưa đủ cửa sổ theo dõi tiếp tục chờ. Đã tái hiện bằng hai cặp kỳ tổng hợp riêng qua CLI cho web và lịch khám. [Kiểm định độc lập](AGENT-BAO-CAO/SEO-UPG-INDEPENDENT.md)
 
 ## ACQ-20261205-031 — Kiểm lại bộ bằng chứng sau khôi phục
 

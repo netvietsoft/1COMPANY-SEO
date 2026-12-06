@@ -1,7 +1,7 @@
 {
   "schema_version": "2.1.2",
-  "revision": 4,
-  "updated_at": "2026-12-05T17:51:00+07:00",
+  "revision": 5,
+  "updated_at": "2026-12-06T17:30:00+07:00",
   "updated_by": "agent-0-orchestrator",
   "project_id": "1company-seo",
   "workspace_profile": "SEO",
@@ -33,6 +33,6 @@
     "seo_watchdog": "foreground_health_and_restart_verified_persistent_start_blocked"
   },
   "active_task_ids": [],
-  "last_completed_task": "SEO2-P0-013-offline-web-slice",
+  "last_completed_task": "SEO-UPG-20261206-supervised-web",
   "source_backlog": "UPDATETODOS.md"
 }

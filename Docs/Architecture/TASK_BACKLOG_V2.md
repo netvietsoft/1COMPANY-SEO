@@ -1,5 +1,7 @@
 # Backlog thực thi V2
 
+Mốc 06/12 đã triển khai runtime có giám sát, phiên bản dataset, QA theo bản nháp và phục hồi theo báo cáo audit. Xem [đối chiếu UPG-01–12 và D01–24](../../AGENT-BAO-CAO/SEO-UPG-20261206.md) để biết trạng thái mới nhất. Các bảng bên dưới ghi mốc xuất phát.
+
 Đọc cùng biên bản chạy ở cuối README. Các ID tương ứng mục 18 và các phép thử T01–T48 ở mục 19 của đặc tả. Một phần đã chạy với fixture được nghiệm thu riêng với tính năng production.
 
 | SEO2-P0 | Chủ trì · phụ thuộc | Phạm vi tệp và bằng chứng nghiệm thu |
