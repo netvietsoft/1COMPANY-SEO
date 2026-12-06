@@ -5,7 +5,9 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-export const STATE_DIR = path.join(__dirname, 'state');
+export const STATE_DIR = process.env.SEO_WATCHDOG_STATE_DIR
+  ? path.resolve(process.env.SEO_WATCHDOG_STATE_DIR)
+  : path.join(__dirname, 'state');
 export const HISTORY_FILE = path.join(STATE_DIR, 'doing_history.jsonl');
 export const ACTIVE_TASKS_FILE = path.join(STATE_DIR, 'active_tasks.json');
 export const SELFHEAL_FILE = path.join(STATE_DIR, 'selfheal-budget.json');

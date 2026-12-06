@@ -1,0 +1,15 @@
+{
+  "fixture": true,
+  "routes": {
+    "/robots.txt": {"status": 200, "body": "robots.txt"},
+    "/sitemap.xml": {"status": 200, "body": "sitemap.xml"},
+    "/": {"status": 200, "body": "index.html"},
+    "/guide": {"status": 200, "intent": "indexable", "body": "guide.html", "rendered": "guide-rendered.html"},
+    "/gone": {"status": 404},
+    "/restricted/": {"status": 200, "intent": "noindex"},
+    "/a": {"status": 301, "location": "/b"},
+    "/b": {"status": 302, "location": "/a"},
+    "/outside": {"status": 302, "location": "https://other.invalid/"},
+    "/local": {"status": 307, "location": "http://127.0.0.1/"}
+  }
+}

@@ -1,0 +1,5 @@
+checked_at_utc,url,status,content_type,bytes,sha256,descriptions_with_text,canonical_count,self_canonical
+2026-12-05T10:47:52+00:00,https://matanhsang.com/robots.txt,200,text/plain; charset=utf-8,115,024e1f6f634ebb8a7e7bb90416a71f74745bb6f2eb79e1acab2fcd16bc7d9006,,,
+2026-12-05T10:47:53+00:00,https://matanhsang.com/,200,text/html; charset=UTF-8,491571,ca63064a4e34f778d7748e2e7e73ed9916399c5fee681db41b22c03c24b4e7aa,0,1,true
+2026-12-05T10:47:55+00:00,https://matanhsang.com/lien-he/,200,text/html; charset=UTF-8,135098,8fd887c150f4e4a8e9c4b604fec0dfe1e6351f1cd009cae3c60da383d7ad9272,0,1,true
+2026-12-05T10:47:56+00:00,https://matanhsang.com/category/lasik/,200,text/html; charset=UTF-8,141045,5573bd96ed837ed7bc3c8fc91c24e99e3669dbd319b81a63b9966173a86c129f,0,0,false

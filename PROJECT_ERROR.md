@@ -9,6 +9,8 @@
 
 | ID | Status | Severity | Component | Error signature | Updated | Owner |
 |---|---|---|---|---|---|---|
+| ERR-20261206-030 | RESOLVED | S2 | seo/measurement | Dữ liệu có 0 lượt hiển thị vẫn treo ở WAITING_DATA | 2026-12-06 | SEO S6 |
+| ERR-20261205-029 | RESOLVED | S1 HIGH | seo/evidence | Kho thiếu biên nhận hoặc lịch đo vẫn được báo đã xác minh | 2026-12-05 | SEO S6 |
 | ERR-20261124-001 | RESOLVED | S1 HIGH | orchestrator/automations | `Another orchestrator is already active for this project` | 2026-11-24 | agent-0-orchestrator |
 | ERR-20261124-002 | RESOLVED | S1 HIGH | testing/adb-watchdog | False PASS report when ADB device or tool is offline | 2026-11-24 | agent-13-auditor |
 | ERR-20261124-003 | RESOLVED | S0 CRITICAL | mobile/ads-admob | Live AdMob/AdSense keys used in dev/test build on real device | 2026-11-24 | agent-9-security |
@@ -38,6 +40,36 @@
 | ERR-20261205-028 | RESOLVED | S0 CRITICAL | ai-film/veo-flow-preprod-postprod | Jumping straight to Text-to-Video on Google Flow without Pre-Production 6-Pack Asset Lock, skipping/dropping failed shots (`SHOT_003/004/009`) during post-production without gen-log & shot-ID check, allowing BGM in video gen prompts instead of dialogue-only, jarring 8s/15s transitions & FFmpeg 8 `-vsync` removal | 2026-12-05 | ceo-1company |
 
 ---
+
+## ERR-20261206-030 — Kỳ đo hoàn chỉnh bị ghi thiếu dữ liệu
+
+- Status: RESOLVED
+
+Consumer đã kiểm tất cả trường số kể cả tỷ lệ suy ra. Khi mẫu số bằng 0, tỷ lệ nhận null và làm toàn kỳ mắc ở `WAITING_DATA`. Đã sửa kiểm độ đầy đủ theo số đếm gốc cùng cờ chất lượng, rồi tái kiểm qua CLI.
+
+### Verification
+
+- Test/command: `python -m unittest discover -s tests/seo_v2 -p test_runtime.py -v`
+- Kỳ web và kỳ lịch khám tổng hợp xác nhận số đếm 0, tỷ lệ null và `MEASURED`. [Biên bản](AGENT-BAO-CAO/SEO-UPG-INDEPENDENT.md)
+
+### Prevention / Guardrail
+
+Kiểm cả trường hợp mẫu số bằng 0 và trường hợp thiếu mẫu số khi thay đổi hợp đồng KPI.
+
+## ERR-20261205-029 — Xác minh sau phục hồi bỏ sót dữ liệu liên trạm
+
+- Status: RESOLVED
+
+S6 tái hiện trên chiến dịch tổng hợp đã chạy xong. Sau khi lấy đi sổ quyết định S4 hoặc xóa lịch đo S5 trong bản sao riêng, sáu digest vẫn đúng và bản đầu trả `FIXTURE_VERIFIED`.
+
+### Verification
+
+- Test/command: `python -m unittest discover -s tests/seo_v2 -p test_fixture.py`
+- S6 chạy lại CLI với hai bản sao thiếu dữ liệu. Cả hai trả mã lỗi 1. Bản sao đầy đủ tái hiện đúng sáu digest. [Biên bản](AGENT-BAO-CAO/SEO2-V2-RELEASE.md)
+
+### Prevention / Guardrail
+
+Mở sổ quyết định ở chế độ chỉ đọc, kiểm scope và các khoản đã giữ. Đối chiếu lịch đo theo ID và hạn trong cùng tenant/campaign trước khi xác nhận bản phục hồi.
 
 ## ERR-20261124-001 — Automation Cron bị kẹt vô hạn khi cấu hình `--kind orchestrator`
 

@@ -1,0 +1,3 @@
+definition,tenant_id,campaign_id,asset_id,source_kind,source,locale,timezone,currency,date,collected_at,finality,impressions,clicks,conversions,gross_revenue_minor,refunds_minor,variable_cost_minor,seo_cost_minor
+web-organic-daily-v1,demo,web-pilot,fixture-site,fixture,fixture-web-v1,vi-VN,UTC,VND,2026-12-01,2026-12-04T00:00:00Z,FINAL,20,5,1,300000,0,100000,25000
+web-organic-daily-v1,demo,web-pilot,fixture-site,fixture,fixture-web-v1,vi-VN,UTC,VND,2026-12-02,2026-12-04T00:00:00Z,FINAL,280,25,2,600000,100000,200000,25000

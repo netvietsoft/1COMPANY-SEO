@@ -1,0 +1,26 @@
+{
+  "tenant_id": "sample-store",
+  "campaign_id": "december",
+  "asset_id": "sample.invalid",
+  "owner": "sample-operator",
+  "goal": "Verify the handoff of a synthetic service page and aggregate export",
+  "platform": "web",
+  "scope": ["read_local", "draft_local"],
+  "allowed_tools": ["intake", "research", "audit", "draft", "measure", "review"],
+  "measurement_due_at": "2026-12-06T00:00:00Z",
+  "queries": [{"query": "sample service hours", "source": "synthetic brief", "intent_candidates": ["local"]}],
+  "dataset": {"id": "organic", "version": 1},
+  "capture": null,
+  "editorial": {
+    "asset": {"tenant_id": "sample-store", "asset_id": "sample.invalid", "classification": "general", "clinical_reviewers": []},
+    "source_registry": {
+      "tenant_id": "sample-store", "asset_id": "sample.invalid", "version": "example-1",
+      "sources": {"hours": {"tenant": "sample-store", "asset": "sample.invalid", "reference": "Synthetic service brief",
+        "verified_statements": ["Sample service hours", "The sample desk opens at nine.", "View sample times."]}}
+    },
+    "draft": {"tenant_id": "sample-store", "asset_id": "sample.invalid", "author": "sample-editor",
+      "title": "Sample service hours", "body": ["The sample desk opens at nine."], "cta": "View sample times.",
+      "tables": [], "captions": []},
+    "clinical_receipt": null
+  }
+}

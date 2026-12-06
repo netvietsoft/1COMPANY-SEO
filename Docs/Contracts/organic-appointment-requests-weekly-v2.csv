@@ -1,0 +1,1 @@
+definition,tenant_id,campaign_id,asset_id,source,source_kind,timezone,channel,service,week_start,as_of,followup_days,requests,confirmed,attended,canceled,rescheduled,pending
