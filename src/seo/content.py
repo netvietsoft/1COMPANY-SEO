@@ -23,11 +23,13 @@ def required_text(value, field):
     return value.strip()
 
 
-def load_rule_registry():
+def load_rule_registry(*, root=None):
     """Resolve the published index to the original handbook; detect shifted anchors."""
-    handbook = HANDBOOK.read_text(encoding="utf-8-sig").splitlines()
+    source = HANDBOOK if root is None else root / HANDBOOK.relative_to(ROOT)
+    index = INDEX if root is None else root / INDEX.relative_to(ROOT)
+    handbook = source.read_text(encoding="utf-8-sig").splitlines()
     rules = {}
-    for line in INDEX.read_text(encoding="utf-8-sig").splitlines():
+    for line in index.read_text(encoding="utf-8-sig").splitlines():
         match = RULE_ROW.fullmatch(line)
         if not match:
             continue
@@ -94,8 +96,8 @@ PROPOSALS = {
 }
 
 
-def draft_changes(findings):
-    rules = load_rule_registry()
+def draft_changes(findings, *, rule_root=None):
+    rules = load_rule_registry(root=rule_root)
     changes = []
     for finding in findings:
         code = required_text(finding.get("code"), "finding code")

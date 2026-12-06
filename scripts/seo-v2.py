@@ -1,4 +1,4 @@
-"""Command line entry point for the SEO V2 offline web workflow."""
+"""Run supervised SEO campaigns, import aggregate data and replay offline fixtures."""
 import argparse
 import csv
 import json
@@ -12,11 +12,16 @@ from src.seo.fixture import ROOT, execute, snapshot
 from src.seo.appointments import import_appointments
 from src.seo.metrics import import_metrics
 from src.seo.queue import QueueError
+from src.seo import runtime, captures, releases, resolve
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action", required=True)
+    runtime.register(commands)
+    captures.register(commands)
+    resolve.register(commands)
+    releases.register(commands)
     help_text = {"fixture": "Run or resume all six synthetic stations",
                  "step": "Run the next ready synthetic station",
                  "status": "Show queued jobs without re-verifying evidence",
@@ -39,7 +44,15 @@ def main():
         appointments.add_argument("--" + field, required=True)
     args = parser.parse_args()
     try:
-        if args.action == "snapshot":
+        if args.action in runtime.ACTIONS:
+            result = runtime.handle(args)
+        elif args.action in {"capture-pilot", "capture-replay"}:
+            result = captures.handle(args)
+        elif args.action == "resolve-job":
+            result = resolve.run(args)
+        elif args.action in {"release-plan", "release-simulate"}:
+            result = releases.handle(args)
+        elif args.action == "snapshot":
             result = snapshot(args.store, args.to)
         elif args.action == "import-csv":
             result = import_metrics(args.file, args.tenant, args.campaign, args.start, args.end,

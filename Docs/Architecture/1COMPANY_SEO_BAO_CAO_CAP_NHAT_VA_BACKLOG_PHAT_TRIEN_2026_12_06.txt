@@ -1,0 +1,647 @@
+1COMPANY-SEO V2
+BÁO CÁO CẬP NHẬT VÀ BACKLOG PHÁT TRIỂN
+Ngày tài liệu: 06/12/2026 — Múi giờ Việt Nam (Asia/Ho_Chi_Minh)
+Dành cho: Chủ tịch Tony Phạm, đội phát triển và Antigravity/AI coding agents
+Phiên bản tài liệu: AUDIT-V2-20261206-02
+
+00. CẬP NHẬT TỪ LẦN KIỂM TRA GẦN NHẤT
+
+Bản xuất này tổng hợp kết quả rà soát mã nguồn V2 trước đó và các lần đối chiếu GitHub tiếp theo trong hội thoại ngày 06/12/2026. Phiên bản tài liệu tăng để bổ sung trạng thái bàn giao; không có commit triển khai mới được ghi nhận ở lần kiểm tra gần nhất.
+
+Trạng thái remote đã xác minh:
+- Repo: https://github.com/netvietsoft/1COMPANY-SEO
+- Nhánh mặc định main: 104de011cc48f889018c6ad44b6fab89581f1bfb.
+- Nhánh work/seo-v2-engine: b777a5cfbb60173202fb4a84cb867fe1240f74df.
+- Hai nhánh trên là toàn bộ nhánh được GitHub trả về ở lần kiểm.
+- V2 đi trước main hai commit, có 49 tệp thay đổi; phần V2 chưa được merge vào main.
+- Commit cuối V2: 17:59:18 ngày 05/12/2026, giờ Việt Nam.
+- Nội dung: Document Mat Anh Sang content, distribution and account requirements.
+- Thời điểm push gần nhất theo metadata repo: 17:59:21 ngày 05/12/2026, giờ Việt Nam.
+- Pull request: chưa có, kể cả trong danh sách mọi trạng thái.
+- GitHub Actions: total_count=0 ở lần kiểm. [S01, S21–S24]
+
+Phân biệt ba nhóm bằng chứng:
+A. Đã thực chạy ở lần rà soát mã nguồn: 59/59 test, lượt chạy CLI fixture và các phép thử hẹp ở mục 03.
+B. Đã kiểm lại ở các lượt tiếp theo: nhánh, HEAD, lịch sử commit, pull request và Actions; HEAD vẫn giữ nguyên.
+C. Kế hoạch phát triển và nghiệm thu tiếp theo: 12 hạng mục UPG-01–UPG-12 và 24 yêu cầu D01–D24. Danh sách này chưa được nghiệm thu đầy đủ trong luồng chiến dịch thực tế; mỗi hạng mục chỉ được đóng khi có commit và bằng chứng phù hợp.
+
+Các lượt đối chiếu GitHub gần nhất không chạy lại toàn bộ test trên cùng commit. Không trình bày kết quả cũ thành một lần kiểm thử mới, và không cộng các yêu cầu nghiệm thu đề xuất vào số test đã chạy.
+
+Quyết định phát triển đề xuất:
+- Dùng nhánh V2 làm cơ sở cho việc tiếp tục triển khai sau khi kiểm tra HEAD hiện tại.
+- Ưu tiên một chiến dịch thật có giám sát, với dữ liệu được phép, phiên thực thi có thể truy dấu, bản nháp đã kiểm định và lịch đo lại.
+- Chưa đủ bằng chứng để coi hệ thống hiện tại là dịch vụ SEO tự vận hành hoàn chỉnh hoặc đã chứng minh hiệu quả doanh thu.
+- Đọc mục 05 để giao việc; mục 07 để chia đợt; mục 08 để nghiệm thu; mục 10 để giao agent; mục 13 để chuẩn hóa bàn giao Git.
+
+Nếu dev đã sửa nhưng remote vẫn giữ HEAD cũ, phải đối chiếu repo, nhánh, trạng thái commit/push trên máy dev. Báo cáo này không quan sát được những thay đổi chưa được cung cấp từ máy đó.
+
+01. PHẠM VI VÀ KẾT LUẬN ĐIỀU HÀNH
+
+Repo: https://github.com/netvietsoft/1COMPANY-SEO
+Nhánh được rà soát: work/seo-v2-engine
+Commit được kiểm: b777a5cfbb60173202fb4a84cb867fe1240f74df
+Baseline so sánh: 104de011cc48f889018c6ad44b6fab89581f1bfb trên main.
+
+Kết luận: nhánh V2 đã chuyển một phần đặc tả thành mã nguồn có thể chạy và kiểm thử. Bộ xử lý mẫu đi qua đủ sáu trạm, có queue SQLite, lease token, lưu bằng chứng theo hash, kiểm nội dung bằng cách tái lập, ledger quyền/ngân sách và hai hợp đồng nhập CSV. [S01–S08]
+
+Mốc đã đạt: nền tảng xử lý một quy trình SEO web giả lập trên một máy, có bằng chứng và kiểm thử.
+Mốc phát triển tiếp theo: một chiến dịch thật ở chế độ đọc, nhận dữ liệu được cấp quyền, chạy các phiên agent/công cụ thật và tạo bản nháp có QA gắn phiên bản.
+
+Kết quả 59/59 kiểm thử đạt không đồng nghĩa với việc đã xác minh hiệu quả SEO, tăng trưởng, doanh thu hay độ sẵn sàng thương mại. Runner hiện trả FIXTURE_VERIFIED và business_outcome=UNKNOWN. Đây là cách ghi nhận đúng phạm vi. [S02–S03]
+
+Tài liệu này tổng hợp lần rà soát đã thực hiện, không xác nhận rằng commit trên vẫn là HEAD ở mọi thời điểm sau ngày kiểm. Khi triển khai, phải lấy HEAD hiện tại, đọc diff và đối chiếu lại các phát hiện còn liên quan.
+
+Phạm vi công việc đã thực hiện:
+- Đọc nhánh, lịch sử commit và thay đổi so với main.
+- Tải các tệp cần thiết cho bộ kiểm thử V2; đối chiếu byte nội dung với Git blob hash.
+- Chạy bộ kiểm thử V2 và chạy thử CLI Node gọi quy trình Python.
+- Chạy các phép thử bổ sung cục bộ cho health, job bị chặn, scope chiến dịch, snapshot và đối soát ngân sách.
+
+Giới hạn:
+- Không sửa hoặc merge repo trên GitHub trong lần rà soát.
+- Không gọi ao/model để thực hiện chiến dịch khách hàng thật.
+- Không sử dụng tài khoản riêng của khách hàng, không đăng nội dung, không chi tiền dịch vụ.
+- Các đề xuất ở phần sau là công việc cần triển khai; chưa được coi là đã hoàn thành.
+
+02. TRẠNG THÁI GIT TẠI LẦN KIỂM
+
+Main: 104de011cc48f889018c6ad44b6fab89581f1bfb.
+Nhánh V2: work/seo-v2-engine.
+HEAD V2: b777a5cfbb60173202fb4a84cb867fe1240f74df.
+Nhánh V2 đi trước main hai commit; thay đổi 49 tệp, trong đó có 39 tệp được thêm. Số tệp thay đổi bao gồm cả tài liệu, không chỉ mã thực thi. [S01]
+
+Hai commit trên nhánh V2:
+1) 219fcefe9ba03d10dfc86a9524bfdae9cc260e0c
+   Build the first verified SEO V2 web workflow and Mat Anh Sang pilot.
+   Thời điểm commit: 17:53:07 ngày 05/12/2026, giờ Việt Nam.
+2) b777a5cfbb60173202fb4a84cb867fe1240f74df
+   Document Mat Anh Sang content, distribution and account requirements.
+   Thời điểm commit: 17:59:18 ngày 05/12/2026, giờ Việt Nam.
+
+Tại lần đọc GitHub ngày 06/12/2026, chưa có pull request và chưa có GitHub Actions run được ghi nhận. Không suy ra từ đó rằng không có thay đổi chưa push trên máy chủ repo. [S17–S18]
+
+Lưu ý khi phát triển:
+- Các nhận xét trước đây chỉ dựa trên main cũ không đại diện đầy đủ cho nhánh V2.
+- Queue V2 dùng SQLite và lease; không áp máy móc lỗi JSON/PID của đường chạy legacy sang queue mới.
+- Các lệnh spawn-pipeline và dashboard legacy vẫn tồn tại. Cần xác định rõ đang chạy đường nào trước khi đánh giá hoặc sửa.
+
+03. KẾT QUẢ KIỂM CHỨNG ĐÃ THỰC HIỆN
+
+3.1. Bộ kiểm thử của repo
+
+Lệnh:
+python -m unittest discover -s tests/seo_v2 -q
+
+Kết quả thực chạy:
+Ran 59 tests
+OK
+
+Môi trường kiểm bổ sung: Linux, Python 3.12.16, Node.js v24.22.3. README hướng dẫn môi trường Python 3.13; việc bộ test đạt trên môi trường rà soát không thay thế việc hỗ trợ chính thức và kiểm thử trên hệ điều hành triển khai của người dùng.
+
+Các nhóm test gồm appointments, content, crawl, fixture, metrics, policy, queue và watchdog. Test bao phủ nhiều tình huống đầu vào thiếu, sai scope, dữ liệu trùng, bằng chứng bị sửa, tranh chấp lease/ngân sách, restart và phục hồi. Đây là kết quả chạy cục bộ của lần rà soát, không phải GitHub Actions. [S09]
+
+3.2. Đường vào qua CLI Node
+
+Lệnh đã kiểm:
+node scripts/1company-orchestrate.mjs seo-v2 fixture --store <kho-thử-riêng>
+
+Các trường kết quả chính:
+{
+  "verdict": "FIXTURE_VERIFIED",
+  "stations": 6,
+  "source_kind": "fixture",
+  "review_kind": "deterministic_replay",
+  "business_outcome": "UNKNOWN",
+  "external_cost": 0
+}
+
+Các hash báo cáo phụ thuộc session của từng lượt fixture; không dùng một hash cố định của lượt khác làm tiêu chí thành công. Kiểm chuỗi báo cáo và đầu vào của chính lượt đang xét.
+
+3.3. Phép thử bổ sung ngoài suite
+
+A. Health khi database không hợp lệ:
+   HTTP 200; ok=true; trường seoQueue.status=TICK_ERROR.
+   Kết luận: thông tin lỗi chi tiết có tồn tại, nhưng HTTP/ok chưa biểu thị readiness của queue.
+
+B. Campaign không phải fixture:
+   Tạo queue hợp lệ cho customer-a/campaign-a rồi gọi CLI tick trên store đó.
+   Kết quả: lỗi campaign unavailable in this tenant.
+   Kết luận: thư viện queue đã có scope, CLI/monitor hiện vẫn cố định demo/web-pilot.
+
+C. Job bị BLOCKED:
+   Sau lỗi AUTH giả lập, init lại cùng campaign không tạo lại; claim trả null; state vẫn BLOCKED.
+   Kết luận: chưa có luồng giải quyết nguyên nhân và mở lại job qua API/CLI hiện có.
+
+D. Snapshot và đầu vào thay đổi:
+   Snapshot kiểm được với checkout/đầu vào gốc.
+   Đổi goal trong bản sao đầu vào khiến verify từ chối Evidence or provenance mismatch at S1.
+   Trở về đầu vào gốc thì verify đạt.
+   Kết luận: kiểm toàn vẹn hoạt động đúng; backup còn phụ thuộc phiên bản nguồn tương ứng.
+
+E. Chi phí vượt dự phòng trong mô phỏng:
+   Ngân sách 100; reserve 10; chuyển RECONCILE; đưa actual=11.
+   Kết quả: Actual exceeds authorized reservation; ledger còn held=10, spent=0.
+   Kết luận: giới hạn simulator hiện tại; khi nối provider trả phí phải có đường ghi nhận chi phí thực tế vượt dự phòng, tách khỏi quyền chi mới.
+
+Các phép thử này dùng dữ liệu giả lập, không chứng minh sự cố đã xảy ra trên máy anh hoặc có chi phí thực bị thất thoát.
+
+04. CÁC CẢI THIỆN ĐÃ XÁC NHẬN TRONG V2
+
+4.1. Queue và lease
+
+src/seo/queue.py sử dụng SQLite WAL, synchronous=FULL và transaction BEGIN IMMEDIATE. Claim, heartbeat, complete và fail được ràng buộc bởi token, scope và hạn lease. Có giới hạn ba attempt, retry_after và backoff; lỗi chưa rõ kết quả chuyển RECONCILE. [S04]
+
+Lợi ích: worker cũ không được hoàn tất công việc bằng token hết hạn; cập nhật job không còn phụ thuộc mô hình đọc–ghi toàn bộ JSON của đường chạy cũ.
+
+4.2. Sáu trạm chạy được trong fixture
+
+src/seo/fixture.py tạo tiến trình Python riêng cho từng bước; xác minh các đầu ra trước rồi mới acknowledge trạm hiện tại. S6 dùng deterministic replay để kiểm chuỗi kết quả. Chưa có sáu phiên LLM thật thực hiện chiến dịch khách hàng trong đường chạy này. [S03]
+
+4.3. Bằng chứng gắn với nội dung và đầu vào
+
+Report gắn tenant, campaign, asset, station, router, session, input hash và previous hash. verify kiểm byte JSON chuẩn, kích thước, hash, thứ tự trạm, session trùng và nội dung kỳ vọng. Sổ từ chối phát hành và lịch đo cũng phải hiện diện, không được tự tạo lại để làm phép kiểm đạt. [S03, S05]
+
+4.4. Ledger quyền và ngân sách
+
+Approval gắn với tenant/campaign/asset/action/scope/payload hash/asset version. Reservation được giữ trong giao dịch; có xử lý lặp cùng request, thu hồi, hết hạn, receipt trùng và đối soát trạng thái chưa rõ. Ledger hiện thuộc phạm vi người vận hành cục bộ tin cậy và mô phỏng; chưa xác thực danh tính người duyệt bên ngoài hoặc gửi yêu cầu production. [S05]
+
+4.5. Import dữ liệu và công thức
+
+metrics.py kiểm schema, scope, nguồn, locale, múi giờ và tiền tệ. Dòng trùng giống hệt được loại, dòng trùng mâu thuẫn bị từ chối. Thiếu ngày hoặc thiếu giá trị khiến tổng tương ứng là unknown; số 0 vẫn giữ đúng. CTR kỳ bằng tổng clicks chia tổng impressions. Doanh thu trừ hoàn tiền, rồi trừ chi phí biến đổi và SEO cost được gọi đúng là contribution, không tự gọi lợi nhuận ròng hoặc tác động tăng thêm do SEO. [S06]
+
+appointments.py có hợp đồng riêng: cohort theo tuần xác nhận, cùng ngày chốt as_of, đếm số đến khám trong chính cohort đó. Kết quả ghi OBSERVATION_ONLY. [S07]
+
+4.6. Watchdog V2 được thu hẹp phạm vi
+
+Chế độ --queue-only bind localhost và chỉ cung cấp health. Các endpoint thay đổi role/journal của dashboard legacy không được mở trong chế độ này. Bind socket xảy ra trước boot chạm campaign state; có chống tick chồng nhau và timeout tiến trình con. Đây là cải thiện thực tế so với vận hành chung mọi chức năng. [S10–S11]
+
+4.7. Nội dung và pilot
+
+content.py kiểm claim với nguồn tin cậy do caller cung cấp; receipt duyệt y tế gắn với hash bản nháp và reviewer khác tác giả. Hàm ghi rõ không tự xác thực nguồn web hoặc danh tính bác sĩ, và luôn publish_allowed=false. Pilot Mắt Ánh Sáng đã thêm timestamp, hash và kết quả trích xuất thẻ; baseline và doanh thu thật vẫn UNKNOWN. [S08, S12–S14]
+
+05. CÁC HẠNG MỤC CẦN PHÁT TRIỂN TIẾP
+
+Quy ước ưu tiên:
+- P0-LIVE: phải có trước khi chạy chiến dịch khách hàng thật theo phạm vi liên quan.
+- P1-OPS: hoàn thiện vận hành và khả năng bảo trì.
+- P0-PAID: phải có trước khi bật thao tác có phí hoặc xuất bản thật.
+Đây là ưu tiên đề xuất của báo cáo, không phải nhãn xác nhận lỗi bảo mật nghiêm trọng.
+
+UPG-01 — P0-LIVE — Runtime chiến dịch và dispatcher thật
+
+Hiện trạng: fixture.py cố định demo/web-pilot, đầu vào nằm trong tests/fixtures; monitor chỉ tick để thu hồi lease và đánh dấu kỳ đo. CLI chưa nhận campaign tùy ý để điều phối các phiên agent thật. [S03, S10, S15]
+
+Việc cần làm:
+- Giữ fixture adapter để regression test.
+- Thêm campaign runtime nhận tenant/campaign/asset/brief/store được phép.
+- Dispatcher claim job, gọi adapter đúng nhiệm vụ và kiểm đầu ra trước queue.complete.
+- Ghi requested_model, actual_model nếu provider cho biết, provider, worker_session_id, attempt_id, usage/cost và trạng thái chưa xác minh khi thiếu dữ liệu.
+- Measurement đến hạn phải có consumer xử lý, ghi kết quả hoặc lý do chờ; không chỉ dừng ở nhãn DUE.
+
+Nghiệm thu: hai campaign độc lập được tick/status đúng scope; sáu trạm thực thi có thể truy dấu; restart tiếp tục đúng trạm; worker token cũ bị chặn; không tự suy ra kết quả kinh doanh từ trạng thái queue.
+
+UPG-02 — P0-LIVE — Gắn dữ liệu được phép vào campaign
+
+Hiện trạng: import-csv và import-appointments kiểm dữ liệu rồi in JSON; chưa lưu dataset version vào campaign. S5 fixture vẫn đọc metrics.csv mẫu. [S03, S15]
+
+Việc cần làm:
+- Lưu raw artifact và parsed dataset bất biến trong kho riêng.
+- Có dataset_id, version, tenant, campaign, asset, source, definition, period, timezone, raw hash, parsed hash, collected_at và quality flags.
+- Gắn dataset_id vào brief/job; S1, S5, S6 cùng tham chiếu đúng version.
+- Nhập lại cùng dữ liệu không nhân đôi; nguồn cập nhật sinh version mới có lineage.
+
+Nghiệm thu: dữ liệu khách A không xuất hiện ở campaign khách B; sai scope bị chặn; mỗi KPI truy được dữ liệu gốc và bộ lọc; dữ liệu thiếu giữ unknown.
+
+UPG-03 — P0-LIVE — Tích hợp QA nội dung vào đường bàn giao
+
+Hiện trạng: review_content() là hàm riêng có unit test; fixture chỉ gọi map_queries và draft_changes. Chưa có luồng kiểm toàn bài thực tế trước quyết định biên tập. [S03, S08]
+
+Việc cần làm:
+- Gắn draft version, source registry version, phân loại tài sản, reviewer receipt và editorial decision.
+- Phân loại medical/general lấy từ asset registry đáng tin, không cho worker tự đổi để bỏ kiểm.
+- Kiểm nội dung đầu ra cuối gồm title, body, CTA, bảng và chú thích, không chỉ danh sách claim trung gian.
+- Bản nháp bị sửa sau duyệt phải làm review liên quan hết hiệu lực.
+
+Nghiệm thu: claim ngoài danh sách được duyệt bị phát hiện; reviewer hợp lệ gắn đúng hash; thiếu kiểm chuyên môn thì REVIEW_REQUIRED; kết quả QA không tự cấp quyền publish.
+
+UPG-04 — P1-OPS — Tách liveness và readiness
+
+Hiện trạng: health trả HTTP 200/ok=true khi tiến trình đã boot dù monitor báo TICK_ERROR. Trường lỗi vẫn hiển thị đúng; đây là vấn đề ngữ nghĩa cho hệ giám sát chỉ đọc HTTP/ok. [S10–S11]
+
+Việc cần làm: tách /live và /ready, hoặc dùng các trường liveness/readiness/degraded/reason. Readiness không đạt nếu DB lỗi, timeout, tick quá cũ hoặc response không hợp lệ. Định nghĩa rõ WAITING_FOR_CAMPAIGN là chờ hợp lệ hay chưa sẵn sàng cho nhiệm vụ đang yêu cầu.
+
+Nghiệm thu: DB hỏng vẫn thể hiện daemon sống nhưng readiness không đạt; sửa DB rồi tick thành công khôi phục readiness; không mở production endpoints chỉ để kiểm health.
+
+UPG-05 — P1-OPS — Giải quyết job BLOCKED/RECONCILE
+
+Hiện trạng: queue.fail có thể chuyển job sang BLOCKED hoặc RECONCILE; claim chỉ nhận READY/RETRY_WAIT; chưa có phương thức/CLI resolve job. Ledger ngân sách có reconcile riêng, không đồng nghĩa queue job đã có luồng resolve. [S04–S05]
+
+Việc cần làm:
+- BLOCKED sang READY khi người/agent có quyền chứng minh nguyên nhân đã sửa.
+- RECONCILE sang SUCCEEDED nếu thao tác trước đã thành công; sang READY chỉ khi chứng minh chưa thực hiện.
+- Lưu actor, lý do, evidence, input version và chính sách retry/budget được cấp.
+- Resolve lặp phải idempotent; không xóa lịch sử, không reset retry ngầm.
+
+Nghiệm thu: lỗi AUTH được khắc phục rồi tiếp tục đúng trạm; không phải sửa SQL tay; tác vụ đã thành công không bị gửi lại.
+
+UPG-06 — P1-OPS — Snapshot có manifest phiên bản và đầu vào
+
+Hiện trạng: snapshot lưu hai DB và sáu report; verify vẫn đọc đầu vào/config/logic của checkout đang dùng. Kiểm từ chối khi đầu vào khác là đúng, nhưng backup chưa tự chứa đủ thông tin để phục hồi lâu dài. [S03]
+
+Việc cần làm: snapshot manifest ghi commit, engine/schema version, hash cấu hình, danh sách artifact và input version; kèm bản đầu vào được phép lưu hoặc địa chỉ kho bất biến có quyền truy xuất. Có hướng dẫn khôi phục đúng phiên bản và migration riêng.
+
+Nghiệm thu: archive phục hồi được trên máy sạch với đúng phiên bản nguồn; phiên bản khác báo lỗi tương thích rõ; thiếu input/evidence không tự dựng lại để làm verify đạt.
+
+UPG-07 — P1-OPS — Bằng chứng pilot có thể phát lại
+
+Hiện trạng: V2-http.csv đã có timestamp, bytes, hash và số thẻ; chưa có captured HTML hoặc URI artifact để tái lập chính trạng thái website lúc thu. [S12–S13]
+
+Việc cần làm: lưu HTML hoặc đoạn trích đủ dùng trong kho riêng; gắn URL, fetched_at, response metadata, content hash, parser version và access class. Tái kiểm website ngày khác là một lượt quan sát mới.
+
+Nghiệm thu: reviewer độc lập chạy parser trên đúng captured bytes và nhận lại số thẻ đã báo; capture bị sửa hoặc mất được ghi rõ.
+
+UPG-08 — P1-OPS — Hợp đồng KPI lịch khám và tuổi cohort
+
+Hiện trạng: pilot đề xuất confirmation_rate; importer hiện có attendance_rate = attended/confirmed. Chỉ số hiện tại tính đúng theo tên của nó, nhưng chưa có mẫu số requests cho tỷ lệ xác nhận. Cùng ngày as_of không bảo đảm cohort được theo dõi lâu bằng nhau. [S07, S12]
+
+Việc cần làm: giữ riêng requests, confirmed, attended, canceled/rescheduled/pending theo quy ước được bệnh viện duyệt; bổ sung cửa sổ theo dõi và trạng thái trưởng thành cohort. Không dùng clicks hoặc sessions thay cho số yêu cầu đặt lịch. Chỉ nhận dữ liệu tổng hợp phù hợp, không cần hồ sơ bệnh nhân.
+
+Nghiệm thu: dashboard không đổi tên attendance_rate thành confirmation_rate; cohort mới chưa đủ thời gian được gắn nhãn, không tự kết luận chất lượng SEO giảm.
+
+UPG-09 — P0-PAID — Tích hợp approval với bản thay đổi thực
+
+Hiện trạng: S4 fixture minh chứng từ chối publish không có approval; fixture change dùng hash cố định. Các unit test đã có ràng buộc hash, nhưng chưa có luồng tích hợp từ bản nháp thực tới thao tác phát hành thực. [S03, S05]
+
+Việc cần làm: draft/change set thực tạo hash chuẩn; approval gắn đúng tenant, asset version, action, scope, payload hash, budget và expiry; executor đối chiếu lại trước thực thi. Tôn trọng quyền đã giao, không hỏi lại nếu hành động vẫn nằm trong quyền còn hiệu lực.
+
+Nghiệm thu: thay một byte payload hoặc đổi asset version sau duyệt làm lần thực thi bị từ chối; retry không phát hành trùng; quyền bị thu hồi có hiệu lực ở điểm thực thi.
+
+UPG-10 — P0-PAID — Ghi nhận chi phí vượt dự phòng
+
+Hiện trạng: simulator từ chối settle/reconcile khi actual lớn hơn estimate. Điều này là giới hạn hiện tại; trước provider thật phải xử lý trường hợp tiền đã phát sinh ngoài dự kiến. [S05]
+
+Việc cần làm: phân biệt quyền chi mới và ghi nhận khoản đã phát sinh. Receipt được xác minh có actual vượt reserve phải được ghi nhận ở trạng thái COST_OVERRUN/POLICY_BREACH hoặc tương đương; khóa tác vụ có phí tiếp theo theo chính sách, không tự nâng hạn mức.
+
+Nghiệm thu: reserve 10, actual đã xác minh 11 thì ledger phản ánh 11 và sai lệch; không để spent=0 như thể chưa chi; không gọi lại provider để thử cho hết lỗi.
+
+UPG-11 — P1-OPS — CI, tài liệu và đường chạy mặc định
+
+Hiện trạng: có 59 test cục bộ; tại lần kiểm chưa có Actions run. README đã phân biệt fixture với production, backlog cũng ghi phần còn mở. [S02, S09, S16–S18]
+
+Việc cần làm: CI chạy suite V2 trên nền tảng đã chọn, tạo job xác minh fixture và artifact test; đồng bộ tài liệu các lệnh legacy/V2; ghi rõ phạm vi của mỗi trạng thái. Mở PR V2 về main với test evidence và giới hạn phát hành. Việc merge/publish là hành động riêng theo quyền được giao.
+
+Nghiệm thu: một PR có kiểm thử tự động chạy thật; test lỗi chặn nhãn sẵn sàng; bản hướng dẫn máy mới dẫn đúng runtime.
+
+UPG-12 — P0-LIVE — Một pilot hoàn chỉnh có giám sát
+
+Việc cần làm: chọn một tài sản và mục tiêu cụ thể; nhận dataset có xuất xứ; chốt baseline; chạy research/audit; tạo change set hoặc bản nháp; kiểm nội dung và kỹ thuật; ghi lịch đo và kết quả theo quyền.
+
+Nghiệm thu: mỗi kết luận truy được bằng chứng; phân biệt đã đề xuất, đã thực thi, đã kiểm kỹ thuật, đang chờ đo và kết quả đã quan sát. Không dùng số liệu fixture làm số liệu khách hàng.
+
+06. THIẾT KẾ TRIỂN KHAI ĐỀ XUẤT
+
+Phần này là phương án phát triển tiếp, chưa phải cấu trúc đã có đầy đủ trong repo.
+
+6.1. Giữ nền tảng hiện có
+
+- Giữ queue SQLite và lease token; bổ sung transition và orchestration quanh chúng.
+- Giữ fixture làm đường regression test độc lập với dữ liệu khách hàng.
+- Giữ policy ledger và kiểm chứng evidence; tăng độ tích hợp trước khi nối executor thật.
+- Giữ hai importer theo hai hợp đồng khác nhau; không trộn lịch khám với đơn hàng thanh toán.
+- Giữ router ID hiện có nếu cần tương thích cấu hình; ghi rõ adapter nào thực sự được dùng.
+
+6.2. Bốn hợp đồng cần bổ sung
+
+A. Campaign manifest
+   tenant_id, campaign_id, asset_id, platform, goal, scope, input_versions,
+   allowed_tools, budget_ref, owner, created_at, engine_version.
+   Manifest phải đủ để tái hiện đầu vào của lần chạy; quyền thao tác không chỉ là văn bản trong prompt.
+
+B. Dataset version
+   dataset_id, dataset_version, definition, tenant_id, campaign_id, asset_id,
+   source, source_kind, period, timezone, raw_artifact_id, raw_sha256,
+   parsed_sha256, collected_at, quality_flags, supersedes.
+   Hai phiên bản dữ liệu phải có quan hệ rõ; không ghi đè dữ liệu cũ làm mất khả năng đối chiếu.
+
+C. Execution receipt
+   job_id/station, attempt_id, worker_session_id, adapter,
+   requested_model, actual_model hoặc UNKNOWN, started_at, finished_at,
+   input_refs, output_refs, usage/cost hoặc UNKNOWN, exit_reason.
+   Model hoặc chi phí chưa xác minh phải mang nhãn; không suy ra chỉ từ việc đã cài CLI.
+
+D. Review receipt
+   draft_or_change_id, payload_hash, input_version, source_registry_version,
+   reviewer_identity, reviewer_run_id, checks, decision, reasons,
+   reviewed_at, validity_scope.
+   Reviewer cuối độc lập với bên tạo thay đổi theo chính sách đã chọn. Hash đảm bảo đúng phiên bản, còn việc kết luận nội dung đúng cần phép kiểm thích hợp.
+
+6.3. Định nghĩa trạng thái rõ ràng
+
+Giữ execution_status tách khỏi acceptance_status và business_outcome.
+
+- Execution: job sẵn sàng, đang chạy, chờ retry, bị chặn, chờ đối soát hoặc kết thúc.
+- Acceptance: báo cáo hợp lệ, nội dung/kỹ thuật đã kiểm, phát hành đã xác minh hoặc chưa đủ bằng chứng.
+- Measurement: đã hẹn đo, đến hạn, đang chờ dữ liệu, đã đo hoặc không đủ mẫu.
+- Business outcome: UNKNOWN, quan sát được kết quả, hoặc kết luận có mức bằng chứng phù hợp.
+
+Không tự chuyển kết quả queue SUCCEEDED thành hiệu quả kinh doanh. Giai đoạn đo có thể chưa đủ dữ liệu dù phần sửa kỹ thuật đã xong.
+
+6.4. Gợi ý tổ chức mã nguồn
+
+Các đường dẫn sau là gợi ý; dev cần điều chỉnh sau khi đọc repo, tránh tạo cấu trúc trùng:
+- src/seo/runtime.py: runtime chiến dịch và phụ thuộc từng trạm.
+- src/seo/datasets.py: đăng ký, lưu và truy xuất dataset version.
+- src/seo/adapters/: adapter công cụ/harness và interface thực thi.
+- src/seo/reviews.py: receipt QA, kiểm phiên bản và điều kiện bàn giao.
+- src/seo/snapshots.py: manifest và quy trình phục hồi khi đủ nhu cầu tách khỏi fixture.
+- tests/seo_v2/: thêm regression test sát các rủi ro cụ thể.
+
+Với quy mô một máy, ưu tiên hoàn thiện hệ thống hiện có. Chỉ tách nhiều dịch vụ khi đã có nhu cầu tải, cách ly hoặc vận hành được đo và chứng minh.
+
+07. LỘ TRÌNH VÀ CỔNG NGHIỆM THU
+
+Đợt 1 — Hoàn thiện vận hành V2
+Phạm vi: UPG-04, UPG-05, UPG-06 và phần CI của UPG-11.
+Đầu ra: readiness đúng nghĩa; resolve job có lịch sử; snapshot có thông tin phiên bản; test chạy tự động.
+Cổng đạt: daemon sống nhưng queue lỗi được hiển thị chính xác; job sau khắc phục tiếp tục được; backup phục hồi được theo bản ghim.
+
+Đợt 2 — Campaign nhận dữ liệu thật ở chế độ đọc
+Phạm vi: UPG-01, UPG-02 và UPG-07.
+Đầu ra: manifest chiến dịch; dataset bất biến; adapter thực thi; evidence có captured bytes khi cần.
+Cổng đạt: hai campaign được cách ly đúng scope; dữ liệu hợp lệ đến được S1/S5/S6; đủ dấu vết phiên chạy và kết quả.
+
+Đợt 3 — Bản nháp nội dung và kiểm định
+Phạm vi: UPG-03, UPG-08 và phần chuẩn bị UPG-12.
+Đầu ra: draft có nguồn, QA gắn phiên bản, KPI đúng mẫu số/cohort và kế hoạch đọc lại.
+Cổng đạt: reviewer tái kiểm được; thay nội dung làm review hết hiệu lực; mọi phần chưa đo đều được ghi rõ.
+
+Đợt 4 — Thao tác bên ngoài trong quyền đã giao
+Phạm vi: UPG-09, UPG-10 và phần phát hành của pilot nếu có quyền.
+Đầu ra: approval kiểm ngay tại executor, rollback/đối soát, receipt thao tác và chi phí thực.
+Cổng đạt: retry không tạo thao tác trùng; thu hồi quyền có hiệu lực; chi phí thực được phản ánh; không tự mở quyền chi.
+
+Không ấn định số ngày để chứng minh tác động SEO khi chưa biết lưu lượng, độ trễ dữ liệu và chu kỳ chuyển đổi. Có thể đặt deadline kỹ thuật cho từng đầu việc sau khi dev kiểm kê và ước lượng.
+
+08. DANH SÁCH KIỂM TRA CHO ĐỢT NÂNG CẤP
+
+Danh sách D01–D24 dưới đây là yêu cầu nghiệm thu ĐỀ XUẤT. Không phải 24 test đã được chạy, và không cộng vào con số 59 test của bản đang rà soát.
+
+D01. Một campaign thực nhận đúng tenant, asset, brief và quyền công cụ.
+D02. Campaign thứ hai dùng được CLI status/tick mà không bị ép về demo/web-pilot.
+D03. Worker adapter ghi session và model thực tế; thiếu thông tin ghi UNKNOWN.
+D04. Hai worker tranh cùng job chỉ một bên nhận được lease hợp lệ.
+D05. Worker cũ hết lease không được complete hoặc thay đầu ra của attempt mới.
+D06. Khởi động lại không lặp bước đã xác minh; thao tác chưa rõ kết quả được đối soát.
+D07. Measurement DUE được xử lý bởi consumer hoặc ghi lý do chờ cụ thể.
+D08. Dataset của tenant A không được gắn vào campaign của tenant B.
+D09. Nhập lại cùng dữ liệu không nhân đôi; chỉnh dữ liệu tạo version mới.
+D10. S5/S6 truy được KPI về raw file, parsed version, định nghĩa và bộ lọc.
+D11. Thiếu ngày, UNKNOWN hoặc dữ liệu chưa chốt không bị biến thành số 0.
+D12. Bài cuối có claim ngoài danh sách được duyệt bị chặn ở bước QA.
+D13. Sửa draft sau review làm receipt cũ hết hiệu lực.
+D14. Tài sản y tế không tự bỏ kiểm chuyên môn bằng cách đổi cờ trong payload.
+D15. Health phân biệt daemon sống với queue sẵn sàng; DB lỗi hoặc timeout làm readiness không đạt.
+D16. Resolve lỗi AUTH/DATA đã sửa tạo event, giữ lịch sử và tiếp tục đúng trạm.
+D17. Resolve UNCERTAIN không chạy lại thao tác đã xác nhận thành công.
+D18. Snapshot phục hồi đúng report trên checkout sạch của phiên bản đã ghim.
+D19. Thiếu/sai input, evidence hoặc ledger làm verify từ chối rõ ràng, không tự chữa bằng chứng.
+D20. Reviewer tái lập kết luận HTML bằng đúng capture và parser version đã lưu.
+D21. Confirmation rate và attendance rate có mẫu số riêng; cohort mới có nhãn độ trưởng thành.
+D22. Approval cho đúng payload được dùng đúng một operation; đổi hash hoặc asset version bị chặn.
+D23. Receipt thực vượt dự phòng vẫn được ghi nhận actual và sai lệch; không tự nâng ngân sách.
+D24. CI chạy suite hiện có và test mới; báo cáo liệt kê rõ phạm vi đã test, chưa test và dữ liệu giả lập.
+
+09. ĐIỀU KIỆN ĐÁNH GIÁ MỨC ĐỘ SẴN SÀNG
+
+9.1. Đủ cho thử nghiệm kỹ thuật nội bộ
+- Suite đã chạy đạt trên môi trường tương ứng.
+- Fixture sáu trạm và bước verify trả đúng trạng thái.
+- Bằng chứng lỗi hoặc thiếu bị phát hiện.
+- Giới hạn fixture/production được ghi rõ cho người vận hành.
+Nhánh được kiểm đã có bằng chứng đáng kể cho phạm vi này. [S02–S05, S09, S19–S20]
+
+9.2. Đủ cho pilot đọc dữ liệu thật có giám sát
+- Campaign runtime nhận dữ liệu được cấp quyền.
+- Dataset và artifact được lưu, cách ly scope, có provenance.
+- Có phiên agent/công cụ thực và review truy dấu được.
+- Các đầu ra được kiểm trong đúng bối cảnh tài sản.
+- Baseline, lịch đo và thiếu dữ liệu được ghi minh bạch.
+Đây là mốc phát triển tiếp theo được đề xuất.
+
+9.3. Đủ cho phát hành/chi tiền
+- Đủ scope, danh tính, approval và quyền tại điểm thực thi.
+- Có chống thao tác trùng, đối soát phản hồi chưa rõ, ghi nhận chi phí thực và rollback phù hợp.
+- Đã kiểm vòng tích hợp trên staging hoặc adapter mô phỏng trước khi dùng tài sản thật.
+- Quyền đã được cấp còn hiệu lực được sử dụng đúng phạm vi; quyền mới hoặc vượt phạm vi cần được chủ tài sản quyết định.
+
+9.4. Đủ cho dịch vụ thương mại nhiều khách hàng
+- Có kiểm thử cách ly khách hàng và quyền người dùng.
+- Có quy trình hỗ trợ sự cố, sao lưu/phục hồi, đo tải, giới hạn chi phí và theo dõi chất lượng.
+- Có pilot thực với báo cáo trung thực về kết quả và giới hạn suy luận.
+- Tài liệu triển khai phù hợp môi trường bàn giao.
+Không dùng 59 test hiện tại để tự tuyên bố đã đạt toàn bộ các điều kiện này.
+
+10. MASTER PROMPT GIAO ANTIGRAVITY / ĐỘI DEV
+
+BẮT ĐẦU PROMPT
+
+Bạn là kỹ sư phụ trách nâng cấp repo netvietsoft/1COMPANY-SEO.
+Mục tiêu là đưa nền tảng V2 đã kiểm được trên fixture tới một chiến dịch thật ở chế độ đọc, có dữ liệu được cấp quyền và bản nháp được kiểm định.
+
+Bối cảnh đã biết:
+- Bản audit ghim work/seo-v2-engine tại b777a5cfbb60173202fb4a84cb867fe1240f74df.
+- Bản này đã có queue SQLite/lease, evidence replay, policy ledger, CSV importer và 59 test V2 đạt trong lần kiểm.
+- Runtime/monitor hiện vẫn dùng fixture demo/web-pilot; chưa chứng minh sáu phiên AI agent thật vận hành chiến dịch khách hàng.
+- README và backlog hiện đã công khai giới hạn fixture; giữ tính trung thực đó khi triển khai.
+
+Cách làm:
+1. Kiểm tra HEAD và diff hiện tại, đọc AGENTS.md cùng các hướng dẫn áp dụng. Xác định các phát hiện audit nào đã được sửa sau commit ghim. Không ghi đè thay đổi của người khác.
+2. Dùng nhánh/worktree riêng theo luật repo. Lập danh sách gap ngắn gắn với file, hàm và bằng chứng. Triển khai công việc đã được giao; không dừng ở việc viết thêm tài liệu kế hoạch.
+3. Giữ fixture để regression test. Tái sử dụng queue, policy và importer hiện có; tránh tạo module trùng hoặc thay toàn bộ nền tảng khi chưa có lý do kỹ thuật.
+4. Ưu tiên runtime tenant/campaign thật và dataset version gắn campaign. Đầu ra mỗi trạm phải truy về đúng đầu vào và session thực.
+5. Hoàn thiện readiness, resolve BLOCKED/RECONCILE và snapshot có manifest. Phân biệt trạng thái kết thúc job với nghiệm thu kỹ thuật và hiệu quả kinh doanh.
+6. Gắn review_content vào luồng bản nháp thực; kiểm nội dung cuối cùng, nguồn, hash và receipt. Phân loại tài sản và quyền reviewer lấy từ nguồn đáng tin.
+7. Dùng adapter giả lập cho các phép kiểm có tác động bên ngoài. Chỉ gọi provider, gửi nội dung, xuất bản hoặc dùng ngân sách khi có quyền hiện hành bao phủ đúng hành động. Không hỏi lại quyền đã được giao rõ và còn hiệu lực.
+8. Thiếu dữ liệu riêng hoặc tài khoản không ngăn việc hoàn thiện parser, adapter mock, state machine, test và hướng dẫn bàn giao. Ghi rõ đầu vào thật còn cần để hoàn tất từng gate.
+9. Chạy bộ 59 test hiện có và thêm test nhằm kiểm rủi ro thực trong D01–D24. Không sửa kỳ vọng test để che lỗi, không dùng số liệu fixture làm số liệu khách hàng.
+10. Người/phiên độc lập review thay đổi và mở evidence. Khi chưa đủ bằng chứng, ghi NOT_VERIFIED/BLOCKED/MEASUREMENT_PENDING đúng nghĩa.
+
+Đầu ra cần bàn giao:
+- Mã nguồn và migration cần thiết, có rollback phù hợp.
+- Test và log kết quả thực chạy, gắn commit đã kiểm.
+- Một campaign mẫu mới dùng dataset được phép hoặc dataset giả lập có nhãn rõ để chứng minh luồng tích hợp.
+- Hướng dẫn vận hành, xử lý lỗi, khôi phục và phân biệt lệnh fixture với campaign.
+- Báo cáo ngắn: đã sửa gì; còn thiếu gì; bằng chứng; giới hạn; bước tiếp theo.
+
+Tiêu chí hoàn thành đợt đầu: campaign ngoài demo/web-pilot nhận đúng dataset, chạy qua các trạm có receipt, QA và trạng thái chờ đo trung thực; hệ thống khởi động lại và xử lý job bị chặn có kiểm soát.
+
+KẾT THÚC PROMPT
+
+11. NGUỒN ĐỐI CHIẾU
+
+Các đường dẫn mã nguồn dưới đây ghim vào commit đã kiểm. Link PR/Actions là trang động; trạng thái trong báo cáo là quan sát tại lần kiểm ngày 06/12/2026.
+
+[S01] So sánh main baseline và nhánh V2:
+https://github.com/netvietsoft/1COMPANY-SEO/compare/104de011cc48f889018c6ad44b6fab89581f1bfb...b777a5cfbb60173202fb4a84cb867fe1240f74df
+Commit triển khai:
+https://github.com/netvietsoft/1COMPANY-SEO/commit/219fcefe9ba03d10dfc86a9524bfdae9cc260e0c
+Commit tài liệu pilot:
+https://github.com/netvietsoft/1COMPANY-SEO/commit/b777a5cfbb60173202fb4a84cb867fe1240f74df
+
+[S02] README V2, cách chạy và giới hạn:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/README.md
+
+[S03] Fixture runner, evidence verification, snapshot:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/fixture.py
+
+[S04] Queue, transaction, lease và state transitions:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/queue.py
+
+[S05] Policy, approval và budget ledger:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/policy.py
+
+[S06] Hợp đồng và xử lý metric CSV:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/metrics.py
+
+[S07] Hợp đồng lịch khám theo tuần:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/appointments.py
+
+[S08] Query map, draft và kiểm claim:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/content.py
+
+[S09] Bộ kiểm thử V2:
+https://github.com/netvietsoft/1COMPANY-SEO/tree/b777a5cfbb60173202fb4a84cb867fe1240f74df/tests/seo_v2
+
+[S10] Monitor queue:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/infra/studio-daemon/seo-queue-tick.mjs
+
+[S11] Watchdog, queue-only và health:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/infra/studio-daemon/watchdog-daemon.mjs
+
+[S12] Pilot Mắt Ánh Sáng V2:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/PROJECTS/matanhsang/V2-PILOT.md
+
+[S13] Metadata bằng chứng HTTP của pilot:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/PROJECTS/matanhsang/evidence/V2-http.csv
+
+[S14] Chuẩn bị nội dung, phân phối và tài khoản:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/PROJECTS/matanhsang/CONTENT-VA-KENH-PHAN-PHOI.md
+
+[S15] CLI V2 và hai lệnh import:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/scripts/seo-v2.py
+
+[S16] Backlog và trạng thái phạm vi triển khai:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/Docs/Architecture/TASK_BACKLOG_V2.md
+
+[S17] Pull requests:
+https://github.com/netvietsoft/1COMPANY-SEO/pulls
+
+[S18] GitHub Actions:
+https://github.com/netvietsoft/1COMPANY-SEO/actions
+
+[S19] Biên bản nghiệm thu trong repo:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/AGENT-BAO-CAO/SEO2-V2-RELEASE.md
+
+[S20] Biên bản QA tích hợp trong repo:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/AGENT-BAO-CAO/SEO2-V2-QA.md
+
+Nguồn bổ sung — Crawler offline:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/src/seo/crawl.py
+
+Nguồn bổ sung — Quyết định kiến trúc:
+https://github.com/netvietsoft/1COMPANY-SEO/blob/b777a5cfbb60173202fb4a84cb867fe1240f74df/Docs/Architecture/ADR-SEO-V2-001.md
+
+[S21] Danh sách nhánh và refs đã đối chiếu:
+https://api.github.com/repos/netvietsoft/1COMPANY-SEO/branches?per_page=100
+https://api.github.com/repos/netvietsoft/1COMPANY-SEO/git/refs/heads/work/seo-v2-engine
+
+[S22] Metadata repo và commit cuối nhánh V2:
+https://api.github.com/repos/netvietsoft/1COMPANY-SEO
+https://api.github.com/repos/netvietsoft/1COMPANY-SEO/commits?sha=work%2Fseo-v2-engine&per_page=1
+
+[S23] Pull request ở mọi trạng thái:
+https://api.github.com/repos/netvietsoft/1COMPANY-SEO/pulls?state=all&per_page=100
+
+[S24] Lịch sử GitHub Actions:
+https://api.github.com/repos/netvietsoft/1COMPANY-SEO/actions/runs?per_page=100
+
+Các API trong S21–S24 biểu thị trạng thái động. Khi đọc tài liệu vào thời điểm khác, kết quả API có thể đã thay đổi; SHA được ghi ở mục 00 là mốc của lần kiểm được báo cáo.
+
+12. GHI CHÚ BÀN GIAO
+
+Tài liệu này là báo cáo audit và kế hoạch phát triển tiếp từ nhánh V2 đã kiểm. Nó bổ sung cho đặc tả tổng thể 1COMPANY_SEO_V2_AUTONOMOUS_PRODUCTION_REVENUE_ENGINE trước đó, không tự xác nhận toàn bộ đặc tả đã được triển khai.
+
+Trước khi bắt đầu một đợt mới, dev phải đối chiếu HEAD hiện tại. Nếu một hạng mục đã được sửa, ghi commit và bằng chứng đóng hạng mục; không tiếp tục sửa theo mô tả cũ. Nếu đổi phạm vi, cập nhật hợp đồng đầu vào, điều kiện nghiệm thu và quyền thao tác tương ứng.
+
+Mốc nên ưu tiên: một campaign dùng dataset được phép, chạy qua các trạm có dấu vết thực thi, tạo bản nháp đã được QA và có lịch đo lại. Kết quả kinh doanh chỉ được báo khi có dữ liệu thực và cách diễn giải phù hợp.
+
+13. QUY TRÌNH BÀN GIAO ĐỂ KIỂM TRA ĐỢT TIẾP THEO
+
+13.1. Kiểm tra đúng repo, đúng nhánh, đúng commit
+
+Chạy trong thư mục repo trên máy dev, theo thứ tự:
+
+git status -sb
+git branch --show-current
+git log -3 --oneline
+git rev-parse HEAD
+git remote -v
+
+Các lệnh trên chỉ đọc trạng thái. Trước khi chia sẻ kết quả git remote -v, che thông tin xác thực nếu URL remote có chứa token hoặc mật khẩu. Không dán khóa API hay nội dung tệp chứa thông tin truy cập vào biên bản.
+
+So sánh remote trên GitHub:
+https://github.com/netvietsoft/1COMPANY-SEO/branches
+https://github.com/netvietsoft/1COMPANY-SEO/commits/work/seo-v2-engine
+
+Nếu working tree còn thay đổi chưa commit, chúng chưa thể được review qua liên kết commit. Nếu đã commit nhưng chưa push, báo rõ trạng thái đó; không ghi 'đã cập nhật GitHub'. Hành động commit/push/merge được thực hiện theo nhiệm vụ và quyền đã giao, không tự suy ra từ việc đọc tài liệu này.
+
+13.2. Mẫu biên bản mỗi hạng mục
+
+Mã hạng mục: UPG-xx
+Mục tiêu và hành vi mong muốn:
+Repo/remote:
+Nhánh:
+Base commit:
+Head commit:
+Link commit đã push hoặc PR:
+Người/agent thực hiện:
+Người/phiên review độc lập:
+Các tệp thay đổi:
+Thay đổi hành vi thực tế:
+Phạm vi và nguồn dữ liệu dùng kiểm thử:
+Lệnh kiểm thử:
+Kết quả pass/fail và thời điểm chạy:
+Đường dẫn bằng chứng hoặc artifact:
+Điều kiện nghiệm thu đã chứng minh:
+Điều kiện chưa chứng minh:
+Trạng thái đề nghị: IMPLEMENTED / VERIFIED / BLOCKED / MEASUREMENT_PENDING
+Cách phục hồi hoặc hoàn tác khi cần:
+Việc còn lại và người nhận:
+
+Đây là mẫu trống để dev điền, không phải biên bản xác nhận một hạng mục đã hoàn thành.
+
+13.3. Điều kiện nhận bàn giao
+
+- Đọc diff giữa đúng base và head; không đánh giá chỉ dựa vào nội dung commit message.
+- Liên kết commit phải trỏ đúng repo/nhánh bàn giao; không dùng ảnh chụp báo hoàn thành thay cho mã nguồn và bằng chứng.
+- Kết quả test phải gắn commit được kiểm, môi trường, lệnh và đầu vào; phân biệt test mới với kết quả lưu từ lần trước.
+- Chạy kiểm thử sát rủi ro còn lại và gate bắt buộc; không lặp toàn bộ suite chỉ để tăng số lần pass khi mã không đổi.
+- Hạng mục tích hợp cần bằng chứng đi qua đường CLI/runtime thật, ngoài unit test của từng hàm.
+- Review phải kiểm tra cả hành vi đúng và tình huống bị chặn: dữ liệu sai scope, bằng chứng bị sửa, quyền hết hạn, worker hết lease, retry chưa rõ kết quả.
+- Chỉ đóng từng tiêu chí đã chứng minh. Công việc kỹ thuật có thể xong trong khi kết quả kinh doanh còn MEASUREMENT_PENDING hoặc UNKNOWN.
+
+13.4. Câu lệnh giao việc kiểm tra bàn giao cho agent
+
+Bạn đang tiếp tục phát triển repo netvietsoft/1COMPANY-SEO.
+
+Trước khi báo đã nâng cấp:
+1. Xác minh remote, nhánh và HEAD hiện tại; đối chiếu b777a5cfbb60173202fb4a84cb867fe1240f74df là mốc của tài liệu, không mặc định đó vẫn là HEAD mới nhất.
+2. Liệt kê phần đã sửa nhưng chưa commit và commit chưa push, nếu có.
+3. Ánh xạ từng thay đổi với UPG-01–UPG-12 và điều kiện D01–D24 liên quan.
+4. Kiểm lại mã hiện tại để tránh sửa lại một hạng mục đã được xử lý ở commit mới.
+5. Thực hiện kiểm thử cần thiết, lưu bằng chứng gắn chính commit được bàn giao.
+6. Báo rõ điều gì đã chạy bằng fixture, điều gì đã chạy với dữ liệu được cấp quyền, và điều gì chưa được kiểm.
+7. Cung cấp link commit đã push/PR, kết quả test, reviewer độc lập, giới hạn và việc còn lại.
+8. Tôn trọng phạm vi được giao cho việc xuất bản, gửi thông tin ra ngoài, sử dụng tài khoản và chi phí. Không hỏi lại quyền đã được cấp và vẫn còn hiệu lực.
+
+HẾT TÀI LIỆU

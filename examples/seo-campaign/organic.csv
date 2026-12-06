@@ -1,0 +1,2 @@
+definition,tenant_id,campaign_id,asset_id,source_kind,source,locale,timezone,currency,date,collected_at,finality,impressions,clicks,conversions,gross_revenue_minor,refunds_minor,variable_cost_minor,seo_cost_minor
+web-organic-daily-v1,sample-store,december,sample.invalid,fixture,sample-aggregate,vi-VN,UTC,VND,2026-12-01,2026-12-03T00:00:00Z,FINAL,20,4,1,120000,0,20000,10000

@@ -197,7 +197,7 @@ export async function startWatchdogDaemon({ runOnce = false, queueOnly = false, 
   const host = queueOnly ? '127.0.0.1' : rolesCfg.watchdog?.bindHost || '127.0.0.1';
   let port = listenPort ?? rolesCfg.watchdog?.port ?? 4790;
   const intervalMs = heartbeatMs ?? rolesCfg.watchdog?.heartbeatIntervalMs ?? 300000;
-  const monitor = createQueueMonitor();
+  const monitor = createQueueMonitor({ maxAgeMs: 2 * intervalMs + 30_000 });
   if (queueOnly && !process.env.SEO_V2_STORE) throw new Error('--queue-only requires SEO_V2_STORE');
   let catalog, recovery, ready = false;
 
@@ -224,10 +224,24 @@ export async function startWatchdogDaemon({ runOnce = false, queueOnly = false, 
   const server = http.createServer(async (req, res) => {
     try {
       const url = new URL(req.url, `http://${host}:${port}`);
+      const liveness = ['/live', '/api/v1/live'].includes(url.pathname);
+      const readiness = ['/ready', '/api/v1/ready'].includes(url.pathname);
+      if (req.method === 'GET' && (liveness || readiness)) {
+        const tick = monitor.health();
+        const reason = ready ? tick.reason : 'STARTING';
+        const available = ready && (tick.ready || (!queueOnly && reason === 'DISABLED'));
+        const ok = liveness || available;
+        return sendJson(res, ok ? 200 : 503, { ok, live: true, ready: available, reason });
+      }
       if (req.method === 'GET' && (url.pathname === '/api/v1/health' || (queueOnly && url.pathname === '/'))) {
-        return sendJson(res, ready ? 200 : 503, { ok: ready, pid: process.pid, uptimeSec: Math.round(process.uptime()),
+        const tick = monitor.health();
+        const available = ready && (tick.ready || (!queueOnly && tick.reason === 'DISABLED'));
+        // A configured store can be legitimately idle before its first campaign.
+        const healthy = available || (ready && tick.reason === 'WAITING_FOR_CAMPAIGN');
+        return sendJson(res, healthy ? 200 : 503, { ok: healthy, live: true, ready: available,
+          reason: ready ? tick.reason : 'STARTING', pid: process.pid, uptimeSec: Math.round(process.uptime()),
           host, port, profile: queueOnly ? 'seo-queue' : 'dashboard', heartbeatIntervalMs: intervalMs,
-          seoQueue: monitor.health() });
+          seoQueue: tick });
       }
       if (queueOnly) return sendJson(res, 404, { error: 'NOT_FOUND' });
       if (!ready) return sendJson(res, 503, { error: 'STARTING' });

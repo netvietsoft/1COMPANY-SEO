@@ -89,7 +89,7 @@ class PolicyLedger:
                 for statement in _SCHEMA:
                     db.execute(statement)
                 db.execute("INSERT INTO seo_policy_schema VALUES(1)")
-            elif len(versions) != 1 or versions[0][0] not in (1, 2, 3):
+            elif len(versions) != 1 or versions[0][0] not in (1, 2, 3, 4):
                 raise PolicyError("Unknown approval ledger schema")
             if not versions or versions[0][0] == 1:
                 try:
@@ -106,6 +106,12 @@ class PolicyLedger:
                               PRIMARY KEY(tenant,campaign,request,approval,asset,action,scope,payload_sha256,
                                           asset_version,estimate,reason))""")
                 db.execute("UPDATE seo_policy_schema SET version=3")
+            if not versions or versions[0][0] < 4:
+                db.execute("""CREATE TABLE seo_policy_overrun(
+                              tenant TEXT, campaign TEXT, request TEXT, excess INTEGER NOT NULL CHECK(excess>0),
+                              PRIMARY KEY(tenant,campaign,request), FOREIGN KEY(tenant,campaign,request)
+                              REFERENCES seo_policy_reservation(tenant,campaign,request))""")
+                db.execute("UPDATE seo_policy_schema SET version=4")
 
     @contextmanager
     def _transaction(self):
@@ -222,6 +228,7 @@ class PolicyLedger:
         key = change.tenant, change.campaign
         with self._transaction() as db:
             grant = self._approval(db, change, approval)
+            self._check_spending(db, change, estimate)
             previous = db.execute("""SELECT request,approval,estimate,state FROM seo_policy_reservation
                          WHERE tenant=? AND campaign=? AND (request=? OR approval=?)""",
                                   (*key, _id(request), approval)).fetchall()
@@ -253,6 +260,13 @@ class PolicyLedger:
                     self._cancel(db, tenant, campaign, row["request"], operator, "CANCELLED")
 
     @staticmethod
+    def _check_spending(db, change, amount):
+        if (change.action == "paid" or amount > 0) and db.execute(
+                "SELECT 1 FROM seo_policy_overrun WHERE tenant=? AND campaign=? LIMIT 1",
+                (change.tenant, change.campaign)).fetchone():
+            raise PolicyError("New spending blocked pending review of a recorded cost overrun")
+
+    @staticmethod
     def _reservation(db, change, approval, request):
         row = db.execute("""SELECT * FROM seo_policy_reservation WHERE tenant=? AND campaign=?
                             AND approval=? AND request=?""",
@@ -260,6 +274,38 @@ class PolicyLedger:
         if row is None:
             raise PolicyError("Reservation required")
         return row
+
+    def run_simulation(self, change, approval, request, *, estimate, actual=None):
+        """Resume only the same operation. A recorded uncertain response needs reconciliation."""
+        _minor(estimate)
+        if actual is not None:
+            _minor(actual)
+        def recorded():
+            with self._transaction() as db:
+                row = db.execute("""SELECT * FROM seo_policy_reservation WHERE tenant=? AND campaign=?
+                                    AND approval=? AND request=?""",
+                                 (change.tenant, change.campaign, _id(approval), _id(request))).fetchone()
+                if row is None or row["estimate"] != estimate:
+                    return None
+                self._approval(db, change, approval)
+                if row["state"] == "SETTLED" and row["actual"] == actual:
+                    return self._receipt(row, actual, row["receipt"])
+                if row["state"] == "RECONCILE":
+                    return dict(state="RECONCILE", receipt=None, actual=None)
+            return None
+
+        result = recorded()
+        if result is not None:
+            return result
+        try:
+            self.reserve(change, approval, request, estimate)
+        except PolicyError:
+            # A competing caller may have completed this request after the first read.
+            result = recorded()
+            if result is not None:
+                return result
+            raise
+        return self.simulate(change, approval, request, actual=actual)
 
     def simulate(self, change, approval, request, *, actual=None):
         """None models an uncertain provider response; a later call must reconcile."""
@@ -269,9 +315,10 @@ class PolicyLedger:
             grant = self._approval(db, change, approval)
             row = self._reservation(db, change, approval, request)
             if row["state"] == "SETTLED" and row["actual"] == actual:
-                return dict(state="SETTLED", receipt=row["receipt"], actual=row["actual"])
+                return self._receipt(row, row["actual"], row["receipt"])
             if row["state"] != "RESERVED" or grant["revoked"] or grant["expires"] <= self.clock():
                 raise PolicyError("Simulation blocked; check approval and reservation state")
+            self._check_spending(db, change, row["estimate"])
             if actual is not None:
                 return self._settle(db, row, actual, "fixture/" + request, "simulator")
             db.execute("""UPDATE seo_policy_reservation SET state='RECONCILE'
@@ -279,8 +326,15 @@ class PolicyLedger:
             self._event(db, change.tenant, change.campaign, "simulator", "RECONCILE", request)
             return dict(state="RECONCILE", receipt=None, actual=None)
 
-    def _settle(self, db, row, actual, receipt, actor):
-        if _minor(actual) > row["estimate"]:
+    @staticmethod
+    def _receipt(row, actual, receipt):
+        if actual > row["estimate"]:
+            return dict(state="COST_OVERRUN", actual=actual, receipt=receipt,
+                        reserved=row["estimate"], excess=actual-row["estimate"])
+        return dict(state="SETTLED", receipt=receipt, actual=actual)
+
+    def _settle(self, db, row, actual, receipt, actor, *, verified=False):
+        if _minor(actual) > row["estimate"] and not verified:
             raise PolicyError("Actual exceeds authorized reservation")
         if db.execute("""SELECT 1 FROM seo_policy_reservation WHERE tenant=? AND campaign=?
                          AND receipt=? AND request<>?""",
@@ -289,8 +343,12 @@ class PolicyLedger:
         db.execute("""UPDATE seo_policy_reservation SET state='SETTLED',actual=?,receipt=?
                       WHERE tenant=? AND campaign=? AND request=?""",
                    (actual, receipt, row["tenant"], row["campaign"], row["request"]))
-        self._event(db, row["tenant"], row["campaign"], actor, "SETTLED", row["request"])
-        return dict(state="SETTLED", receipt=receipt, actual=actual)
+        result = self._receipt(row, actual, receipt)
+        if result["state"] == "COST_OVERRUN":
+            db.execute("INSERT INTO seo_policy_overrun VALUES (?,?,?,?)",
+                       (row["tenant"], row["campaign"], row["request"], result["excess"]))
+        self._event(db, row["tenant"], row["campaign"], actor, result["state"], row["request"])
+        return result
 
     def reconcile(self, change, approval, request, *, actual, receipt, operator):
         """Trusted local operator records the verified result, even after revocation."""
@@ -300,10 +358,10 @@ class PolicyLedger:
             self._approval(db, change, approval)
             row = self._reservation(db, change, approval, request)
             if row["state"] == "SETTLED" and (row["actual"], row["receipt"]) == (actual, receipt):
-                return dict(state="SETTLED", actual=actual, receipt=receipt)
+                return self._receipt(row, actual, receipt)
             if row["state"] != "RECONCILE":
                 raise PolicyError("Operation not awaiting reconciliation")
-            return self._settle(db, row, actual, receipt, operator)
+            return self._settle(db, row, actual, receipt, operator, verified=True)
 
 
 _FIXTURE_CHANGE = Change("demo", "web-pilot", "fixture-site", "publish", "metadata", "0" * 64, "v1")

@@ -11,6 +11,9 @@ from .metrics import MAX_BYTES, _date, _identifier, _quantity
 FIELDS = ("definition", "tenant_id", "campaign_id", "asset_id", "source", "source_kind",
           "timezone", "channel", "service", "week_start", "as_of", "confirmed", "attended")
 CONTRACT = "organic-appointments-weekly-v1"
+REQUEST_CONTRACT = "organic-appointment-requests-weekly-v2"
+REQUEST_COUNTS = ("requests", "confirmed", "attended", "canceled", "rescheduled", "pending")
+REQUEST_FIELDS = (*FIELDS[:-2], "followup_days", *REQUEST_COUNTS)
 
 
 def import_appointments(path, *, tenant, campaign, asset, source, service, start, end, as_of):
@@ -29,9 +32,13 @@ def import_appointments(path, *, tenant, campaign, asset, source, service, start
     if len(raw) > MAX_BYTES:
         raise ValueError("Aggregate export exceeds size limit")
     rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
-    if sorted(rows.fieldnames or []) != sorted(FIELDS):
+    header = sorted(rows.fieldnames or [])
+    by_request = header == sorted(REQUEST_FIELDS)
+    if not by_request and header != sorted(FIELDS):
         raise ValueError("Unexpected columns: use the aggregate appointment contract")
-    expected = dict(definition=CONTRACT, tenant_id=tenant, campaign_id=campaign,
+    count_fields = REQUEST_COUNTS if by_request else ("confirmed", "attended")
+    window = None
+    expected = dict(definition=REQUEST_CONTRACT if by_request else CONTRACT, tenant_id=tenant, campaign_id=campaign,
                     asset_id=asset, source=source, source_kind="authorized-export",
                     timezone="Asia/Ho_Chi_Minh", channel="organic-search", service=service,
                     as_of=as_of)
@@ -44,10 +51,18 @@ def import_appointments(path, *, tenant, campaign, asset, source, service, start
             week = _date(row["week_start"])
             if week.weekday() != 0 or not first <= week <= last:
                 raise ValueError("Week outside requested range")
-            confirmed, attended = (_quantity(row[key]) for key in ("confirmed", "attended"))
+            counts = {key: _quantity(row[key]) for key in count_fields}
+            confirmed, attended = counts["confirmed"], counts["attended"]
             if isinstance(confirmed, int) and isinstance(attended, int) and attended > confirmed:
                 raise ValueError("Attended count exceeds confirmed appointments in this cohort")
-            counts = (confirmed, attended)
+            if by_request:
+                days = _quantity(row["followup_days"])
+                if type(days) is not int or not 1 <= days <= 365 or window not in (None, days):
+                    raise ValueError("Expected one follow-up window of 1 to 365 days")
+                window = days
+                requests = counts["requests"]
+                if isinstance(requests, int) and any(v > requests for v in counts.values() if isinstance(v, int)):
+                    raise ValueError("Cohort count exceeds distinct requests")
             if week in weeks:
                 if weeks[week] != counts:
                     raise ValueError("Conflicting totals for one cohort")
@@ -60,14 +75,23 @@ def import_appointments(path, *, tenant, campaign, asset, source, service, start
     expected_weeks = [first + timedelta(days=d) for d in range(0, span + 1, 7)]
     missing = [str(week) for week in expected_weeks if week not in weeks]
     totals = {}
-    for index, name in enumerate(("confirmed", "attended")):
-        values = [v[index] for v in weeks.values()]
+    for name in count_fields:
+        values = [v[name] for v in weeks.values()]
         totals[name] = sum(values) if not missing and all(isinstance(v, int) for v in values) else None
     numerator, denominator = totals["attended"], totals["confirmed"]
     totals["attendance_rate"] = numerator / denominator if numerator is not None and denominator else None
+    cohorts = [{"week_start": str(w), **c} for w, c in sorted(weeks.items())]
+    if by_request:
+        for cohort in cohorts:
+            week_end = _date(cohort["week_start"]) + timedelta(days=6)
+            age = (cutoff - week_end).days
+            cohort.update(age_days=age, followup_days=window, maturity="MATURE" if age >= window else "IMMATURE")
+        requests = totals["requests"]
+        totals["confirmation_rate"] = denominator / requests if denominator is not None and requests else None
+        if any(c["maturity"] == "IMMATURE" for c in cohorts):
+            totals["confirmation_rate"] = totals["attendance_rate"] = None
     return {**expected, "period_start": start, "last_week_start": end,
             "source_sha256": hashlib.sha256(raw).hexdigest(), "unique_weeks": len(weeks),
             "duplicates_ignored": duplicates, "missing_weeks": missing,
-            "cohorts": [{"week_start": str(w), "confirmed": c, "attended": a}
-                        for w, (c, a) in sorted(weeks.items())],
+            "cohorts": cohorts,
             "totals": totals, "interpretation": "OBSERVATION_ONLY"}

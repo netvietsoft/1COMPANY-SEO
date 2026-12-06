@@ -7,11 +7,13 @@ import { fileURLToPath } from 'node:url';
 const runFile = promisify(execFile);
 const cli = fileURLToPath(new URL('../../scripts/seo-v2.py', import.meta.url));
 
-export function createQueueMonitor({ store = process.env.SEO_V2_STORE, run = runFile } = {}) {
+export function createQueueMonitor({ store = process.env.SEO_V2_STORE, tenant = process.env.SEO_V2_TENANT,
+  campaign = process.env.SEO_V2_CAMPAIGN, run = runFile, now = Date.now, maxAgeMs = 630_000 } = {}) {
   let latest = { status: store ? 'PENDING' : 'DISABLED', checkedAt: null };
   let inFlight;
 
   async function check() {
+    if ((tenant !== undefined || campaign !== undefined) && (!tenant || !campaign)) return { status: 'INVALID_SCOPE' };
     if (!path.isAbsolute(store) || /^(\\\\|\/\/)/.test(store)) return { status: 'INVALID_STORE' };
     const db = path.join(store, 'queue.sqlite3');
     try {
@@ -21,11 +23,13 @@ export function createQueueMonitor({ store = process.env.SEO_V2_STORE, run = run
       return { status: err.code === 'ENOENT' ? 'WAITING_FOR_CAMPAIGN' : 'INVALID_STORE' };
     }
     try {
-      const { stdout } = await run('python', [cli, 'tick', '--store', store], {
+      const args = tenant ? ['campaign-tick', '--tenant', tenant, '--campaign', campaign] : ['tick'];
+      const { stdout } = await run('python', [cli, ...args, '--store', store], {
         timeout: 30_000, windowsHide: true, maxBuffer: 64 * 1024, encoding: 'utf8',
       });
-      const data = JSON.parse(stdout);
-      if (!['READY', 'RUNNING', 'RETRY_WAIT', 'BLOCKED', 'RECONCILE', 'REPORTS_VERIFIED'].includes(data.queue_state)) {
+      let data;
+      try { data = JSON.parse(stdout); } catch { return { status: 'INVALID_TICK_RESPONSE' }; }
+      if (!['READY', 'RUNNING', 'RETRY_WAIT', 'BLOCKED', 'RECONCILE', 'REPORTS_VERIFIED'].includes(data?.queue_state)) {
         return { status: 'INVALID_TICK_RESPONSE' };
       }
       return { status: 'OK', queueState: data.queue_state };
@@ -35,12 +39,16 @@ export function createQueueMonitor({ store = process.env.SEO_V2_STORE, run = run
   }
 
   return {
-    health: () => ({ ...latest, running: Boolean(inFlight) }),
+    health() {
+      const stale = latest.status === 'OK' && now() - Date.parse(latest.checkedAt) > maxAgeMs;
+      const reason = stale ? 'STALE_TICK' : latest.status;
+      return { ...latest, running: Boolean(inFlight), ready: reason === 'OK', reason };
+    },
     tick() {
       if (!store) return Promise.resolve(latest);
       if (!inFlight) {
         inFlight = check().then(result => {
-          latest = { ...result, checkedAt: new Date().toISOString() };
+          latest = { ...result, checkedAt: new Date(now()).toISOString() };
           return latest;
         }).finally(() => { inFlight = undefined; });
       }

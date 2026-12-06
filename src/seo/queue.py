@@ -229,18 +229,75 @@ class CampaignQueue:
         with self._transaction() as conn:
             now = self.clock()
             row = self._leased(conn, key, token, now)
-            station = row["station"]
-            if conn.execute("SELECT 1 FROM seo_job WHERE tenant=? AND campaign=? AND session_id=?",
-                            (*key, session_id)).fetchone():
-                raise QueueError("station session reused in this campaign")
-            conn.execute("""UPDATE seo_job SET state='SUCCEEDED',token=NULL,owner=NULL,
-                expires_at=NULL,last_error=NULL,session_id=?,artifact_sha256=?
-                WHERE tenant=? AND campaign=? AND station=?""", (session_id, artifact_sha256, *key, station))
-            self._event(conn, key, now, row["owner"], "SUCCEEDED", station, session_id)
-            if station < STATIONS:
-                conn.execute("""UPDATE seo_job SET state='READY' WHERE tenant=? AND campaign=?
-                    AND station=? AND state='PENDING'""", (*key, station + 1))
-                self._event(conn, key, now, "scheduler", "READY", station + 1)
+            self._succeed(conn, key, row["station"], row["owner"], session_id, artifact_sha256, now)
+
+    def _succeed(self, conn, key, station, actor, session_id, artifact_sha256, now):
+        if conn.execute("SELECT 1 FROM seo_job WHERE tenant=? AND campaign=? AND session_id=?",
+                        (*key, session_id)).fetchone():
+            raise QueueError("station session reused in this campaign")
+        conn.execute("""UPDATE seo_job SET state='SUCCEEDED',token=NULL,owner=NULL,
+            expires_at=NULL,last_error=NULL,session_id=?,artifact_sha256=?
+            WHERE tenant=? AND campaign=? AND station=?""", (session_id, artifact_sha256, *key, station))
+        self._event(conn, key, now, actor, "SUCCEEDED", station, session_id)
+        if station < STATIONS:
+            conn.execute("""UPDATE seo_job SET state='READY' WHERE tenant=? AND campaign=?
+                AND station=? AND state='PENDING'""", (*key, station + 1))
+            self._event(conn, key, now, "scheduler", "READY", station + 1)
+
+    def resolve(self, tenant, campaign, *, station, attempt, resolution_id, actor, reason,
+                input_version, evidence_sha256, outcome, session_id=None, artifact_sha256=None):
+        """Trusted operator adapter calls this after verifying scope, evidence and actual outcome."""
+        key = self._key(tenant, campaign)
+        if type(station) is not int or not 1 <= station <= STATIONS or type(attempt) is not int or attempt < 1:
+            raise QueueError("invalid station or attempt")
+        for digest in (resolution_id, input_version, evidence_sha256):
+            if not isinstance(digest, str) or not re.fullmatch("[0-9a-f]{64}", digest):
+                raise QueueError("invalid resolution digest")
+        if not isinstance(actor, str) or not actor.strip() or len(actor) > 256:
+            raise QueueError("operator identity required")
+        if not isinstance(reason, str) or not reason.strip() or len(reason) > 500:
+            raise QueueError("short operator reason required")
+        expected_states = {"FIX_CONFIRMED": "BLOCKED", "NOT_EXECUTED": "RECONCILE",
+                           "EXECUTED": "RECONCILE"}
+        if outcome not in expected_states:
+            raise QueueError("unsupported resolution")
+        if outcome == "EXECUTED":
+            _id(session_id, "session_id")
+            if not isinstance(artifact_sha256, str) or not re.fullmatch("[0-9a-f]{64}", artifact_sha256):
+                raise QueueError("verified output SHA-256 required")
+        elif session_id is not None or artifact_sha256 is not None:
+            raise QueueError("unexecuted operation cannot carry a completed output")
+        detail = dict(resolution_id=resolution_id, outcome=outcome, station=station, attempt=attempt,
+                      input_version=input_version, evidence_sha256=evidence_sha256, reason=reason,
+                      actor=actor, session_id=session_id, artifact_sha256=artifact_sha256,
+                      retry_limit=MAX_ATTEMPTS, additional_external_budget=0)
+        with self._transaction() as conn:
+            if self._campaign(conn, key)["brief_sha256"] != input_version:
+                raise QueueError("resolution input version differs from current campaign")
+            events = conn.execute("""SELECT detail FROM seo_event WHERE tenant=? AND campaign=?
+                AND action='OPERATOR_RESOLUTION'""", key)
+            for event in events:
+                previous = json.loads(event["detail"])
+                if previous.get("resolution_id") == resolution_id:
+                    if previous != detail:
+                        raise QueueError("resolution ID already used with different inputs")
+                    return detail
+            row = conn.execute("""SELECT state,attempt FROM seo_job WHERE tenant=? AND campaign=?
+                AND station=?""", (*key, station)).fetchone()
+            if row is None or row["state"] != expected_states[outcome] or row["attempt"] != attempt:
+                raise QueueError("resolution does not match current failed attempt or state")
+            now = self.clock()
+            if outcome != "EXECUTED" and attempt >= MAX_ATTEMPTS:
+                raise QueueError("existing attempt budget exhausted; escalate to campaign owner")
+            self._event(conn, key, now, actor, "OPERATOR_RESOLUTION", station,
+                        json.dumps(detail, ensure_ascii=False, sort_keys=True))
+            if outcome == "EXECUTED":
+                self._succeed(conn, key, station, actor, session_id, artifact_sha256, now)
+            else:
+                conn.execute("""UPDATE seo_job SET state='READY',last_error=NULL,run_after=?
+                    WHERE tenant=? AND campaign=? AND station=?""", (now, *key, station))
+                self._event(conn, key, now, actor, "READY", station, resolution_id)
+        return detail
 
     def fail(self, tenant, campaign, token, code, retry_after=0):
         key = self._key(tenant, campaign)

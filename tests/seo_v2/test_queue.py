@@ -198,6 +198,51 @@ os._exit(19 if claim and claim['station'] == 1 else 20)
         finally:
             db.close()
 
+    def test_operator_resolution_fenced_idempotent_preserves_retry_ceiling(self):
+        self.q.init(*self.key, self.brief)
+        version = self.q.status(*self.key)["brief_sha256"]
+        claim = self.claim()
+        self.q.fail(*self.key, claim["token"], "AUTH")
+        packet = dict(station=1, attempt=1, resolution_id="a" * 64, actor="local-principal",
+                      reason="Renewed read grant", input_version=version, evidence_sha256="b" * 64,
+                      outcome="FIX_CONFIRMED")
+        for changed in ({"input_version": "0" * 64}, {"attempt": 2}, {"outcome": "NOT_EXECUTED"}):
+            with self.subTest(changed=changed), self.assertRaises(QueueError):
+                self.q.resolve(*self.key, **(packet | changed))
+        decision = self.q.resolve(*self.key, **packet)
+        self.assertEqual(self.claim()["attempt"], 2)
+        self.assertEqual(self.reopen().resolve(*self.key, **packet), decision)
+        with self.assertRaises(QueueError):
+            self.q.resolve(*self.key, **(packet | {"reason": "changed"}))
+        with self.assertRaises(QueueError):
+            self.q.complete(*self.key, claim["token"], "stale", "d" * 64)
+        self.now += 301
+        final = self.claim()
+        self.q.fail(*self.key, final["token"], "DATA")
+        with self.assertRaisesRegex(QueueError, "budget exhausted"):
+            self.q.resolve(*self.key, **(packet | {"attempt": 3, "resolution_id": "c" * 64}))
+        self.assertEqual(self.q.status(*self.key)["jobs"][0]["attempt"], 3)
+        self.assertEqual(sum(e["action"] == "OPERATOR_RESOLUTION" for e in self.q.events(*self.key)), 1)
+
+    def test_uncertain_action_needs_proof_and_does_not_reexecute_after_success(self):
+        self.q.init(*self.key, self.brief)
+        c = self.claim()
+        self.q.fail(*self.key, c["token"], "UNCERTAIN")
+        packet = dict(station=1, attempt=1, resolution_id="a" * 64, actor="operator",
+                      reason="Provider confirms absence", input_version=self.q.status(*self.key)["brief_sha256"],
+                      evidence_sha256="b" * 64, outcome="NOT_EXECUTED")
+        with self.assertRaises(QueueError):
+            self.q.resolve(*self.key, **(packet | {"outcome": "FIX_CONFIRMED"}))
+        self.q.resolve(*self.key, **packet)
+        c = self.claim()
+        self.q.fail(*self.key, c["token"], "UNCERTAIN")
+        completed = packet | dict(attempt=2, resolution_id="c" * 64, reason="Provider receipt reviewed",
+                                  outcome="EXECUTED", session_id="existing-output", artifact_sha256="d" * 64)
+        self.q.resolve(*self.key, **completed)
+        self.q.resolve(*self.key, **completed)
+        self.assertEqual(self.claim()["station"], 2)
+        self.assertEqual(self.q.status(*self.key)["jobs"][0]["session_id"], "existing-output")
+
 
 if __name__ == "__main__":
     unittest.main()

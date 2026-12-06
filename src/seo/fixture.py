@@ -18,6 +18,7 @@ from .content import draft_changes, map_queries
 from .metrics import import_metrics
 from .policy import expected_fixture_decision, fixture_policy_check, verify_fixture_policy
 from .queue import CampaignQueue
+from . import snapshots
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE = ROOT / "tests" / "fixtures" / "seo-v2"
@@ -62,39 +63,41 @@ def storage(path):
     return base, artifacts
 
 
-def fixture_inputs():
-    brief = json.loads(plain_path(FIXTURE / "brief.json").read_text(encoding="utf-8"))
+def fixture_inputs(root=ROOT):
+    fixture = root / FIXTURE.relative_to(ROOT)
+    brief = json.loads(plain_path(fixture / "brief.json").read_text(encoding="utf-8"))
     if (brief["tenant_id"], brief["campaign_id"], brief["asset_id"], brief["source_kind"],
         brief["platform"], brief["external_budget"], brief["scope"]) != (
             TENANT, CAMPAIGN, "fixture-site", "fixture", "web", 0,
             ["read_fixture", "prepare_local_draft"]):
         raise ValueError("Unsupported fixture scope")
-    config = json.loads(plain_path(ROLES).read_text(encoding="utf-8"))
+    config = json.loads(plain_path(root / ROLES.relative_to(ROOT)).read_text(encoding="utf-8"))
     roles = {r["station"]: r["id"] for r in config["roles"]}
     routers = [roles[f"Station-{n}"] for n in range(1, 7)]
     if len(set(routers)) != 6:
         raise ValueError("Expected six distinct SEO routers")
     hashes = {}
-    for path in sorted(FIXTURE.rglob("*")):
+    for path in sorted(fixture.rglob("*")):
         if plain_path(path).is_file():
             if path.stat().st_size > 4 * 1024 * 1024 or len(hashes) >= 256:
                 raise ValueError("Fixture input exceeds the offline budget")
-            hashes[path.relative_to(FIXTURE).as_posix()] = sha(path.read_bytes())
+            hashes[path.relative_to(fixture).as_posix()] = sha(path.read_bytes())
     return brief, routers, sha(encode({"input_files": hashes, "routers": routers, "version": VERSION}))
 
 
-def station_output(n, brief, prior):
+def station_output(n, brief, prior, root):
+    fixture = root / FIXTURE.relative_to(ROOT)
     if n == 1:
         return {key: brief[key] for key in ("goal", "scope", "external_budget", "period_start", "period_end")}
     if n == 2:
         return map_queries(brief["queries"])
     if n == 3:
-        return audit_site(FIXTURE / "site")
+        return audit_site(fixture / "site")
     if n == 4:
-        return {**draft_changes(prior[2]["output"]["findings"]),
+        return {**draft_changes(prior[2]["output"]["findings"], rule_root=root),
                 "release_gate": expected_fixture_decision()}
     if n == 5:
-        return import_metrics(FIXTURE / "metrics.csv", tenant=TENANT, campaign=CAMPAIGN,
+        return import_metrics(fixture / "metrics.csv", tenant=TENANT, campaign=CAMPAIGN,
                               start_date=brief["period_start"], end_date=brief["period_end"])
     if n == 6:
         return {"reviewed": [sha(encode(p)) for p in prior], "verdict": "FIXTURE_VERIFIED",
@@ -103,7 +106,7 @@ def station_output(n, brief, prior):
     raise ValueError("Unknown station")
 
 
-def build_report(n, session, routers, inputs_hash, prior, brief):
+def build_report(n, session, routers, inputs_hash, prior, brief, root=ROOT):
     if not isinstance(session, str) or not re.fullmatch(r"fixture-[0-9a-f]{32}", session):
         raise ValueError(f"Invalid session ID at S{n}")
     return {
@@ -111,11 +114,11 @@ def build_report(n, session, routers, inputs_hash, prior, brief):
         "campaign_id": CAMPAIGN, "asset_id": brief["asset_id"], "station": n,
         "router": routers[n - 1], "session_id": session, "inputs_sha256": inputs_hash,
         "previous_sha256": sha(encode(prior[-1])) if prior else None,
-        "output": station_output(n, brief, prior),
+        "output": station_output(n, brief, prior, root),
     }
 
 
-def verified_prefix(queue, artifacts, inputs):
+def verified_prefix(queue, artifacts, inputs, root=ROOT):
     brief, routers, inputs_hash = inputs
     prior = []
     status = queue.status(TENANT, CAMPAIGN)
@@ -136,7 +139,7 @@ def verified_prefix(queue, artifacts, inputs):
         report = json.loads(data)
         if encode(report) != data or any(p["session_id"] == job["session_id"] for p in prior):
             raise ValueError(f"Invalid encoding or duplicate session at S{n}")
-        expected = build_report(n, job["session_id"], routers, inputs_hash, prior, brief)
+        expected = build_report(n, job["session_id"], routers, inputs_hash, prior, brief, root)
         if data != encode(expected):
             raise ValueError(f"Evidence or provenance mismatch at S{n}")
         if n == 4 and verify_fixture_policy(policy_path(Path(queue.path).parent)) != report["output"]["release_gate"]:
@@ -180,6 +183,7 @@ def snapshot(source, destination):
     if dest.exists() or dest.is_relative_to(base) or base.is_relative_to(dest):
         raise ValueError("Snapshot needs a new destination outside the source store")
     manifest = execute("verify", base)
+    input_root = base / "inputs" if (base / "manifest.json").is_file() else ROOT
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         staging, copied = storage(Path(tmp) / "snapshot")
@@ -189,6 +193,7 @@ def snapshot(source, destination):
                 original.backup(replica)
         for digest in manifest["station_hashes"]:
             shutil.copyfile(plain_path(artifacts / f"{digest}.json"), copied / f"{digest}.json")
+        snapshots.seal(staging, input_root, manifest["station_hashes"], VERSION)
         if execute("verify", staging) != manifest:
             raise ValueError("Restored campaign differs from verified snapshot")
         # Reserve the destination name exclusively to prevent concurrent replacement.
@@ -203,6 +208,10 @@ def execute(action, path):
     if action in {"status", "verify", "tick"} and not db.exists():
         raise ValueError("No campaign at this location; run fixture first")
     base, artifacts = storage(path)
+    archive = snapshots.open_snapshot(base, VERSION)
+    if archive and action not in {"verify", "status"}:
+        raise ValueError("Sealed snapshot only supports status and verification")
+    input_root = base / "inputs" if archive else ROOT
     queue = CampaignQueue(db)
     if action in {"tick", "status"}:
         if action == "tick":
@@ -212,7 +221,7 @@ def execute(action, path):
                 "measurements": status["measurements"],
                 "jobs": [{key: j.get(key) for key in ("station", "state", "attempt", "artifact_sha256")}
                          for j in status["jobs"]]}
-    inputs = fixture_inputs()
+    inputs = fixture_inputs(input_root)
     brief, routers, inputs_hash = inputs
     if action in {"step", "fixture"}:
         queue.init(TENANT, CAMPAIGN, {**brief, "inputs_sha256": inputs_hash})
@@ -254,8 +263,12 @@ def execute(action, path):
     status = queue.status(TENANT, CAMPAIGN)
     if action != "verify":
         raise ValueError("Unknown action")
-    reports = verified_prefix(queue, artifacts, inputs)
+    reports = verified_prefix(queue, artifacts, inputs, input_root)
     if len(reports) != 6 or status["state"] != "REPORTS_VERIFIED":
         raise ValueError(f"Incomplete campaign: {len(reports)} of 6 verified, state {status['state']}")
+    hashes = [sha(encode(r)) for r in reports]
+    if archive and (archive["station_hashes"] != hashes or any(
+            archive["databases"][name] != snapshots.database_state(base / name) for name in snapshots.DBS)):
+        raise ValueError("Snapshot database or artifact inventory differs")
     return {**reports[-1]["output"], "stations": len(reports), "source_kind": "fixture",
-            "station_hashes": [sha(encode(r)) for r in reports]}
+            "station_hashes": hashes}
