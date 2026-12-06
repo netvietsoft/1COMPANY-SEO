@@ -10,6 +10,8 @@ from pathlib import Path
 from uuid import uuid4
 
 from .content import map_queries
+from .appointments import CONTRACT as CONFIRMATION_COHORT, REQUEST_CONTRACT, REQUEST_COUNTS
+from .metrics import METRICS, SCHEMA as WEB_DAILY
 from .datasets import canonical, campaign_dir, digest, identifier, load_dataset, now, register_dataset, registry
 from .fixture import ROOT, ROLES, plain_path, store_location
 from .queue import CampaignQueue
@@ -17,6 +19,8 @@ from .queue import CampaignQueue
 
 ENGINE = "supervised-web-v1"
 TOOLS = ("intake", "research", "audit", "draft", "measure", "review")
+OBSERVED_FIELDS = {WEB_DAILY: METRICS, CONFIRMATION_COHORT: ("confirmed", "attended"),
+                   REQUEST_CONTRACT: REQUEST_COUNTS}
 SCOPE = {"read_local", "draft_local"}
 ACTIONS = {"campaign-init", "campaign-step", "campaign-run", "campaign-tick", "campaign-status",
            "campaign-verify", "dataset-register"}
@@ -340,7 +344,10 @@ def measurement_result(store, brief, version):
                 any(ref.get(k) != baseline.get(k) for k in ("timezone", "definition", "source_kind", "filter", "service",
                                                             "currency", "locale", "followup_days"))):
             raise ValueError("Follow-up requires a later comparable period")
-        if ref["quality_flags"] or any(value is None for value in parsed["totals"].values()):
+        # Completeness concerns observations. A rate with a measured zero
+        # denominator is undefined even in a complete, final export.
+        fields = OBSERVED_FIELDS[ref["definition"]]
+        if ref["quality_flags"] or any(parsed["totals"][key] is None for key in fields):
             result.update(reason="Incomplete follow-up dataset", dataset=ref)
         else:
             result.update(state="MEASURED", reason="OBSERVATION_ONLY", dataset=ref, totals=parsed["totals"])

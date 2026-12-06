@@ -96,6 +96,29 @@ class UpgradeTests(unittest.TestCase):
         row.update(followup_days=14, requests="UNKNOWN")
         self.assertIsNone(read()["totals"]["confirmation_rate"])
 
+    def test_supervised_resolution_when_ids_coincide_with_fixture(self):
+        from src.seo import runtime
+        from src.seo.datasets import digest, registry
+        from src.seo.resolve import _verify_completed
+
+        key = ("demo", "web-pilot")
+        brief = json.loads((ROOT / "examples/seo-campaign/brief.json").read_text(encoding="utf-8"))
+        brief.update(tenant_id=key[0], campaign_id=key[1], dataset=None, editorial=None)
+        runtime.campaign_init(self.root, *key, brief)
+        q = runtime.queue_for(self.root)
+        job = q.claim(*key, "local-worker")
+        request = {"store": str(self.root), "tenant": key[0], "campaign": key[1],
+                   "station": 1, "attempt": job["attempt"]}
+        raw = subprocess.run([sys.executable, "-m", "src.seo.runtime", "--local-worker"], cwd=ROOT,
+                             input=canonical(request), capture_output=True, check=True, timeout=15).stdout
+        checksum = digest(raw)
+        with registry(self.root, *key, write=True) as db:
+            db.execute("INSERT INTO report VALUES(?,?)", (checksum, raw))
+        q.fail(*key, job["token"], "UNCERTAIN")
+        _verify_completed(self.root, q, {"tenant": key[0], "campaign": key[1], "attempt": job["attempt"],
+                                        "station": 1, "session_id": json.loads(raw)["worker_session_id"],
+                                        "artifact_sha256": checksum})
+
     def test_sealed_snapshot_requires_source_version_and_frozen_inputs(self):
         store = self.root / "campaign"
         original = execute("fixture", store)

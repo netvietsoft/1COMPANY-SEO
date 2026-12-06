@@ -1,5 +1,7 @@
 """Exercise the regular CLI against explicitly synthetic, non-demo campaign exports."""
 import json
+import csv
+import io
 import subprocess
 import sys
 import tempfile
@@ -7,6 +9,8 @@ import unittest
 from pathlib import Path
 
 from src.seo.datasets import load_dataset, registry
+from src.seo.appointments import REQUEST_CONTRACT, REQUEST_FIELDS
+from src.seo.metrics import METRICS
 from src.seo.fixture import FIXTURE, ROOT
 from src.seo.runtime import TOOLS, campaign_init, step
 
@@ -31,7 +35,7 @@ class SupervisedRuntimeTests(unittest.TestCase):
         self.assertEqual(proc.returncode, 0 if ok else 1, proc.stderr)
         return json.loads(proc.stdout if ok else proc.stderr)
 
-    def export(self, *, changed=False, later=False):
+    def export(self, *, changed=False, later=False, zeros=False):
         data = (FIXTURE/"metrics.csv").read_text(encoding="utf-8").replace(
             ",demo,web-pilot,fixture-site,", f",{self.tenant},{self.campaign},{self.asset},")
         if changed:
@@ -40,9 +44,17 @@ class SupervisedRuntimeTests(unittest.TestCase):
         if later:
             data = data.replace("2026-12-", "2027-01-")
             start, end = "2027-01-01", "2027-01-02"
-        csv = self.store/"export.csv"
-        csv.write_text(data, encoding="utf-8")
-        return self.command("dataset-register", "--kind", "metrics", "--file", str(csv),
+        path = self.store/"export.csv"
+        if zeros:
+            rows = csv.DictReader(io.StringIO(data))
+            with path.open("w", encoding="utf-8", newline="") as out:
+                writer = csv.DictWriter(out, fieldnames=rows.fieldnames)
+                writer.writeheader()
+                for row in rows:
+                    writer.writerow({**row, **dict.fromkeys(METRICS, 0)})
+        else:
+            path.write_text(data, encoding="utf-8")
+        return self.command("dataset-register", "--kind", "metrics", "--file", str(path),
                             "--asset", self.asset, "--dataset", "web", "--source", "fixture-web-v1",
                             "--source-kind", "fixture", "--start", start, "--end", end)
 
@@ -77,14 +89,50 @@ class SupervisedRuntimeTests(unittest.TestCase):
         self.assertEqual(self.command("campaign-status", scope=other_scope)["jobs"][0]["state"], "READY")
         self.assertEqual(self.command("campaign-tick")["reading"]["state"], "WAITING_DATA")
         self.assertIn("later comparable period", self.command("campaign-tick", "--measurement-version", "2", ok=False)["error"])
-        next_version = self.export(later=True)["dataset_version"]
+        next_version = self.export(later=True, zeros=True)["dataset_version"]
         reading = self.command("campaign-tick", "--measurement-version", str(next_version))["reading"]
         self.assertEqual(reading["reason"], "OBSERVATION_ONLY")
+        self.assertEqual(reading["state"], "MEASURED")
+        self.assertEqual(reading["totals"]["impressions"], 0)
+        self.assertIsNone(reading["totals"]["ctr"])
         self.assertEqual(reading, self.command("campaign-tick")["reading"])
         self.assertEqual(reading["dataset"]["source_kind"], "fixture")
         with registry(self.store, self.tenant, self.campaign, write=True) as db:
             db.execute("UPDATE reading SET result=?", (b'{"state":"MEASURED","totals":{"clicks":999}}',))
         self.assertIn("dataset replay", self.command("campaign-verify", ok=False)["error"])
+
+    def test_missing_and_immature_cohorts_wait_and_mature_zero_denominators_are_measured(self):
+        def upload(week, cut_off, attended):
+            path = self.store / "appointments.csv"
+            row = dict(definition=REQUEST_CONTRACT, tenant_id=self.tenant, campaign_id=self.campaign,
+                       asset_id=self.asset, source="synthetic-crm", source_kind="authorized-export",
+                       timezone="Asia/Ho_Chi_Minh", channel="organic-search", service="sample",
+                       week_start=week, as_of=cut_off, followup_days=7, requests=0, confirmed=0,
+                       attended=attended, canceled=0, rescheduled=0, pending=0)
+            with path.open("w", encoding="utf-8", newline="") as out:
+                writer = csv.DictWriter(out, fieldnames=REQUEST_FIELDS)
+                writer.writeheader()
+                writer.writerow(row)
+            record = self.command("dataset-register", "--kind", "appointments", "--file", str(path),
+                                  "--asset", self.asset, "--dataset", "appts", "--source", "synthetic-crm",
+                                  "--start", week, "--end", week, "--service", "sample", "--as-of", cut_off)
+            return str(record["dataset_version"])
+
+        upload("2026-10-05", "2026-10-31", 0)
+        self.brief["dataset"] = {"id": "appts", "version": 1}
+        campaign_init(self.store, self.tenant, self.campaign, self.brief)
+        self.command("campaign-run")
+        for cut_off, attended in (("2026-11-08", 0), ("2026-11-30", "UNKNOWN")):
+            version = upload("2026-11-02", cut_off, attended)
+            self.assertEqual(self.command("campaign-tick", "--measurement-version", version)["reading"]["state"],
+                             "WAITING_DATA")
+        version = upload("2026-11-02", "2026-11-30", 0)
+        final = self.command("campaign-tick", "--measurement-version", version)["reading"]
+        self.assertEqual(final["state"], "MEASURED")
+        self.assertEqual(final["totals"]["confirmed"], 0)
+        self.assertIsNone(final["totals"]["attendance_rate"])
+        self.assertIsNone(final["totals"]["confirmation_rate"])
+        self.assertEqual(self.command("campaign-verify")["reading"], final)
 
     def test_mismatch_and_altered_raw_evidence_fail(self):
         row = self.export()

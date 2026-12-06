@@ -4,6 +4,7 @@ import json
 import os
 import re
 from pathlib import Path
+from .datasets import canonical
 
 from .fixture import (CAMPAIGN, TENANT, build_report, encode, fixture_inputs,
                       measurement_due, plain_path, policy_path, store_location, verified_prefix)
@@ -46,14 +47,19 @@ def _verify_completed(base, queue, record):
     digest = _digest(record["artifact_sha256"])
     station = record["station"]
     tenant, campaign = record["tenant"], record["campaign"]
-    if (tenant, campaign) != (TENANT, CAMPAIGN):
+    inputs = None
+    if (tenant, campaign) == (TENANT, CAMPAIGN):
+        candidate = fixture_inputs()
+        pin = hashlib.sha256(canonical({**candidate[0], "inputs_sha256": candidate[2]})).hexdigest()
+        if pin == queue.status(tenant, campaign)["brief_sha256"]:
+            inputs = candidate
+    if inputs is None:
         from .runtime import validated_station_output
         validated_station_output(base, tenant, campaign, station, record["attempt"],
                                  record["session_id"], digest)
         return
     folder = base / "artifacts" / tenant / campaign
     source = _document(folder / f"{digest}.json", digest=digest, limit=4 * 1024 * 1024)
-    inputs = fixture_inputs()
     brief, routers, inputs_hash = inputs
     previous = verified_prefix(queue, folder, inputs)[:station - 1]
     if len(previous) != station - 1:
